@@ -1372,7 +1372,7 @@
     "description": "Shimoda was a historical settlement located in present-day Japan. It was known for its role in regional politics and trade.",
     "lat": 34.7,
     "long": 138.9,
-    "size": 3,
+    "size": 2,
     "founded": "7th century"
   },
   {
@@ -1380,7 +1380,47 @@
     "description": "Hakodate was a historical settlement located in present-day Japan. It was known for its strategic location and trade.",
     "lat": 41.8,
     "long": 140.7,
-    "size": 3,
+    "size": 2,
     "founded": "7th century"
+  },
+  {
+    "name": "Azcapotzalco",
+    "description": "Azcapotzalco was a historical settlement located in present-day Mexico City, Mexico. It was known for its role in regional politics and trade.",
+    "lat": 19.5,
+    "long": -99.2,
+    "size": 3,
+    "founded": "10th century"
+  },
+  {
+    "name": "Texcoco",
+    "description": "Texcoco was a historical settlement located in present-day Mexico. It was known for its role in regional politics and as a center of culture and learning.",
+    "lat": 19.5,
+    "long": -98.9,
+    "size": 3,
+    "founded": "10th century"
+  },
+  {
+    "name": "Theveste",
+    "description": "Theveste was a historical settlement located in present-day Algeria. It was known for its role in regional politics and trade.",
+    "lat": 35.9,
+    "long": 8.1,
+    "size": 3,
+    "founded": "2nd century"
+  },
+  {
+    "name": "Padua",
+    "description": "Padua was a historical settlement located in present-day Italy. It was known for its role in regional politics and trade.",
+    "lat": 45.4,
+    "long": 11.9,
+    "size": 3,
+    "founded": "4th century"
+  },
+  {
+    "name": "Ossossané",
+    "description": "Ossossané was a historical settlement located in present-day Canada. It was known for its role in regional politics and trade.",
+    "lat": 44.0,
+    "long": -79.5,
+    "size": 2,
+    "founded": "12th century"
   }
 ]
