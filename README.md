@@ -197,17 +197,17 @@ Additional source review is needed for entries not covered below.
   [Longmen Grottoes near Luoyang](https://whc.unesco.org/en/list/1003/),
   [Mérida](https://whc.unesco.org/en/list/664/),
   [Troy](https://whc.unesco.org/en/list/849/), and
-  [Teotihuacan](https://whc.unesco.org/en/list/414/).
+  [Teotihuacán](https://whc.unesco.org/en/list/414/).
 - **Encyclopaedia Britannica**: [Alexandria](https://www.britannica.com/place/Alexandria-Egypt/History),
   [Aquileia](https://www.britannica.com/place/Aquileia),
   [Baghdad](https://www.britannica.com/place/Baghdad/History),
   [Khartoum](https://www.britannica.com/place/Khartoum),
-  [Kyoto](https://www.britannica.com/place/Kyoto-Japan/History),
+  [Kyōto](https://www.britannica.com/place/Kyoto-Japan/History),
   [Melilla (Rusadir)](https://www.britannica.com/place/Melilla),
   [Nineveh](https://www.britannica.com/place/Nineveh-ancient-city-Iraq),
   [Persepolis](https://www.britannica.com/place/Persepolis),
   [Rhodes](https://www.britannica.com/place/Rhodes-Greece),
-  [Teotihuacan](https://www.britannica.com/place/Teotihuacan), and
+  [Teotihuacán](https://www.britannica.com/place/Teotihuacan), and
   [Timbuktu](https://www.britannica.com/place/Timbuktu-Mali).
 - **Wikipedia** (including its cited references): [Artaxata](https://en.wikipedia.org/wiki/Artaxata),
   [Camulodunum](https://en.wikipedia.org/wiki/Camulodunum),
@@ -223,7 +223,7 @@ Additional source review is needed for entries not covered below.
   [Lugdunum](https://en.wikipedia.org/wiki/Lugdunum),
   [Lutetia](https://en.wikipedia.org/wiki/Lutetia),
   [Mohenjo-daro](https://en.wikipedia.org/wiki/Mohenjo-daro),
-  [Reykjavik](https://en.wikipedia.org/wiki/Reykjav%C3%ADk),
+  [Reykjavík](https://en.wikipedia.org/wiki/Reykjav%C3%ADk),
   [Salona](https://en.wikipedia.org/wiki/Salona),
   [Samarkand](https://en.wikipedia.org/wiki/Samarkand),
   [Timbuktu's history](https://en.wikipedia.org/wiki/History_of_Timbuktu),

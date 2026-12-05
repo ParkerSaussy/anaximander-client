@@ -168,8 +168,8 @@
     "founded": "990 CE - 1000 CE"
   },
   {
-    "name": "Reykjavik",
-    "description": "Reykjavik grew from a Norse settlement into a town under Danish rule and is now the capital of Iceland. Its harbor helped it develop as a trading and fishing center. Iceland's parliament, the Althing, meets there today.",
+    "name": "Reykjavík",
+    "description": "Reykjavík grew from a Norse settlement into a town under Danish rule and is now the capital of Iceland. Its harbor helped it develop as a trading and fishing center. Iceland's parliament, the Althing, meets there today.",
     "lat": 64.1355,
     "long": -21.8277,
     "size": 2,
@@ -200,16 +200,16 @@
     "founded": null
   },
   {
-    "name": "Tenochtitlan",
-    "description": "Tenochtitlan was the island capital of the Mexica and the leading city of the Aztec Empire. Causeways, canals, and a large market connected it with communities around Lake Texcoco. Spanish forces and their Indigenous allies captured the city in 1521, and Mexico City grew on its site.",
+    "name": "Tenochtitlán",
+    "description": "Tenochtitlán was the island capital of the Mexica and the leading city of the Aztec Empire. Causeways, canals, and a large market connected it with communities around Lake Texcoco. Spanish forces and their Indigenous allies captured the city in 1521, and Mexico City grew on its site.",
     "lat": 19.4326,
     "long": -99.1332,
     "size": 4,
     "founded": "1300 CE - 1350 CE"
   },
   {
-    "name": "Chichen Itza",
-    "description": "Chichen Itza was a major Maya city in the northern Yucatán, governed by local elites whose political history is still debated. Its monuments show connections with other parts of Mesoamerica. At El Castillo, the play of light and shadow near the equinoxes resembles a descending serpent.",
+    "name": "Chichén Itzá",
+    "description": "Chichén Itzá was a major Maya city in the northern Yucatán, governed by local elites whose political history is still debated. Its monuments show connections with other parts of Mesoamerica. At El Castillo, the play of light and shadow near the equinoxes resembles a descending serpent.",
     "lat": 20.6843,
     "long": -88.5678,
     "size": 4,
@@ -248,8 +248,8 @@
     "founded": "600 CE - 900 CE"
   },
   {
-    "name": "Kyoto",
-    "description": "Kyoto served as Japan's imperial capital while political power shifted among court families and military governments. It became a lasting center of Buddhist and Shinto institutions, crafts, and the arts. Its historic street plan preserves elements of the layout of Heian-kyo.",
+    "name": "Kyōto",
+    "description": "Kyōto served as Japan's imperial capital while political power shifted among court families and military governments. It became a lasting center of Buddhist and Shinto institutions, crafts, and the arts. Its historic street plan preserves elements of the layout of Heian-kyo.",
     "lat": 35.0116,
     "long": 135.7681,
     "size": 3,
@@ -280,15 +280,15 @@
     "founded": "2700 BCE - 2500 BCE"
   },
   {
-    "name": "Alesia",
-    "description": "Alesia was a fortified settlement of the Mandubii in ancient Gaul. Its hilltop position made it a defensible center. Julius Caesar's army besieged a Gallic coalition led by Vercingetorix there in 52 BCE.",
+    "name": "Alésia",
+    "description": "Alésia was a fortified settlement of the Mandubii in ancient Gaul. Its hilltop position made it a defensible center. Julius Caesar's army besieged a Gallic coalition led by Vercingetorix there in 52 BCE.",
     "lat": 47.3833,
     "long": 4.3833,
     "size": 3,
     "founded": "200 BCE - 101 BCE"
   },
   {
-    "name": "Dal Riàta",
+    "name": "Dál Riata",
     "description": "Dál Riata was a Gaelic kingdom spanning parts of western Scotland and northeastern Ireland, not a single city. Its rulers included Áedán mac Gabráin, and Dunadd is associated with its kings. Its history forms part of the development of the later kingdom of Alba.",
     "lat": 56,
     "long": -5,
@@ -624,8 +624,8 @@
     "founded": "190 BCE - 170 BCE"
   },
   {
-    "name": "Teotihuacan",
-    "description": "Teotihuacan was a major Mesoamerican city in the Basin of Mexico, although the identities of its rulers remain uncertain. Its influence spread through trade, art, and political contacts. The Pyramids of the Sun and Moon stand along its Avenue of the Dead.",
+    "name": "Teotihuacán",
+    "description": "Teotihuacán was a major Mesoamerican city in the Basin of Mexico, although the identities of its rulers remain uncertain. Its influence spread through trade, art, and political contacts. The Pyramids of the Sun and Moon stand along its Avenue of the Dead.",
     "lat": 19.6925,
     "long": -98.8433,
     "size": 3,
@@ -640,7 +640,7 @@
     "founded": null
   },
   {
-    "name": "Gobekli Tepe",
+    "name": "Göbekli Tepe",
     "description": "Göbekli Tepe is a Pre-Pottery Neolithic archaeological site in southeastern Türkiye, not a city with known rulers. Its monumental enclosures were built and used by early communities for purposes that remain debated. Carvings of animals decorate its distinctive T-shaped stone pillars.",
     "lat": 37.2231,
     "long": 38.9226,
@@ -944,8 +944,8 @@
     "founded": "25 BCE"
   },
   {
-    "name": "Aleria",
-    "description": "Aleria on Corsica developed as the Greek settlement of Alalia and later came under Roman rule. Its eastern coastal position supported Mediterranean trade. A naval battle fought near Alalia involved Greek, Etruscan, and Carthaginian fleets.",
+    "name": "Aléria",
+    "description": "Aléria on Corsica developed as the Greek settlement of Alalia and later came under Roman rule. Its eastern coastal position supported Mediterranean trade. A naval battle fought near Alalia involved Greek, Etruscan, and Carthaginian fleets.",
     "lat": 42.0333,
     "long": 9.3667,
     "size": 1,
@@ -1096,8 +1096,8 @@
     "founded": "1005 CE"
   },
   {
-    "name": "Tromso",
-    "description": "Tromso is a city in northern Norway, known for its Arctic location and as a prime spot for viewing the Northern Lights. It has a rich history and serves as a cultural and scientific hub in the region.",
+    "name": "Tromsø",
+    "description": "Tromsø is a city in northern Norway, known for its Arctic location and as a prime spot for viewing the Northern Lights. It has a rich history and serves as a cultural and scientific hub in the region.",
     "lat": 69.6496,
     "long": 18.956,
     "size": 2,
@@ -1120,8 +1120,8 @@
     "founded": "1st century BCE"
   },
   {
-    "name": "Dzibilchaltun",
-    "description": "Dzibilchaltun is an ancient Mayan archaeological site in the Yucatan Peninsula, Mexico. It is known for its well-preserved ruins, including the Temple of the Seven Dolls, and its historical significance in the region.",
+    "name": "Dzibilchaltún",
+    "description": "Dzibilchaltún is an ancient Mayan archaeological site in the Yucatan Peninsula, Mexico. It is known for its well-preserved ruins, including the Temple of the Seven Dolls, and its historical significance in the region.",
     "lat": 21.0333,
     "long": -89.6167,
     "size": 2,
@@ -1152,8 +1152,8 @@
     "founded": "Postclassic period"
   },
   {
-    "name": "Hattusa",
-    "description": "Hattusa was the capital of the Hittite Empire in the late Bronze Age, located in modern-day Turkey. It is known for its impressive fortifications, temples, and royal residences.",
+    "name": "Hattuşa",
+    "description": "Hattuşa was the capital of the Hittite Empire in the late Bronze Age, located in modern-day Turkey. It is known for its impressive fortifications, temples, and royal residences.",
     "lat": 40.0206,
     "long": 34.6131,
     "size": 3,
