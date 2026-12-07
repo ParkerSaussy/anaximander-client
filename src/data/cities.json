@@ -1422,5 +1422,13 @@
     "long": -79.5,
     "size": 2,
     "founded": "12th century"
+  },
+  {
+    "name": "Tlaxcala",
+    "description": "Tlaxcala was a historical settlement located in present-day Mexico. It was known for its role in regional politics and trade.",
+    "lat": 19.3,
+    "long": -98.2,
+    "size": 3,
+    "founded": "12th century"
   }
 ]
