@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { enableHistoricalHover } from './historicalOverlayStyle.js'
 
-test('highlights only the topmost hovered entity, shows a pointer cursor, and restores both on exit or while drawing', () => {
+test('highlights only the topmost hovered entity, shows a pointer cursor, brings its border to full opacity, and restores all of that on exit or while drawing', () => {
   const handlers = {}
   const canvasHandlers = {}
   const changes = []
@@ -21,47 +21,40 @@ test('highlights only the topmost hovered entity, shows a pointer cursor, and re
     setPaintProperty: (...args) => { changes.push(args) },
   }
   const entity = (id, lineColor) => ({ id, style: { fillOpacity: 0.5, lineWidth: 2, lineColor } })
+  const hoverGroup = (id) => [
+    [`historical-${id}-fill`, 'fill-opacity', 0.62],
+    [`historical-${id}-line`, 'line-width', 2.6],
+    [`historical-${id}-line`, 'line-color', '#000000'],
+    [`historical-${id}-line`, 'line-opacity', 1],
+  ]
+  const restoreGroup = (id, lineColor) => [
+    [`historical-${id}-fill`, 'fill-opacity', 0.5],
+    [`historical-${id}-line`, 'line-width', 2],
+    [`historical-${id}-line`, 'line-color', lineColor],
+    [`historical-${id}-line`, 'line-opacity', 0.6],
+  ]
   const hover = enableHistoricalHover(map, [entity('one', '#111111'), entity('two', '#222222')])
 
   features = [{ layer: { id: 'historical-two-fill' } }, { layer: { id: 'historical-one-fill' } }]
   handlers.mousemove({ point: [0, 0] })
-  assert.deepEqual(changes, [
-    ['historical-two-fill', 'fill-opacity', 0.62],
-    ['historical-two-line', 'line-width', 2.6],
-    ['historical-two-line', 'line-color', '#000000'],
-  ])
+  assert.deepEqual(changes, hoverGroup('two'))
   assert.equal(canvas.style.cursor, 'pointer')
   handlers.mousemove({ point: [0, 0] })
-  assert.equal(changes.length, 3)
+  assert.equal(changes.length, 4)
 
   features = [{ layer: { id: 'historical-one-fill' } }]
   handlers.mousemove({ point: [0, 0] })
-  assert.deepEqual(changes.slice(3), [
-    ['historical-two-fill', 'fill-opacity', 0.5],
-    ['historical-two-line', 'line-width', 2],
-    ['historical-two-line', 'line-color', '#222222'],
-    ['historical-one-fill', 'fill-opacity', 0.62],
-    ['historical-one-line', 'line-width', 2.6],
-    ['historical-one-line', 'line-color', '#000000'],
-  ])
+  assert.deepEqual(changes.slice(4), [...restoreGroup('two', '#222222'), ...hoverGroup('one')])
   assert.equal(canvas.style.cursor, 'pointer')
   hover.setEnabled(false)
-  assert.deepEqual(changes.slice(-3), [
-    ['historical-one-fill', 'fill-opacity', 0.5],
-    ['historical-one-line', 'line-width', 2],
-    ['historical-one-line', 'line-color', '#111111'],
-  ])
+  assert.deepEqual(changes.slice(-4), restoreGroup('one', '#111111'))
   assert.equal(canvas.style.cursor, '')
   handlers.mousemove({ point: [0, 0] })
-  assert.equal(changes.length, 12)
+  assert.equal(changes.length, 16)
   hover.setEnabled(true)
   handlers.mousemove({ point: [0, 0] })
   canvasHandlers.mouseleave()
-  assert.deepEqual(changes.slice(-3), [
-    ['historical-one-fill', 'fill-opacity', 0.5],
-    ['historical-one-line', 'line-width', 2],
-    ['historical-one-line', 'line-color', '#111111'],
-  ])
+  assert.deepEqual(changes.slice(-4), restoreGroup('one', '#111111'))
   assert.equal(canvas.style.cursor, '')
   hover.remove()
   assert.deepEqual(handlers, {})

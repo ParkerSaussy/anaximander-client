@@ -11,6 +11,12 @@ export function historicalLayerIds(entityId) {
   return [`historical-${entityId}-fill`, `historical-${entityId}-line`, `historical-${entityId}-label`]
 }
 
+// Borders are dimmed at rest and brought to full opacity on hover (see
+// enableHistoricalHover below), so the currently-hovered entity's outline
+// reads clearly against the others.
+const BASE_LINE_OPACITY = 0.6
+const HOVERED_LINE_OPACITY = 1
+
 /**
  * Builds the `sources` and `layers` MapLibre style fragments covering every
  * entity in `entities`. The caller is responsible for merging these into
@@ -64,6 +70,9 @@ export function buildHistoricalSourcesAndLayers(entities) {
         paint: {
           'line-color': entity.style.lineColor,
           'line-width': entity.style.lineWidth,
+          // Dimmed by default so the hover highlight (full opacity, see
+          // enableHistoricalHover) stands out against unhovered borders.
+          'line-opacity': BASE_LINE_OPACITY,
         },
       },
       {
@@ -74,7 +83,11 @@ export function buildHistoricalSourcesAndLayers(entities) {
           visibility,
           // MapLibre places one label per (multi)polygon feature at its
           // visual center by default, so this renders inside the shape.
-          'text-field': ['get', 'NAME'],
+          // A literal (rather than ['get', 'NAME']) keeps entity.name in
+          // historicalEntities.js as the single source of truth for the
+          // label, independent of whatever properties live in the
+          // GeoJSON feature itself.
+          'text-field': entity.name,
           'text-font': ['Open Sans Semibold'],
           'text-size': ['interpolate', ['linear'], ['zoom'], 2, 12, 5, 16, 8, 20],
           'text-max-width': 8,
@@ -118,6 +131,7 @@ export function enableHistoricalHover(map, entities, initiallyEnabled = true) {
       if (map.getLayer(hovered.line)) {
         map.setPaintProperty(hovered.line, 'line-width', hovered.style.lineWidth)
         map.setPaintProperty(hovered.line, 'line-color', hovered.style.lineColor)
+        map.setPaintProperty(hovered.line, 'line-opacity', BASE_LINE_OPACITY)
       }
     }
     hovered = next
@@ -126,6 +140,7 @@ export function enableHistoricalHover(map, entities, initiallyEnabled = true) {
       if (map.getLayer(hovered.line)) {
         map.setPaintProperty(hovered.line, 'line-width', hovered.style.lineWidth + 0.6)
         map.setPaintProperty(hovered.line, 'line-color', HOVER_LINE_COLOR)
+        map.setPaintProperty(hovered.line, 'line-opacity', HOVERED_LINE_OPACITY)
       }
     }
     canvas.style.cursor = hovered ? 'pointer' : ''
