@@ -15,3 +15,23 @@ project by Andre Ourednik and contributors.
   this app with the data bundled in.
 - `BORDERPRECISION: 1` in the source data indicates this boundary is
   approximate, reflected on the map as a dashed outline.
+
+## `onin-war-1467-clans/*.geojson`
+
+28 Sengoku-era Japanese clan territories (Ando, Ashikaga, Ashina, Date,
+Hatakeyama, Hosokawa, Imagawa, Isshiki, Kikuchi, Kono, Kyogoku, Mogami,
+Namioka, Nanbu, Ochi, Ogasawara, Otomo, Ouchi, Satake, Satomi, Shiba,
+Shimazu, Shoni, Takeda, Toki, Uesugi, Utsunomiya, Yamana) at the start of
+the Onin War (1467).
+
+- Source: traced by hand from a "Japan in the Year 1467 – Onin War" map
+  image found online; no canonical URL or formal license is attached to
+  the source image.
+- License: none specified ("personal/traced data"). Unlike the
+  Achaemenid Empire entry above, these boundaries aren't backed by a
+  redistributable dataset with its own license — treat them as
+  approximate/illustrative rather than authoritative, and revisit this
+  note if a proper source/license is identified later.
+- Rendered with dashed ("approximate") outlines, same as the Achaemenid
+  Empire entry, since they were traced from a map image rather than
+  surveyed.

@@ -30,12 +30,19 @@ export function buildHistoricalSourcesAndLayers(entities) {
     // control's initial-state logic runs on load.
     const visibility = entity.initiallyVisible === false ? 'none' : 'visible'
 
+    // Entities without a source URL (e.g. hand-traced data with no
+    // canonical web source) render their credit as plain text instead of
+    // a dead/empty link.
+    const sourceCredit = entity.source.url
+      ? `<a href="${entity.source.url}">${entity.source.name}</a>`
+      : entity.source.name
+
     sources[sourceId] = {
       type: 'geojson',
       data: entity.file,
       attribution:
         `Historical boundaries (${entity.yearLabel}) &copy; ` +
-        `<a href="${entity.source.url}">${entity.source.name}</a> contributors (${entity.source.license})`,
+        `${sourceCredit} contributors (${entity.source.license})`,
     }
 
     layers.push(
