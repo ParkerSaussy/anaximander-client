@@ -14,7 +14,8 @@ project by Andre Ourednik and contributors.
   (e.g. Natural Earth, OpenStreetMap); review its terms before redistributing
   this app with the data bundled in.
 - `BORDERPRECISION: 1` in the source data indicates this boundary is
-  approximate, reflected on the map as a dashed outline.
+  approximate; kept as provenance metadata (`borderPrecision` in
+  historicalEntities.js), though the border itself always renders solid.
 
 ## `onin-war-1467-clans/*.geojson`
 
@@ -32,6 +33,5 @@ the Onin War (1467).
   redistributable dataset with its own license — treat them as
   approximate/illustrative rather than authoritative, and revisit this
   note if a proper source/license is identified later.
-- Rendered with dashed ("approximate") outlines, same as the Achaemenid
-  Empire entry, since they were traced from a map image rather than
-  surveyed.
+- Rendered with solid outlines, same as every other entry, even though
+  they were traced from a map image rather than surveyed.

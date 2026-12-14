@@ -21,14 +21,14 @@ export const HISTORICAL_ENTITIES = [
     // Shown by default when the app loads.
     initiallyVisible: true,
     // Matches this feature's BORDERPRECISION: 1 ("approximate") in the
-    // source dataset; rendered as a dashed line rather than solid.
+    // source dataset. Borders always render solid; this flag is kept as
+    // provenance metadata only.
     borderPrecision: 'approximate',
     style: {
       fillColor: '#8a5a17',
       fillOpacity: 0.5,
       lineColor: '#5c3a0f',
       lineWidth: 2.2,
-      lineDasharray: [2, 1.5],
       textColor: '#4a2e0c',
     },
     source: {
@@ -49,15 +49,14 @@ export const HISTORICAL_ENTITIES = [
     file: '/data/onin-war-1467-clans/ando.geojson',
     initiallyVisible: true,
     // Clan territories traced from a map image rather than a surveyed
-    // source, so (like the Achaemenid Empire entry) they render with a
-    // dashed "approximate" border.
+    // source (like the Achaemenid Empire entry). Borders always render
+    // solid; this flag is kept as provenance metadata only.
     borderPrecision: 'approximate',
     style: {
       fillColor: '#d26ee8',
       fillOpacity: 0.5,
       lineColor: '#884897',
       lineWidth: 2.2,
-      lineDasharray: [2, 1.5],
       textColor: '#6d3979',
     },
     source: {
@@ -74,15 +73,14 @@ export const HISTORICAL_ENTITIES = [
     file: '/data/onin-war-1467-clans/ashikaga.geojson',
     initiallyVisible: true,
     // Clan territories traced from a map image rather than a surveyed
-    // source, so (like the Achaemenid Empire entry) they render with a
-    // dashed "approximate" border.
+    // source (like the Achaemenid Empire entry). Borders always render
+    // solid; this flag is kept as provenance metadata only.
     borderPrecision: 'approximate',
     style: {
       fillColor: '#f7931c',
       fillOpacity: 0.5,
       lineColor: '#a16012',
       lineWidth: 2.2,
-      lineDasharray: [2, 1.5],
       textColor: '#804c0f',
     },
     source: {
@@ -99,15 +97,14 @@ export const HISTORICAL_ENTITIES = [
     file: '/data/onin-war-1467-clans/ashina.geojson',
     initiallyVisible: true,
     // Clan territories traced from a map image rather than a surveyed
-    // source, so (like the Achaemenid Empire entry) they render with a
-    // dashed "approximate" border.
+    // source (like the Achaemenid Empire entry). Borders always render
+    // solid; this flag is kept as provenance metadata only.
     borderPrecision: 'approximate',
     style: {
       fillColor: '#e6c41e',
       fillOpacity: 0.5,
       lineColor: '#967f14',
       lineWidth: 2.2,
-      lineDasharray: [2, 1.5],
       textColor: '#786610',
     },
     source: {
@@ -124,15 +121,14 @@ export const HISTORICAL_ENTITIES = [
     file: '/data/onin-war-1467-clans/date.geojson',
     initiallyVisible: true,
     // Clan territories traced from a map image rather than a surveyed
-    // source, so (like the Achaemenid Empire entry) they render with a
-    // dashed "approximate" border.
+    // source (like the Achaemenid Empire entry). Borders always render
+    // solid; this flag is kept as provenance metadata only.
     borderPrecision: 'approximate',
     style: {
       fillColor: '#383cde',
       fillOpacity: 0.5,
       lineColor: '#242790',
       lineWidth: 2.2,
-      lineDasharray: [2, 1.5],
       textColor: '#1d1f73',
     },
     source: {
@@ -149,15 +145,14 @@ export const HISTORICAL_ENTITIES = [
     file: '/data/onin-war-1467-clans/hatakeyama.geojson',
     initiallyVisible: true,
     // Clan territories traced from a map image rather than a surveyed
-    // source, so (like the Achaemenid Empire entry) they render with a
-    // dashed "approximate" border.
+    // source (like the Achaemenid Empire entry). Borders always render
+    // solid; this flag is kept as provenance metadata only.
     borderPrecision: 'approximate',
     style: {
       fillColor: '#868278',
       fillOpacity: 0.5,
       lineColor: '#57544e',
       lineWidth: 2.2,
-      lineDasharray: [2, 1.5],
       textColor: '#46443e',
     },
     source: {
@@ -174,15 +169,14 @@ export const HISTORICAL_ENTITIES = [
     file: '/data/onin-war-1467-clans/hosokawa.geojson',
     initiallyVisible: true,
     // Clan territories traced from a map image rather than a surveyed
-    // source, so (like the Achaemenid Empire entry) they render with a
-    // dashed "approximate" border.
+    // source (like the Achaemenid Empire entry). Borders always render
+    // solid; this flag is kept as provenance metadata only.
     borderPrecision: 'approximate',
     style: {
       fillColor: '#b7cd32',
       fillOpacity: 0.5,
       lineColor: '#778520',
       lineWidth: 2.2,
-      lineDasharray: [2, 1.5],
       textColor: '#5f6b1a',
     },
     source: {
@@ -199,15 +193,14 @@ export const HISTORICAL_ENTITIES = [
     file: '/data/onin-war-1467-clans/imagawa.geojson',
     initiallyVisible: true,
     // Clan territories traced from a map image rather than a surveyed
-    // source, so (like the Achaemenid Empire entry) they render with a
-    // dashed "approximate" border.
+    // source (like the Achaemenid Empire entry). Borders always render
+    // solid; this flag is kept as provenance metadata only.
     borderPrecision: 'approximate',
     style: {
       fillColor: '#808937',
       fillOpacity: 0.5,
       lineColor: '#535924',
       lineWidth: 2.2,
-      lineDasharray: [2, 1.5],
       textColor: '#43471d',
     },
     source: {
@@ -224,15 +217,14 @@ export const HISTORICAL_ENTITIES = [
     file: '/data/onin-war-1467-clans/isshiki.geojson',
     initiallyVisible: true,
     // Clan territories traced from a map image rather than a surveyed
-    // source, so (like the Achaemenid Empire entry) they render with a
-    // dashed "approximate" border.
+    // source (like the Achaemenid Empire entry). Borders always render
+    // solid; this flag is kept as provenance metadata only.
     borderPrecision: 'approximate',
     style: {
       fillColor: '#fff81e',
       fillOpacity: 0.5,
       lineColor: '#a6a114',
       lineWidth: 2.2,
-      lineDasharray: [2, 1.5],
       textColor: '#858110',
     },
     source: {
@@ -249,15 +241,14 @@ export const HISTORICAL_ENTITIES = [
     file: '/data/onin-war-1467-clans/kikuchi.geojson',
     initiallyVisible: true,
     // Clan territories traced from a map image rather than a surveyed
-    // source, so (like the Achaemenid Empire entry) they render with a
-    // dashed "approximate" border.
+    // source (like the Achaemenid Empire entry). Borders always render
+    // solid; this flag is kept as provenance metadata only.
     borderPrecision: 'approximate',
     style: {
       fillColor: '#557154',
       fillOpacity: 0.5,
       lineColor: '#374937',
       lineWidth: 2.2,
-      lineDasharray: [2, 1.5],
       textColor: '#2c3b2c',
     },
     source: {
@@ -274,15 +265,14 @@ export const HISTORICAL_ENTITIES = [
     file: '/data/onin-war-1467-clans/kono.geojson',
     initiallyVisible: true,
     // Clan territories traced from a map image rather than a surveyed
-    // source, so (like the Achaemenid Empire entry) they render with a
-    // dashed "approximate" border.
+    // source (like the Achaemenid Empire entry). Borders always render
+    // solid; this flag is kept as provenance metadata only.
     borderPrecision: 'approximate',
     style: {
       fillColor: '#964b64',
       fillOpacity: 0.5,
       lineColor: '#623141',
       lineWidth: 2.2,
-      lineDasharray: [2, 1.5],
       textColor: '#4e2734',
     },
     source: {
@@ -299,15 +289,14 @@ export const HISTORICAL_ENTITIES = [
     file: '/data/onin-war-1467-clans/kyogoku.geojson',
     initiallyVisible: true,
     // Clan territories traced from a map image rather than a surveyed
-    // source, so (like the Achaemenid Empire entry) they render with a
-    // dashed "approximate" border.
+    // source (like the Achaemenid Empire entry). Borders always render
+    // solid; this flag is kept as provenance metadata only.
     borderPrecision: 'approximate',
     style: {
       fillColor: '#806828',
       fillOpacity: 0.5,
       lineColor: '#53441a',
       lineWidth: 2.2,
-      lineDasharray: [2, 1.5],
       textColor: '#433615',
     },
     source: {
@@ -324,15 +313,14 @@ export const HISTORICAL_ENTITIES = [
     file: '/data/onin-war-1467-clans/mogami.geojson',
     initiallyVisible: true,
     // Clan territories traced from a map image rather than a surveyed
-    // source, so (like the Achaemenid Empire entry) they render with a
-    // dashed "approximate" border.
+    // source (like the Achaemenid Empire entry). Borders always render
+    // solid; this flag is kept as provenance metadata only.
     borderPrecision: 'approximate',
     style: {
       fillColor: '#eaac3e',
       fillOpacity: 0.5,
       lineColor: '#987028',
       lineWidth: 2.2,
-      lineDasharray: [2, 1.5],
       textColor: '#7a5920',
     },
     source: {
@@ -349,15 +337,14 @@ export const HISTORICAL_ENTITIES = [
     file: '/data/onin-war-1467-clans/namioka.geojson',
     initiallyVisible: true,
     // Clan territories traced from a map image rather than a surveyed
-    // source, so (like the Achaemenid Empire entry) they render with a
-    // dashed "approximate" border.
+    // source (like the Achaemenid Empire entry). Borders always render
+    // solid; this flag is kept as provenance metadata only.
     borderPrecision: 'approximate',
     style: {
       fillColor: '#526440',
       fillOpacity: 0.5,
       lineColor: '#35412a',
       lineWidth: 2.2,
-      lineDasharray: [2, 1.5],
       textColor: '#2b3421',
     },
     source: {
@@ -374,15 +361,14 @@ export const HISTORICAL_ENTITIES = [
     file: '/data/onin-war-1467-clans/nanbu.geojson',
     initiallyVisible: true,
     // Clan territories traced from a map image rather than a surveyed
-    // source, so (like the Achaemenid Empire entry) they render with a
-    // dashed "approximate" border.
+    // source (like the Achaemenid Empire entry). Borders always render
+    // solid; this flag is kept as provenance metadata only.
     borderPrecision: 'approximate',
     style: {
       fillColor: '#5a0f0f',
       fillOpacity: 0.5,
       lineColor: '#3a0a0a',
       lineWidth: 2.2,
-      lineDasharray: [2, 1.5],
       textColor: '#2f0808',
     },
     source: {
@@ -399,15 +385,14 @@ export const HISTORICAL_ENTITIES = [
     file: '/data/onin-war-1467-clans/ochi.geojson',
     initiallyVisible: true,
     // Clan territories traced from a map image rather than a surveyed
-    // source, so (like the Achaemenid Empire entry) they render with a
-    // dashed "approximate" border.
+    // source (like the Achaemenid Empire entry). Borders always render
+    // solid; this flag is kept as provenance metadata only.
     borderPrecision: 'approximate',
     style: {
       fillColor: '#eb9ba5',
       fillOpacity: 0.5,
       lineColor: '#99656b',
       lineWidth: 2.2,
-      lineDasharray: [2, 1.5],
       textColor: '#7a5156',
     },
     source: {
@@ -424,15 +409,14 @@ export const HISTORICAL_ENTITIES = [
     file: '/data/onin-war-1467-clans/ogasawara.geojson',
     initiallyVisible: true,
     // Clan territories traced from a map image rather than a surveyed
-    // source, so (like the Achaemenid Empire entry) they render with a
-    // dashed "approximate" border.
+    // source (like the Achaemenid Empire entry). Borders always render
+    // solid; this flag is kept as provenance metadata only.
     borderPrecision: 'approximate',
     style: {
       fillColor: '#d76434',
       fillOpacity: 0.5,
       lineColor: '#8c4122',
       lineWidth: 2.2,
-      lineDasharray: [2, 1.5],
       textColor: '#70341b',
     },
     source: {
@@ -449,15 +433,14 @@ export const HISTORICAL_ENTITIES = [
     file: '/data/onin-war-1467-clans/otomo.geojson',
     initiallyVisible: true,
     // Clan territories traced from a map image rather than a surveyed
-    // source, so (like the Achaemenid Empire entry) they render with a
-    // dashed "approximate" border.
+    // source (like the Achaemenid Empire entry). Borders always render
+    // solid; this flag is kept as provenance metadata only.
     borderPrecision: 'approximate',
     style: {
       fillColor: '#412d18',
       fillOpacity: 0.5,
       lineColor: '#2a1d10',
       lineWidth: 2.2,
-      lineDasharray: [2, 1.5],
       textColor: '#22170c',
     },
     source: {
@@ -474,15 +457,14 @@ export const HISTORICAL_ENTITIES = [
     file: '/data/onin-war-1467-clans/ouchi.geojson',
     initiallyVisible: true,
     // Clan territories traced from a map image rather than a surveyed
-    // source, so (like the Achaemenid Empire entry) they render with a
-    // dashed "approximate" border.
+    // source (like the Achaemenid Empire entry). Borders always render
+    // solid; this flag is kept as provenance metadata only.
     borderPrecision: 'approximate',
     style: {
       fillColor: '#85e848',
       fillOpacity: 0.5,
       lineColor: '#56972f',
       lineWidth: 2.2,
-      lineDasharray: [2, 1.5],
       textColor: '#457925',
     },
     source: {
@@ -499,15 +481,14 @@ export const HISTORICAL_ENTITIES = [
     file: '/data/onin-war-1467-clans/satake.geojson',
     initiallyVisible: true,
     // Clan territories traced from a map image rather than a surveyed
-    // source, so (like the Achaemenid Empire entry) they render with a
-    // dashed "approximate" border.
+    // source (like the Achaemenid Empire entry). Borders always render
+    // solid; this flag is kept as provenance metadata only.
     borderPrecision: 'approximate',
     style: {
       fillColor: '#44991a',
       fillOpacity: 0.5,
       lineColor: '#2c6311',
       lineWidth: 2.2,
-      lineDasharray: [2, 1.5],
       textColor: '#23500e',
     },
     source: {
@@ -524,15 +505,14 @@ export const HISTORICAL_ENTITIES = [
     file: '/data/onin-war-1467-clans/satomi.geojson',
     initiallyVisible: true,
     // Clan territories traced from a map image rather than a surveyed
-    // source, so (like the Achaemenid Empire entry) they render with a
-    // dashed "approximate" border.
+    // source (like the Achaemenid Empire entry). Borders always render
+    // solid; this flag is kept as provenance metadata only.
     borderPrecision: 'approximate',
     style: {
       fillColor: '#f553a1',
       fillOpacity: 0.5,
       lineColor: '#9f3669',
       lineWidth: 2.2,
-      lineDasharray: [2, 1.5],
       textColor: '#7f2b54',
     },
     source: {
@@ -549,15 +529,14 @@ export const HISTORICAL_ENTITIES = [
     file: '/data/onin-war-1467-clans/shiba.geojson',
     initiallyVisible: true,
     // Clan territories traced from a map image rather than a surveyed
-    // source, so (like the Achaemenid Empire entry) they render with a
-    // dashed "approximate" border.
+    // source (like the Achaemenid Empire entry). Borders always render
+    // solid; this flag is kept as provenance metadata only.
     borderPrecision: 'approximate',
     style: {
       fillColor: '#5fd7d2',
       fillOpacity: 0.5,
       lineColor: '#3e8c88',
       lineWidth: 2.2,
-      lineDasharray: [2, 1.5],
       textColor: '#31706d',
     },
     source: {
@@ -574,15 +553,14 @@ export const HISTORICAL_ENTITIES = [
     file: '/data/onin-war-1467-clans/shimazu.geojson',
     initiallyVisible: true,
     // Clan territories traced from a map image rather than a surveyed
-    // source, so (like the Achaemenid Empire entry) they render with a
-    // dashed "approximate" border.
+    // source (like the Achaemenid Empire entry). Borders always render
+    // solid; this flag is kept as provenance metadata only.
     borderPrecision: 'approximate',
     style: {
       fillColor: '#9b0c0e',
       fillOpacity: 0.5,
       lineColor: '#650809',
       lineWidth: 2.2,
-      lineDasharray: [2, 1.5],
       textColor: '#510607',
     },
     source: {
@@ -599,15 +577,14 @@ export const HISTORICAL_ENTITIES = [
     file: '/data/onin-war-1467-clans/shoni.geojson',
     initiallyVisible: true,
     // Clan territories traced from a map image rather than a surveyed
-    // source, so (like the Achaemenid Empire entry) they render with a
-    // dashed "approximate" border.
+    // source (like the Achaemenid Empire entry). Borders always render
+    // solid; this flag is kept as provenance metadata only.
     borderPrecision: 'approximate',
     style: {
       fillColor: '#e5cc1c',
       fillOpacity: 0.5,
       lineColor: '#958512',
       lineWidth: 2.2,
-      lineDasharray: [2, 1.5],
       textColor: '#776a0f',
     },
     source: {
@@ -624,15 +601,14 @@ export const HISTORICAL_ENTITIES = [
     file: '/data/onin-war-1467-clans/takeda.geojson',
     initiallyVisible: true,
     // Clan territories traced from a map image rather than a surveyed
-    // source, so (like the Achaemenid Empire entry) they render with a
-    // dashed "approximate" border.
+    // source (like the Achaemenid Empire entry). Borders always render
+    // solid; this flag is kept as provenance metadata only.
     borderPrecision: 'approximate',
     style: {
       fillColor: '#fa0a0a',
       fillOpacity: 0.5,
       lineColor: '#a20606',
       lineWidth: 2.2,
-      lineDasharray: [2, 1.5],
       textColor: '#820505',
     },
     source: {
@@ -649,15 +625,14 @@ export const HISTORICAL_ENTITIES = [
     file: '/data/onin-war-1467-clans/toki.geojson',
     initiallyVisible: true,
     // Clan territories traced from a map image rather than a surveyed
-    // source, so (like the Achaemenid Empire entry) they render with a
-    // dashed "approximate" border.
+    // source (like the Achaemenid Empire entry). Borders always render
+    // solid; this flag is kept as provenance metadata only.
     borderPrecision: 'approximate',
     style: {
       fillColor: '#690f9b',
       fillOpacity: 0.5,
       lineColor: '#440a65',
       lineWidth: 2.2,
-      lineDasharray: [2, 1.5],
       textColor: '#370851',
     },
     source: {
@@ -674,15 +649,14 @@ export const HISTORICAL_ENTITIES = [
     file: '/data/onin-war-1467-clans/uesugi.geojson',
     initiallyVisible: true,
     // Clan territories traced from a map image rather than a surveyed
-    // source, so (like the Achaemenid Empire entry) they render with a
-    // dashed "approximate" border.
+    // source (like the Achaemenid Empire entry). Borders always render
+    // solid; this flag is kept as provenance metadata only.
     borderPrecision: 'approximate',
     style: {
       fillColor: '#fcf9f7',
       fillOpacity: 0.5,
       lineColor: '#a4a2a1',
       lineWidth: 2.2,
-      lineDasharray: [2, 1.5],
       textColor: '#838180',
     },
     source: {
@@ -699,15 +673,14 @@ export const HISTORICAL_ENTITIES = [
     file: '/data/onin-war-1467-clans/utsunomiya.geojson',
     initiallyVisible: true,
     // Clan territories traced from a map image rather than a surveyed
-    // source, so (like the Achaemenid Empire entry) they render with a
-    // dashed "approximate" border.
+    // source (like the Achaemenid Empire entry). Borders always render
+    // solid; this flag is kept as provenance metadata only.
     borderPrecision: 'approximate',
     style: {
       fillColor: '#733e0e',
       fillOpacity: 0.5,
       lineColor: '#4b2809',
       lineWidth: 2.2,
-      lineDasharray: [2, 1.5],
       textColor: '#3c2007',
     },
     source: {
@@ -724,15 +697,14 @@ export const HISTORICAL_ENTITIES = [
     file: '/data/onin-war-1467-clans/yamana.geojson',
     initiallyVisible: true,
     // Clan territories traced from a map image rather than a surveyed
-    // source, so (like the Achaemenid Empire entry) they render with a
-    // dashed "approximate" border.
+    // source (like the Achaemenid Empire entry). Borders always render
+    // solid; this flag is kept as provenance metadata only.
     borderPrecision: 'approximate',
     style: {
       fillColor: '#46aff5',
       fillOpacity: 0.5,
       lineColor: '#2e729f',
       lineWidth: 2.2,
-      lineDasharray: [2, 1.5],
       textColor: '#245b7f',
     },
     source: {

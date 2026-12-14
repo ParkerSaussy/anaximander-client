@@ -64,7 +64,6 @@ export function buildHistoricalSourcesAndLayers(entities) {
         paint: {
           'line-color': entity.style.lineColor,
           'line-width': entity.style.lineWidth,
-          ...(entity.style.lineDasharray ? { 'line-dasharray': entity.style.lineDasharray } : {}),
         },
       },
       {
@@ -92,8 +91,19 @@ export function buildHistoricalSourcesAndLayers(entities) {
   return { sources, layers }
 }
 
-/** Highlights the topmost visible historical entity under the pointer. */
+// Border color used to highlight whichever entity is currently hovered,
+// overriding its own lineColor so the boundary reads clearly regardless
+// of the entity's own fill/line colors.
+const HOVER_LINE_COLOR = '#000000'
+
+/**
+ * Highlights the topmost visible historical entity under the pointer —
+ * boosting its fill opacity and redrawing its border in black so it's
+ * unambiguous which entity is about to be clicked — and switches the
+ * cursor to a pointer over it to signal that it's clickable.
+ */
 export function enableHistoricalHover(map, entities, initiallyEnabled = true) {
+  const canvas = map.getCanvas()
   const overlays = new Map(entities.map((entity) => {
     const [fill, line] = historicalLayerIds(entity.id)
     return [fill, { fill, line, style: entity.style }]
@@ -105,13 +115,20 @@ export function enableHistoricalHover(map, entities, initiallyEnabled = true) {
     if (hovered === next) return
     if (hovered) {
       if (map.getLayer(hovered.fill)) map.setPaintProperty(hovered.fill, 'fill-opacity', hovered.style.fillOpacity)
-      if (map.getLayer(hovered.line)) map.setPaintProperty(hovered.line, 'line-width', hovered.style.lineWidth)
+      if (map.getLayer(hovered.line)) {
+        map.setPaintProperty(hovered.line, 'line-width', hovered.style.lineWidth)
+        map.setPaintProperty(hovered.line, 'line-color', hovered.style.lineColor)
+      }
     }
     hovered = next
     if (hovered) {
       map.setPaintProperty(hovered.fill, 'fill-opacity', Math.min(1, hovered.style.fillOpacity + 0.12))
-      if (map.getLayer(hovered.line)) map.setPaintProperty(hovered.line, 'line-width', hovered.style.lineWidth + 0.6)
+      if (map.getLayer(hovered.line)) {
+        map.setPaintProperty(hovered.line, 'line-width', hovered.style.lineWidth + 0.6)
+        map.setPaintProperty(hovered.line, 'line-color', HOVER_LINE_COLOR)
+      }
     }
+    canvas.style.cursor = hovered ? 'pointer' : ''
   }
 
   function onMouseMove(event) {
@@ -124,7 +141,7 @@ export function enableHistoricalHover(map, entities, initiallyEnabled = true) {
   const clear = () => setHovered(null)
   map.on('mousemove', onMouseMove)
   map.on('movestart', clear)
-  map.getCanvas().addEventListener('mouseleave', clear)
+  canvas.addEventListener('mouseleave', clear)
 
   return {
     setEnabled(value) {
@@ -135,7 +152,7 @@ export function enableHistoricalHover(map, entities, initiallyEnabled = true) {
       clear()
       map.off('mousemove', onMouseMove)
       map.off('movestart', clear)
-      map.getCanvas().removeEventListener('mouseleave', clear)
+      canvas.removeEventListener('mouseleave', clear)
     },
   }
 }
