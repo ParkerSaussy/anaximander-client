@@ -35,6 +35,13 @@
   opacity: 0.85;
 }
 
+.server-status {
+  margin-left: auto;
+  padding-left: 12px;
+  color: #fff;
+  text-align: right;
+}
+
 .site-footer {
   position: absolute;
   /* Lines up with MapLibre's own scale/attribution row at the very

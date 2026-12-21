@@ -49,7 +49,13 @@ The map currently supports:
 
 [src/data/api.js](./src/data/api.js) exports an `API` registry containing the
 implemented server route URLs and a `viewInstances(contextId, viewId)` builder.
-It does not make requests; the map still uses bundled data. The server base URL
+On startup, `App` calls `checkServerStatus` in
+[src/data/serverStatus.js](./src/data/serverStatus.js), which fetches
+`API.testUrl`. The header reports whether the server is connected or
+unavailable; failures are also logged in the browser console. This checks only
+the test route, not database health. The map still uses bundled data.
+
+The server base URL
 defaults to `http://localhost:3000`. Set `VITE_API_BASE_URL` to the server root
 (without `/api`) when running or building Vite to use another backend. For
 example:
@@ -153,6 +159,7 @@ npm install
 npm run dev      # start the dev server
 npm run build    # production build
 npm run lint     # lint
+npm test         # run tests in test/
 npm run preview  # preview a production build locally
 ```
 
