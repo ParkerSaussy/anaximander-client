@@ -45,6 +45,24 @@ The map currently supports:
   boundaries directly on the live basemap and exporting them in the exact
   format this app expects — see "Drawing a new boundary in-app" below.
 
+## Server API URLs
+
+[src/data/api.js](./src/data/api.js) exports an `API` registry containing the
+implemented server route URLs and a `viewInstances(contextId, viewId)` builder.
+It does not make requests; the map still uses bundled data. The server base URL
+defaults to `http://localhost:3000`. Set `VITE_API_BASE_URL` to the server root
+(without `/api`) when running or building Vite to use another backend. For
+example:
+
+```sh
+VITE_API_BASE_URL=https://example.com npm run build
+```
+
+Only the server's `/api/test` route currently allows cross-origin browser
+requests. Other routes need a same-origin proxy or appropriate server CORS
+configuration before the browser can access them. Use HTTPS for a deployed
+HTTPS frontend.
+
 ## Adding a new historical entity
 
 Adding another empire/city/polity to the map takes two steps, no other
