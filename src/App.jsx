@@ -9,7 +9,7 @@ import './App.css'
 const currentYear = new Date().getFullYear()
 
 function App() {
-  const [contextId, setContextId] = useState('')
+  const [context, setContext] = useState(null)
 
   return (
     <div className="app">
@@ -18,9 +18,9 @@ function App() {
           <img src="/favicon.svg" className="site-logo__icon" alt="" />
           Anaximander
         </a>
-        <ContextSelector value={contextId} onChange={setContextId} />
+        <ContextSelector value={context?.id ?? ''} onChange={(selected) => setContext({ ...selected })} />
       </header>
-      <MapView>
+      <MapView context={context}>
         {(map, { isDrawMode, closeDrawMode }) => (
           <>
             <footer className="site-footer">

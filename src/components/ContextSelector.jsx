@@ -57,7 +57,7 @@ function ContextSelector({ value, onChange }) {
   }
 
   function selectOption(index) {
-    onChange(contexts[index].id)
+    onChange(contexts[index])
     setIsOpen(false)
   }
 

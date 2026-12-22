@@ -87,13 +87,8 @@ function buildEntitySnippet({ id, name, year, yearLabel, file, fillColor, lineCo
 /**
  * The "draw a new map" authoring panel: sketch a polygon (or several, for
  * multi-part shapes like island chains) directly on the live basemap
- * using Terra Draw, then export both the GeoJSON geometry file and a
- * ready-to-paste src/data/historicalEntities.js entry for it.
- *
- * This is a drawing/export tool, not a persistence layer — there's no
- * backend here, so "saving" means downloading a file and copying a code
- * snippet, which you then add to the repo by hand, the same as any other
- * historical entity (see README.md's "Adding a new historical entity").
+ * using Terra Draw, then export the GeoJSON geometry and a legacy metadata
+ * snippet. The server-backed map does not read the snippet.
  */
 function DrawPanel({ map, onClose }) {
   const [name, setName] = useState('')
@@ -256,7 +251,7 @@ function DrawPanel({ map, onClose }) {
             </button>
           </div>
           <p className="draw-panel__export-hint">
-            Save this into public/data/, then paste the entry below into src/data/historicalEntities.js:
+            Add the downloaded geometry to the server separately. The legacy entry below is not used by the current map:
           </p>
           <textarea className="draw-panel__code" readOnly value={exported.entryText} onFocus={(e) => e.target.select()} />
           <button type="button" onClick={handleCopyEntry}>

@@ -77,6 +77,7 @@ export class LayerToggleControl {
     this._visible = !this._visible
     this._updateButton()
     this._applyVisibility()
+    this._onVisibilityChange?.(this._visible)
   }
 
   _applyVisibility() {

@@ -13,16 +13,18 @@
  * standalone buttons competing for space.
  */
 export class EmpireOverlayMenuControl {
-  constructor(items) {
+  constructor(items, onVisibilityChange) {
     // items: Array<{ id, label, layerIds, initiallyVisible? }>
     this._items = items.map((item) => ({
       ...item,
       visible: item.initiallyVisible ?? true,
     }))
     this._open = false
+    this._onVisibilityChange = onVisibilityChange
     this._onButtonClick = this._onButtonClick.bind(this)
     this._onDocumentClick = this._onDocumentClick.bind(this)
     this._onDocumentKeydown = this._onDocumentKeydown.bind(this)
+    this._applyAll = this._applyAll.bind(this)
   }
 
   onAdd(map) {
@@ -36,7 +38,7 @@ export class EmpireOverlayMenuControl {
     this._button.className = 'maplibregl-ctrl-icon layer-toggle-ctrl empire-menu-ctrl'
     this._button.setAttribute('aria-haspopup', 'true')
     this._button.setAttribute('aria-expanded', 'false')
-    this._button.setAttribute('aria-label', 'Historical empires')
+    this._button.setAttribute('aria-label', 'Historical layers')
     this._button.innerHTML =
       '<svg viewBox="0 0 20 20" width="16" height="16" focusable="false" aria-hidden="true">' +
       '<path d="M10 3.5 17 8l-7 4.5L3 8z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />' +
@@ -46,7 +48,7 @@ export class EmpireOverlayMenuControl {
 
     this._label = document.createElement('span')
     this._label.className = 'layer-toggle-ctrl-label'
-    this._label.textContent = 'Historical Empires'
+    this._label.textContent = 'Historical Layers'
 
     this._panel = document.createElement('div')
     this._panel.className = 'empire-menu-panel'
@@ -54,7 +56,7 @@ export class EmpireOverlayMenuControl {
 
     const heading = document.createElement('div')
     heading.className = 'empire-menu-panel__heading'
-    heading.textContent = 'Historical empires'
+    heading.textContent = 'Historical layers'
     this._panel.appendChild(heading)
 
     for (const item of this._items) {
@@ -67,6 +69,7 @@ export class EmpireOverlayMenuControl {
       checkbox.addEventListener('change', () => {
         item.visible = checkbox.checked
         this._applyVisibility(item)
+        this._onVisibilityChange?.(this._items.filter((entry) => entry.visible).map((entry) => entry.id))
       })
 
       const text = document.createElement('span')
@@ -81,19 +84,17 @@ export class EmpireOverlayMenuControl {
     this._container.appendChild(this._label)
     this._container.appendChild(this._panel)
 
-    const applyAll = () => {
-      for (const item of this._items) this._applyVisibility(item)
-    }
     if (map.isStyleLoaded()) {
-      applyAll()
+      this._applyAll()
     } else {
-      map.once('load', applyAll)
+      map.once('load', this._applyAll)
     }
 
     return this._container
   }
 
   onRemove() {
+    this._map.off('load', this._applyAll)
     this._button.removeEventListener('click', this._onButtonClick)
     document.removeEventListener('click', this._onDocumentClick)
     document.removeEventListener('keydown', this._onDocumentKeydown)
@@ -140,5 +141,9 @@ export class EmpireOverlayMenuControl {
         this._map.setLayoutProperty(id, 'visibility', visibility)
       }
     }
+  }
+
+  _applyAll() {
+    for (const item of this._items) this._applyVisibility(item)
   }
 }

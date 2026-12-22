@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   Map as MapLibreMap,
   NavigationControl,
@@ -13,10 +13,9 @@ import { LayerToggleControl } from './layerToggleControl'
 import { EmpireOverlayMenuControl } from './empireOverlayMenuControl'
 import { DrawModeControl } from './DrawModeControl'
 import { enableCityInteractions } from './cityInteractions'
-import { buildHistoricalSourcesAndLayers, enableHistoricalHover, historicalLayerIds } from './historicalOverlayStyle'
-import { HISTORICAL_ENTITIES } from '../data/historicalEntities'
-import cities from '../data/cities.json'
-import { citiesToGeoJSON } from '../data/cities'
+import { enableHistoricalHover, historicalLayerIds } from './historicalOverlayStyle'
+import { viewLayerStyle } from './viewLayerStyle'
+import { buildViewData, getViewInstances, prepareContext, visibleViewNodes } from '../data/viewInstances'
 import './MapView.css'
 
 // MapLibre loads its own worker script at runtime by constructing a URL
@@ -35,11 +34,7 @@ setWorkerUrl(maplibreWorkerUrl)
 const COUNTRY_BORDER_LAYER_IDS = ['country-boundaries', 'country-labels']
 const CITY_LAYER_IDS = ['city-circles', 'city-labels']
 
-// Sources/layers for every historical overlay listed in
-// src/data/historicalEntities.js — one checkable item per entity in the
-// "Historical Empires" dropdown menu (see EmpireOverlayMenuControl) below.
-const { sources: historicalSources, layers: historicalLayers } =
-  buildHistoricalSourcesAndLayers(HISTORICAL_ENTITIES)
+const EMPTY_NODES = { type: 'FeatureCollection', features: [] }
 
 // Topographic basemap rendered client-side from raw elevation data (the
 // free, public-domain "Terrarium" DEM tiles), rather than from pre-rendered
@@ -71,11 +66,8 @@ const DEFAULT_STYLE = {
     },
     cities: {
       type: 'geojson',
-      generateId: true,
-      data: citiesToGeoJSON(cities),
+      data: EMPTY_NODES,
     },
-    // One geojson source per entry in src/data/historicalEntities.js.
-    ...historicalSources,
   },
   layers: [
     {
@@ -119,9 +111,6 @@ const DEFAULT_STYLE = {
         'hillshade-highlight-color': '#ffffff',
       },
     },
-    // Fill/line/label layers for every entry in
-    // src/data/historicalEntities.js (see historicalOverlayStyle.js).
-    ...historicalLayers,
     {
       id: 'country-boundaries',
       type: 'line',
@@ -206,20 +195,26 @@ function MapView({
   style = DEFAULT_STYLE,
   center = DEFAULT_CENTER,
   zoom = DEFAULT_ZOOM,
+  context,
   onLoad,
   children,
 }) {
   const containerRef = useRef(null)
   const mapRef = useRef(null)
   const drawControlRef = useRef(null)
+  const cityInteractionsRef = useRef(null)
+  const historicalHoverRef = useRef(null)
+  const citiesVisibleRef = useRef(true)
+  const isDrawingRef = useRef(false)
   const [map, setMap] = useState(null)
   const [isDrawMode, setIsDrawMode] = useState(false)
+  const [viewStatus, setViewStatus] = useState(null)
+  const setup = useMemo(() => context ? prepareContext(context) : null, [context])
+  const statusMessage = !setup ? '' : viewStatus?.context === context
+    ? viewStatus.message
+    : [...setup.warnings, ...(setup.view ? ['Loading view...'] : [])].join(' ')
 
   useEffect(() => {
-    let historicalHover = null
-    let cityInteractions = null
-    let isDrawing = false
-    let citiesVisible = true
     const instance = new MapLibreMap({
       container: containerRef.current,
       style,
@@ -249,13 +244,13 @@ function MapView({
     instance.addControl(
       new LayerToggleControl(CITY_LAYER_IDS, {
         initiallyVisible: true,
-        label: 'Toggle Cities',
+        label: 'Toggle Nodes',
         iconClassName: 'city-ctrl',
-        onAriaLabel: 'Hide cities',
-        offAriaLabel: 'Show cities',
+        onAriaLabel: 'Hide nodes',
+        offAriaLabel: 'Show nodes',
         onVisibilityChange: (visible) => {
-          citiesVisible = visible
-          cityInteractions?.setEnabled(visible && !isDrawing)
+          citiesVisibleRef.current = visible
+          cityInteractionsRef.current?.setEnabled(visible && !isDrawingRef.current)
         },
         iconSvg:
           '<svg viewBox="0 0 20 20" width="16" height="16" focusable="false" aria-hidden="true">' +
@@ -265,22 +260,11 @@ function MapView({
       }),
       'top-right',
     )
-    instance.addControl(
-      new EmpireOverlayMenuControl(
-        HISTORICAL_ENTITIES.map((entity) => ({
-          id: entity.id,
-          label: `${entity.name} (${entity.yearLabel})`,
-          layerIds: historicalLayerIds(entity.id),
-          initiallyVisible: entity.initiallyVisible,
-        })),
-      ),
-      'top-right',
-    )
     const drawControl = new DrawModeControl({
       onToggle: (active) => {
-        isDrawing = active
-        historicalHover?.setEnabled(!active)
-        cityInteractions?.setEnabled(citiesVisible && !active)
+        isDrawingRef.current = active
+        historicalHoverRef.current?.setEnabled(!active)
+        cityInteractionsRef.current?.setEnabled(citiesVisibleRef.current && !active)
         setIsDrawMode(active)
       },
     })
@@ -290,7 +274,6 @@ function MapView({
     instance.addControl(new AttributionControl({ compact: true }))
 
     instance.on('load', () => {
-      historicalHover = enableHistoricalHover(instance, HISTORICAL_ENTITIES, !isDrawing)
       if (instance.getLayer('city-circles')) {
         const popup = new Popup({
           closeOnClick: false,
@@ -298,7 +281,7 @@ function MapView({
           className: 'city-popup',
           maxWidth: 'min(300px, calc(100vw - 32px))',
         })
-        cityInteractions = enableCityInteractions(instance, popup, citiesVisible && !isDrawing)
+        cityInteractionsRef.current = enableCityInteractions(instance, popup, citiesVisibleRef.current && !isDrawingRef.current)
       }
       // Collapse the attribution control to its small icon on load; by
       // default it opens expanded even with `compact: true` (that option
@@ -316,10 +299,10 @@ function MapView({
     mapRef.current = instance
 
     return () => {
-      historicalHover?.remove()
-      cityInteractions?.remove()
-      instance.remove()
+      cityInteractionsRef.current?.remove()
+      cityInteractionsRef.current = null
       mapRef.current = null
+      instance.remove()
       drawControlRef.current = null
       setMap(null)
     }
@@ -328,12 +311,104 @@ function MapView({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
+  useEffect(() => {
+    if (!map || !context) return
+
+    const controller = new AbortController()
+    const addedLayers = []
+    const addedSources = []
+    let control = null
+    let hover = null
+    const warnings = [...setup.warnings]
+    const clearView = () => {
+      hover?.remove()
+      if (historicalHoverRef.current === hover) historicalHoverRef.current = null
+      hover = null
+      if (control) map.removeControl(control)
+      control = null
+      cityInteractionsRef.current?.setEnabled(false)
+      map.getSource('cities').setData(EMPTY_NODES)
+      cityInteractionsRef.current?.setEnabled(citiesVisibleRef.current && !isDrawingRef.current)
+      for (const id of addedLayers.reverse()) if (map.getLayer(id)) map.removeLayer(id)
+      for (const id of addedSources.reverse()) if (map.getSource(id)) map.removeSource(id)
+      addedLayers.length = 0
+      addedSources.length = 0
+    }
+
+    if (setup.camera) map.jumpTo(setup.camera)
+    if (!setup.view) {
+      console.error('Unable to select the initial view:', context.id, setup.warnings)
+    } else {
+      getViewInstances(context.id, setup.view.id, controller.signal)
+        .then((response) => {
+          if (controller.signal.aborted) return
+          const data = buildViewData(response)
+          for (const entity of data.entities) {
+            if (!entity.geojson) continue
+            const style = viewLayerStyle(entity)
+            map.addSource(style.sourceId, style.source)
+            addedSources.push(style.sourceId)
+            for (const layer of style.layers) {
+              map.addLayer(layer, 'country-boundaries')
+              addedLayers.push(layer.id)
+            }
+          }
+          const updateNodes = (ids) => {
+            cityInteractionsRef.current?.setEnabled(false)
+            map.getSource('cities').setData(visibleViewNodes(data, new Set(ids)))
+            cityInteractionsRef.current?.setEnabled(citiesVisibleRef.current && !isDrawingRef.current)
+          }
+          updateNodes(data.entities.map((entity) => entity.id))
+          if (data.entities.length) {
+            control = new EmpireOverlayMenuControl(
+              data.entities.map((entity) => ({
+                id: entity.id,
+                label: entity.name,
+                layerIds: entity.geojson ? historicalLayerIds(entity.id) : [],
+              })),
+              updateNodes,
+            )
+            map.addControl(control, 'top-right')
+            hover = enableHistoricalHover(map, data.entities.filter((entity) => entity.geojson), !isDrawingRef.current)
+            historicalHoverRef.current = hover
+          }
+          if (data.unavailable.length) {
+            const message = `${data.unavailable.length} node(s) could not be displayed because their base coordinates or size are missing or invalid.`
+            console.error(message, data.unavailable)
+            warnings.push(message)
+          }
+          if (data.withoutGeometry.length) {
+            const message = `${data.withoutGeometry.length} layer(s) have no boundary geometry.`
+            console.error(message, data.withoutGeometry)
+            warnings.push(message)
+          }
+          setViewStatus({ context, message: warnings.join(' ') })
+        })
+        .catch((error) => {
+          if (!controller.signal.aborted) {
+            clearView()
+            console.error('Unable to load the selected view:', error)
+            setViewStatus({ context, message: [...warnings, 'Unable to load the selected view.'].join(' ') })
+          }
+        })
+    }
+
+    return () => {
+      controller.abort()
+      if (mapRef.current !== map) return
+      clearView()
+    }
+  }, [map, context, setup])
+
   const closeDrawMode = useCallback(() => drawControlRef.current?.setActive(false), [])
 
   return (
     <div className="map-view">
       <div ref={containerRef} className="map-view__canvas" />
       <div className="map-view__overlay">
+        {statusMessage && (
+          <div className="map-view__status" role="status">{statusMessage}</div>
+        )}
         {/* `closeDrawMode` only dereferences `drawControlRef.current` when
             the callback actually *runs* (from DrawPanel's close button),
             not while this render-prop call is being evaluated -- the

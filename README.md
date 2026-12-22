@@ -29,30 +29,27 @@ The map currently supports:
 - **A modern-day country borders & labels overlay**, toggleable
   independently of everything else, for orienting against today's political
   map.
-- **City markers and names**, initially visible and independently toggleable,
-  currently including Rome and Ctesiphon. Click a city marker to open its
-  name, known founding date, and historical description in a popup; click
-  the marker again or use the close button to dismiss it.
-- **One historical overlay so far**: the Achaemenid (Persian) Empire at its
-  approximate extent around 500 BCE, shown as a filled, labeled region with
-  a dashed border (dashed to flag that the underlying data marks this
-  boundary as approximate, not precise). Hovering over a visible historical
-  boundary subtly highlights it.
-- A **"Historical Empires" dropdown menu** with one checkable item per
-  entity, generated from a small metadata index rather than hand-written
-  per entity — see "Adding a new historical entity" below.
+- **Historical layers and nodes** loaded from the selected context's view
+  with index 1. The "Historical Layers" menu toggles each layer and its
+  associated nodes; nodes shared with another visible layer remain visible.
+  Nodes can also be toggled together, and clicking one opens its details.
 - An **in-app "Draw a new map" mode** for sketching new historical
-  boundaries directly on the live basemap and exporting them in the exact
-  format this app expects — see "Drawing a new boundary in-app" below.
+  boundaries directly on the live basemap and exporting their geometry — see
+  "Drawing a new boundary in-app" below.
 - A **context selector** populated from the server. It starts with no
-  selection; selecting a context does not yet change the map.
+  selection; selecting a context centers the map and loads its initial view.
+  Until a context is selected, no historical layers or nodes are shown.
 
 ## Server API URLs
 
 [src/data/api.js](./src/data/api.js) exports an `API` registry containing the
 implemented server route URLs and a `viewInstances(contextId, viewId)` builder.
-The context selector fetches `API.contextsUrl` on startup and shows an error
-if it cannot load the list. The map still uses bundled data.
+The context selector fetches `API.contextsUrl` on startup. When a context is
+selected, the map jumps to its `center_lng`, `center_lat`, and optional `zoom`
+and fetches `API.viewInstances` for its unique view with index 1. The server
+must return linked base nodes and layers in that response. Missing views,
+invalid centers, and loading failures are reported on the map. Nodes without
+usable base coordinates and size cannot be displayed and are reported.
 
 API URLs default to `http://localhost:3000`. Set `VITE_API_BASE_URL` to the
 server root (without `/api`) when running or building Vite to use a different
@@ -65,42 +62,14 @@ VITE_API_BASE_URL=https://example.com npm run build
 The server currently allows credential-free cross-origin requests from any
 origin. Use an HTTPS backend URL for a deployed HTTPS frontend.
 
-## Adding a new historical entity
+## Historical data
 
-Adding another empire/city/polity to the map takes two steps, no other
-file needs to change:
-
-1. Add its GeoJSON geometry file to [public/data/](./public/data/). You can
-   source this from an existing historical dataset, trace it yourself in an
-   external tool like [geojson.io](https://geojson.io/) or
-   [QGIS](https://qgis.org/), or draw it directly in the app — see
-   "Drawing a new boundary in-app" below.
-2. Add one entry to
-   [src/data/historicalEntities.js](./src/data/historicalEntities.js) —
-   name, approximate year, colors, and source/license — pointing at that
-   file.
-
-[src/components/historicalOverlayStyle.js](./src/components/historicalOverlayStyle.js)
-generates the matching MapLibre source and fill/line/label layers, and
-`MapView.jsx` generates the dropdown's checkbox, for every entry in that
-index automatically.
-
-## Adding a city
-
-Add a record to [src/data/cities.json](./src/data/cities.json) with a name,
-a brief historical `description`, a `founded` date, numeric `lat` and `long`
-fields in degrees, and an integer `size` from 1 to 5. Express founding dates
-as a year (for example, `331 BCE`), an approximate range in chronological
-order (for example, `800 BCE - 701 BCE`), a century (for example,
-`12th century BCE`), or JSON `null` when unknown. A range or century represents an estimate,
-not an exact founding date. For archaeological sites and regions rather than
-individual cities, dates may describe early occupation or construction;
-natural features without a meaningful founding date are marked `null`.
-Keep descriptions to roughly four sentences or fewer, mentioning rulers or
-communities, the place's role, and a distinctive historical detail where
-known. Avoid repeating a founding date already shown in the popup.
-The size controls the circle's radius, from 1.8 to 9 pixels. City
-locations are approximate; verify coordinates against your sources.
+Historical layers and nodes now come from the server's view instances, rather
+than the bundled city and historical-entity files. Add or associate records
+on the server; see its
+[endpoint map](https://github.com/ParkerSaussy/anaximander-server/blob/main/docs/ENDPOINT_MAP.md)
+and database documentation. Layer-instance geometry and color override the
+base layer's values when present.
 
 ## Drawing a new boundary in-app
 
@@ -114,14 +83,11 @@ shape directly on the basemap instead of using an external tool:
   single `MultiPolygon` feature on export.
 - Set a name, an approximate year (negative for BCE), and fill/border
   colors; both update the live preview as you draw.
-- **Export** generates a GeoJSON file (download it straight into
-  [public/data/](./public/data/)) and a ready-to-paste entry for
-  [src/data/historicalEntities.js](./src/data/historicalEntities.js) — copy
-  it in and the new entity shows up in the "Historical Empires" dropdown.
+- **Export** generates a GeoJSON file and a legacy metadata snippet. The
+  snippet is not used by the server-backed map.
 
-This is a drawing/export tool only, not a persistence layer: there's no
-backend, so "saving" means downloading a file and committing it like any
-other historical entity.
+This is a drawing/export tool only, not a persistence layer. The exported
+geometry must be added to the server's historical data separately.
 
 ## Roadmap
 

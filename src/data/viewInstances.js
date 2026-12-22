@@ -1,0 +1,128 @@
+import { API } from './api.js'
+
+export async function getViewInstances(contextId, viewId, signal) {
+  const response = await fetch(API.viewInstances(contextId, viewId), { signal })
+  if (!response.ok) {
+    throw new Error(`View instances request failed: HTTP ${response.status}`)
+  }
+  const data = await response.json()
+  if (!Array.isArray(data?.layer_instances) || !Array.isArray(data?.node_instances)) {
+    throw new Error('View instances request returned an unexpected response')
+  }
+  return data
+}
+
+export function getInitialView(context) {
+  const views = Array.isArray(context.views) ? context.views.filter((view) => view?.index === 1) : []
+  if (views.length !== 1 || typeof views[0].id !== 'string' || !views[0].id) {
+    throw new Error('This context must have exactly one view with index 1.')
+  }
+  return views[0]
+}
+
+export function prepareContext(context) {
+  const warnings = []
+  let camera = null
+  if (Number.isFinite(context.center_lat) && Math.abs(context.center_lat) <= 90 &&
+      Number.isFinite(context.center_lng) && Math.abs(context.center_lng) <= 180) {
+    camera = { center: [context.center_lng, context.center_lat] }
+    if (context.zoom != null) {
+      if (Number.isFinite(context.zoom) && context.zoom >= 0 && context.zoom <= 24) camera.zoom = context.zoom
+      else warnings.push('This context has an invalid zoom level.')
+    }
+  } else {
+    warnings.push('This context has no valid map center.')
+  }
+  let view = null
+  try {
+    view = getInitialView(context)
+  } catch (error) {
+    warnings.push(error.message)
+  }
+  return { camera, view, warnings }
+}
+
+function isGeoJSON(value) {
+  if (!value || typeof value !== 'object') return false
+  if (value.type === 'FeatureCollection') {
+    return Array.isArray(value.features) && value.features.every((feature) => feature?.type === 'Feature' && isGeoJSON(feature))
+  }
+  if (value.type === 'Feature') return value.geometry === null || isGeoJSON(value.geometry)
+  if (value.type === 'GeometryCollection') {
+    return Array.isArray(value.geometries) && value.geometries.every(isGeoJSON)
+  }
+  return ['Polygon', 'MultiPolygon', 'LineString', 'MultiLineString', 'Point', 'MultiPoint'].includes(value.type) &&
+    Array.isArray(value.coordinates)
+}
+
+export function buildViewData({ layer_instances: layers, node_instances: nodes }) {
+  const nodeIds = new Set()
+  const layerIds = new Set()
+  const entities = layers.map((instance) => {
+    if (typeof instance?.id !== 'string' || !instance.id ||
+        typeof instance.name !== 'string' || !instance.name.trim() ||
+        !Array.isArray(instance.node_instance_ids) ||
+        instance.node_instance_ids.some((id) => typeof id !== 'string' || !id)) {
+      throw new Error('Invalid layer instance in view response')
+    }
+    if (layerIds.has(instance.id)) throw new Error(`Duplicate layer instance: ${instance.id}`)
+    layerIds.add(instance.id)
+    instance.node_instance_ids.forEach((id) => nodeIds.add(id))
+    const color = instance.color ?? instance.layer?.color ?? '#8a5a17'
+    if (!/^#[0-9a-f]{6}$/i.test(color)) throw new Error(`Invalid color for layer ${instance.name}`)
+    const geojson = instance.geojson ?? instance.layer?.geojson ?? null
+    if (geojson !== null && !isGeoJSON(geojson)) {
+      throw new Error(`Invalid geometry for layer ${instance.name}`)
+    }
+    return {
+      id: instance.id,
+      name: instance.name,
+      nodeIds: instance.node_instance_ids,
+      geojson,
+      style: { fillColor: color, fillOpacity: 0.5, lineColor: color, lineWidth: 2, textColor: color },
+    }
+  })
+
+  const features = []
+  const unavailable = []
+  const seen = new Set()
+  for (const instance of nodes) {
+    if (!instance || typeof instance.id !== 'string' || !instance.id) {
+      throw new Error('Invalid node instance in view response')
+    }
+    if (!nodeIds.has(instance.id) || seen.has(instance.id)) continue
+    seen.add(instance.id)
+    const node = instance.node
+    if (!node || !Number.isFinite(node.lat) || Math.abs(node.lat) > 90 ||
+        !Number.isFinite(node.long) || Math.abs(node.long) > 180 ||
+        !Number.isInteger(node.size) || node.size < 1 || node.size > 5) {
+      unavailable.push(instance.name || instance.id)
+      continue
+    }
+    if (typeof instance.name !== 'string' || !instance.name.trim()) {
+      throw new Error('Invalid node instance name in view response')
+    }
+    features.push({
+      type: 'Feature',
+      id: instance.id,
+      properties: {
+        name: instance.name,
+        description: instance.description_long ?? node.description_long ?? '',
+        founded: node.founded ?? null,
+        size: node.size,
+      },
+      geometry: { type: 'Point', coordinates: [node.long, node.lat] },
+    })
+  }
+  for (const id of nodeIds) {
+    if (!seen.has(id)) unavailable.push(id)
+  }
+  return { entities, features, unavailable, withoutGeometry: entities.filter((entity) => entity.geojson === null).map((entity) => entity.name) }
+}
+
+export function visibleViewNodes(viewData, visibleLayerIds) {
+  const ids = new Set(viewData.entities
+    .filter((entity) => visibleLayerIds.has(entity.id))
+    .flatMap((entity) => entity.nodeIds))
+  return { type: 'FeatureCollection', features: viewData.features.filter((feature) => ids.has(feature.id)) }
+}
