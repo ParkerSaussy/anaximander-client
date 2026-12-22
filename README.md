@@ -40,11 +40,15 @@ The map currently supports:
   selection; selecting a context centers the map and loads its initial view.
   Until a context is selected, the map displays the bundled historical
   overlays and cities.
+- A loading overlay appears while server requests or map data are loading.
+  Map interaction remains available while it is displayed.
 
 ## Server API URLs
 
 [src/data/api.js](./src/data/api.js) exports an `API` registry containing the
 implemented server route URLs and a `viewInstances(contextId, viewId)` builder.
+Wrap new API requests with `withLoading` from `src/data/loading.js` so they
+participate in the shared loading overlay.
 The context selector fetches `API.contextsUrl` on startup. When a context is
 selected, the map jumps to its `center_lng`, `center_lat`, and optional `zoom`
 and fetches `API.viewInstances` for its unique view with index 1. The server

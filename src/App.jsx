@@ -1,7 +1,9 @@
-import { useState } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 import MapView from './components/MapView'
 import DrawPanel from './components/DrawPanel'
 import ContextSelector from './components/ContextSelector'
+import LoadingSpinner from './components/LoadingSpinner'
+import { isLoading, subscribeToLoading } from './data/loading'
 import './App.css'
 
 // Computed once at module load (not during render) so oxlint's react
@@ -10,6 +12,7 @@ const currentYear = new Date().getFullYear()
 
 function App() {
   const [context, setContext] = useState(null)
+  const loading = useSyncExternalStore(subscribeToLoading, isLoading)
 
   return (
     <div className="app">
@@ -30,6 +33,7 @@ function App() {
           </>
         )}
       </MapView>
+      {loading && <LoadingSpinner />}
     </div>
   )
 }

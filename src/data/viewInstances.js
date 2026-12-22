@@ -1,15 +1,18 @@
 import { API } from './api.js'
+import { withLoading } from './loading.js'
 
-export async function getViewInstances(contextId, viewId, signal) {
-  const response = await fetch(API.viewInstances(contextId, viewId), { signal })
-  if (!response.ok) {
-    throw new Error(`View instances request failed: HTTP ${response.status}`)
-  }
-  const data = await response.json()
-  if (!Array.isArray(data?.layer_instances) || !Array.isArray(data?.node_instances)) {
-    throw new Error('View instances request returned an unexpected response')
-  }
-  return data
+export function getViewInstances(contextId, viewId, signal) {
+  return withLoading(async () => {
+    const response = await fetch(API.viewInstances(contextId, viewId), { signal })
+    if (!response.ok) {
+      throw new Error(`View instances request failed: HTTP ${response.status}`)
+    }
+    const data = await response.json()
+    if (!Array.isArray(data?.layer_instances) || !Array.isArray(data?.node_instances)) {
+      throw new Error('View instances request returned an unexpected response')
+    }
+    return data
+  })
 }
 
 export function getInitialView(context) {
