@@ -9,22 +9,24 @@ function ContextPanel({ context, selectedViewId, onSelectView, hidden }) {
 
   return (
     <section className="context-panel" aria-label="Context details" hidden={hidden}>
-      <h2 className="context-panel__heading">
-        <button
-          type="button"
-          className="context-panel__toggle"
-          aria-expanded={expanded}
-          aria-controls={contentId}
-          onClick={() => setExpanded(!expanded)}
-        >
-          <span>{context.name}</span>
-          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-            <path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" />
-          </svg>
-        </button>
-      </h2>
+      <div className={`context-panel__header${expanded && context.time_range ? ' context-panel__header--with-time-range' : ''}`}>
+        <h2 className="context-panel__heading">
+          <button
+            type="button"
+            className="context-panel__toggle"
+            aria-expanded={expanded}
+            aria-controls={contentId}
+            onClick={() => setExpanded(!expanded)}
+          >
+            <span>{context.name}</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" />
+            </svg>
+          </button>
+        </h2>
+        {expanded && context.time_range && <p className="context-panel__time-range">{context.time_range}</p>}
+      </div>
       <div id={contentId} className="context-panel__content" hidden={!expanded}>
-        {context.time_range && <p className="context-panel__time-range">{context.time_range}</p>}
         {context.description_long && <p className="context-panel__description">{context.description_long}</p>}
         <h3 className="context-panel__timeline-heading">Timeline</h3>
         {views.length ? (
