@@ -4,7 +4,7 @@
   left: 16px;
   z-index: 2;
   box-sizing: border-box;
-  width: min(560px, calc(100% - 72px));
+  width: min(620px, calc(100% - 72px));
   max-height: calc(100% - 64px);
   overflow-y: auto;
   border: 1px solid var(--border);
@@ -12,6 +12,18 @@
   background: var(--bg);
   color: var(--text-h);
   box-shadow: 4px 5px 14px rgba(0, 0, 0, 0.25);
+  animation: context-panel-slide-in 0.25s ease-out;
+}
+
+@keyframes context-panel-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 .context-panel__header {
@@ -23,7 +35,7 @@
 
 .context-panel__heading {
   margin: 0;
-  font-size: 15px;
+  font-size: 14.5px;
 }
 
 .context-panel__toggle {
@@ -54,15 +66,33 @@
   width: 14px;
   height: 14px;
   flex: none;
+  transition: transform 0.25s ease;
 }
 
 .context-panel__toggle[aria-expanded='false'] svg {
   transform: rotate(-90deg);
 }
 
+.context-panel__body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.25s ease, opacity 0.25s ease;
+}
+
+.context-panel__body--expanded {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.context-panel__body-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
 .context-panel__content {
   padding: 0 14px 14px;
-  font-size: 13px;
+  font-size: 12.5px;
   line-height: 1.5;
 }
 
@@ -70,7 +100,7 @@
   margin: 0;
   padding: 0 14px 8px;
   color: var(--text);
-  font-size: 11.5px;
+  font-size: 11px;
   line-height: 1.5;
   font-weight: 600;
 }
@@ -83,7 +113,7 @@
 
 .context-panel__timeline-heading {
   margin: 0 0 8px;
-  font-size: 12px;
+  font-size: 11.5px;
 }
 
 .context-panel__timeline {
@@ -106,11 +136,17 @@
   position: absolute;
   top: 13px;
   left: -22px;
+  box-sizing: border-box;
   width: 10px;
   height: 10px;
+  border: 1.5px solid var(--text-h);
   border-radius: 50%;
-  background: #0a1f44;
+  background: var(--bg);
   content: '';
+}
+
+.context-panel__timeline li:has(> button[aria-pressed='true'])::before {
+  background: #0a1f44;
 }
 
 .context-panel__timeline li:hover::before,
@@ -138,7 +174,7 @@
 }
 
 .context-panel__view-timeframe {
-  font-size: 11.5px;
+  font-size: 11px;
   opacity: 0.75;
 }
 
@@ -161,4 +197,15 @@
 .context-panel__empty {
   margin: 0;
   color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .context-panel {
+    animation: none;
+  }
+
+  .context-panel__toggle svg,
+  .context-panel__body {
+    transition: none;
+  }
 }

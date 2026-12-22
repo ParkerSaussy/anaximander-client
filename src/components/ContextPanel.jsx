@@ -26,25 +26,34 @@ function ContextPanel({ context, selectedViewId, onSelectView, hidden }) {
         </h2>
         {expanded && context.time_range && <p className="context-panel__time-range">{context.time_range}</p>}
       </div>
-      <div id={contentId} className="context-panel__content" hidden={!expanded}>
-        {context.description_long && <p className="context-panel__description">{context.description_long}</p>}
-        <h3 className="context-panel__timeline-heading">Timeline</h3>
-        {views.length ? (
-          <ol className="context-panel__timeline">
-            {views.map((view) => (
-              <li key={view.id}>
-                <button
-                  type="button"
-                  aria-pressed={view.id === selectedViewId}
-                  onClick={() => onSelectView(view.id)}
-                >
-                  <span>{view.name}</span>
-                  {view.timeframe && <> <span className="context-panel__view-timeframe">{view.timeframe}</span></>}
-                </button>
-              </li>
-            ))}
-          </ol>
-        ) : <p className="context-panel__empty">No views available.</p>}
+      <div
+        id={contentId}
+        className={`context-panel__body${expanded ? ' context-panel__body--expanded' : ''}`}
+        aria-hidden={!expanded}
+        inert={!expanded}
+      >
+        <div className="context-panel__body-inner">
+          <div className="context-panel__content">
+            {context.description_long && <p className="context-panel__description">{context.description_long}</p>}
+            <h3 className="context-panel__timeline-heading">Timeline</h3>
+            {views.length ? (
+              <ol className="context-panel__timeline">
+                {views.map((view) => (
+                  <li key={view.id}>
+                    <button
+                      type="button"
+                      aria-pressed={view.id === selectedViewId}
+                      onClick={() => onSelectView(view.id)}
+                    >
+                      <span>{view.name}</span>
+                      {view.timeframe && <> <span className="context-panel__view-timeframe">{view.timeframe}</span></>}
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            ) : <p className="context-panel__empty">No views available.</p>}
+          </div>
+        </div>
       </div>
     </section>
   )
