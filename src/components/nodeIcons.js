@@ -2,6 +2,7 @@ import { prepareNodeIcons } from '../data/nodeIconNames.js'
 
 const ICON_SIZE = 24
 const PIXEL_RATIO = 4
+const CAPITAL_COLOR = '#f4ff00'
 let symbols
 
 async function getSymbols() {
@@ -14,14 +15,14 @@ async function getSymbols() {
   return symbols
 }
 
-async function rasterize(symbol, color, width) {
+async function rasterize(symbol, color, width, fill = 'none') {
   const namespace = 'http://www.w3.org/2000/svg'
   const svg = document.createElementNS(namespace, 'svg')
   svg.setAttribute('xmlns', namespace)
   svg.setAttribute('viewBox', symbol.getAttribute('viewBox'))
   svg.setAttribute('width', ICON_SIZE)
   svg.setAttribute('height', ICON_SIZE)
-  svg.setAttribute('fill', 'none')
+  svg.setAttribute('fill', fill)
   svg.setAttribute('stroke', color)
   svg.setAttribute('stroke-width', width)
   svg.setAttribute('stroke-linecap', 'round')
@@ -48,17 +49,21 @@ async function rasterize(symbol, color, width) {
 }
 
 export async function registerNodeIcons(map, features, signal) {
-  if (!features.length) return []
-  const { icons, missing } = prepareNodeIcons(features, await getSymbols())
-  const capitalIcons = new Set(features
+  const iconFeatures = features.filter((feature) => Object.hasOwn(feature.properties, 'icon'))
+  if (!iconFeatures.length) return []
+  const { icons, missing } = prepareNodeIcons(iconFeatures, await getSymbols())
+  const capitalIcons = new Set(iconFeatures
     .filter((feature) => feature.properties.node_type_slug === 'capital')
     .map((feature) => feature.properties.icon))
   await Promise.all([...icons].map(async ([id, symbol]) => {
     const variants = [[id, '#1a1a1a', '2'], [`${id}-halo`, '#ffffff', '4']]
-    if (capitalIcons.has(id)) variants.push([`capital-halo-${id}`, '#f4ff00', '4'])
-    await Promise.all(variants.map(async ([imageId, color, width]) => {
+    if (capitalIcons.has(id)) {
+      variants.push([`capital-halo-${id}`, CAPITAL_COLOR, '4'])
+      if (id === 'node-icon-star') variants.push([`capital-icon-${id}`, '#1a1a1a', '2', CAPITAL_COLOR])
+    }
+    await Promise.all(variants.map(async ([imageId, color, width, fill]) => {
       if (map.hasImage(imageId)) return
-      const image = await rasterize(symbol, color, width)
+      const image = await rasterize(symbol, color, width, fill)
       if (!signal.aborted && !map.hasImage(imageId)) map.addImage(imageId, image, { pixelRatio: PIXEL_RATIO })
     }))
   }))

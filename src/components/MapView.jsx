@@ -191,7 +191,12 @@ const DEFAULT_STYLE = {
       source: 'cities',
       filter: ['has', 'icon'],
       layout: {
-        'icon-image': ['get', 'icon'],
+        'icon-image': [
+          'case',
+          ['all', ['==', ['get', 'node_type_slug'], 'capital'], ['==', ['get', 'icon'], 'node-icon-star']],
+          ['concat', 'capital-icon-', ['get', 'icon']],
+          ['get', 'icon'],
+        ],
         'icon-size': NODE_ICON_SIZE,
         'icon-allow-overlap': true,
         'icon-ignore-placement': true,

@@ -88,7 +88,7 @@ test('rejects invalid layer data and reports missing linked nodes', () => {
   assert.deepEqual(missing.withoutGeometry, ['X'])
 })
 
-test('preserves each node type and icon through icon preparation', () => {
+test('uses circles for settlements and preserves icons for other node types', () => {
   const data = buildViewData({
     layer_instances: [{ id: 'layer', name: 'Layer', node_instance_ids: ['capital', 'town', 'fort'] }],
     node_instances: [
@@ -101,10 +101,11 @@ test('preserves each node type and icon through icon preparation', () => {
     ['building-2', { id: 'building-2', children: [] }],
     ['castle', { id: 'castle', children: [] }],
   ])
-  assert.deepEqual(prepareNodeIcons(data.features, symbols).missing, [])
+  assert.equal(Object.hasOwn(data.features[1].properties, 'icon'), false)
+  assert.deepEqual(prepareNodeIcons(data.features.filter(({ properties }) => Object.hasOwn(properties, 'icon')), symbols).missing, [])
   assert.deepEqual(data.features.map(({ properties }) => [properties.node_type_slug, properties.icon]), [
     ['capital', 'node-icon-building-2'],
-    ['town-city-settlement', 'node-icon-building-2'],
+    ['town-city-settlement', undefined],
     ['fortification', 'node-icon-castle'],
   ])
 })

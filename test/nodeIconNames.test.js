@@ -1,6 +1,13 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { prepareNodeIcons } from '../src/data/nodeIconNames.js'
+import { registerNodeIcons } from '../src/components/nodeIcons.js'
+
+test('does not request icons or report missing icons for circle markers', async () => {
+  const features = [{ properties: { name: 'Settlement', node_type_slug: 'town-city-settlement' } }]
+  assert.deepEqual(await registerNodeIcons({}, features, new AbortController().signal), [])
+  assert.equal(Object.hasOwn(features[0].properties, 'icon'), false)
+})
 
 test('resolves Lucide aliases and reports missing or unknown icons', () => {
   const building = { id: 'building-complex', children: [] }
