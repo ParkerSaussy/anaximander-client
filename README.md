@@ -71,6 +71,7 @@ only when no context is selected. Add or associate context records on the server
 [endpoint map](https://github.com/ParkerSaussy/anaximander-server/blob/main/docs/ENDPOINT_MAP.md)
 and database documentation. Layer-instance geometry and color override the
 base layer's values when present.
+Layer names are always rendered in black, regardless of the layer color.
 
 ## Drawing a new boundary in-app
 

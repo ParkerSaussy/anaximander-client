@@ -36,7 +36,7 @@ export function viewLayerStyle(entity) {
           'text-max-width': 8,
         },
         paint: {
-          'text-color': entity.style.textColor,
+          'text-color': '#1a1a1a',
           'text-halo-color': 'rgba(255, 255, 255, 0.85)',
           'text-halo-width': 1.4,
         },
