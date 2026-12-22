@@ -19,6 +19,7 @@ export function getContexts(signal) {
       return context.views.some((view) => {
         if (typeof view?.id !== 'string' || !view.id || ids.has(view.id) ||
             typeof view.name !== 'string' || !view.name.trim() ||
+            (view.timeframe != null && typeof view.timeframe !== 'string') ||
             (view.index != null && !Number.isInteger(view.index))) return true
         ids.add(view.id)
         return false

@@ -36,7 +36,8 @@ function ContextPanel({ context, selectedViewId, onSelectView, hidden }) {
                   aria-pressed={view.id === selectedViewId}
                   onClick={() => onSelectView(view.id)}
                 >
-                  {view.name}
+                  <span>{view.name}</span>
+                  {view.timeframe && <> <span className="context-panel__view-timeframe">{view.timeframe}</span></>}
                 </button>
               </li>
             ))}

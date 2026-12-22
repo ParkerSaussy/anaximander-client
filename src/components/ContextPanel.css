@@ -4,7 +4,7 @@
   left: 16px;
   z-index: 2;
   box-sizing: border-box;
-  width: min(320px, calc(100% - 72px));
+  width: min(440px, calc(100% - 72px));
   max-height: calc(100% - 64px);
   overflow-y: auto;
   border: 1px solid var(--border);
@@ -100,7 +100,17 @@
   content: '';
 }
 
+.context-panel__timeline li:hover::before,
+.context-panel__timeline li:focus-within::before {
+  box-shadow: 0 0 0 3px rgba(10, 31, 68, 0.25);
+}
+
 .context-panel__timeline button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
   box-sizing: border-box;
   width: 100%;
   padding: 7px 10px;
@@ -114,10 +124,25 @@
   cursor: pointer;
 }
 
+.context-panel__view-timeframe {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.context-panel__timeline button:not([aria-pressed='true']):is(:hover, :focus-visible) {
+  border-color: #0a1f44;
+  background: #e7eef9;
+  color: #0a1f44;
+}
+
 .context-panel__timeline button[aria-pressed='true'] {
   border-color: #fff;
   background: #0a1f44;
   color: #fff;
+}
+
+.context-panel__timeline button[aria-pressed='true']:is(:hover, :focus-visible) {
+  background: #16396c;
 }
 
 .context-panel__empty {
