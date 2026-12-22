@@ -3,17 +3,88 @@ import assert from 'node:assert/strict'
 import { enableCityInteractions } from '../src/components/cityInteractions.js'
 
 const document = {
+  defaultView: { matchMedia: () => ({ matches: true }) },
   createElement(tag) {
     return { tag, children: [], append(...nodes) { this.children.push(...nodes) } }
   },
 }
 
+function createHoverPopup() {
+  return {
+    open: false,
+    setLngLat(coordinates) { this.coordinates = coordinates; return this },
+    setText(text) { this.text = text; return this },
+    addTo() { this.open = true; return this },
+    remove() { this.open = false; return this },
+  }
+}
+
+test('node highlight fades in and cancels when hover changes or interactions stop', () => {
+  const handlers = {}
+  const states = []
+  const frames = new Map()
+  let nextFrame = 0
+  let reducedMotion = false
+  const view = {
+    performance: { now: () => 100 },
+    matchMedia: () => ({ matches: reducedMotion }),
+    requestAnimationFrame(callback) { const id = nextFrame++; frames.set(id, callback); return id },
+    cancelAnimationFrame(id) { frames.delete(id) },
+  }
+  const map = {
+    getCanvas: () => ({ style: {}, ownerDocument: { ...document, defaultView: view } }),
+    setFeatureState: (feature, state) => states.push([feature.id, state]),
+    doubleClickZoom: { enable() {} },
+    on: (event, layer, handler) => { handlers[handler ? `${event}:${layer}` : event] = handler ?? layer },
+    off() {},
+  }
+  const interactions = enableCityInteractions(map, { remove() {} }, createHoverPopup())
+  const hover = (id) => ({
+    features: [{ id, geometry: { coordinates: [0, 0] }, properties: { name: `Node ${id}` } }],
+    lngLat: { lng: 0 },
+  })
+  const runFrame = (time) => {
+    const [id, callback] = frames.entries().next().value
+    frames.delete(id)
+    callback(time)
+  }
+
+  handlers['mousemove:city-circles'](hover(0))
+  assert.deepEqual(states.at(-1), [0, { hover: true, hoverProgress: 0 }])
+  runFrame(95)
+  assert.deepEqual(states.at(-1), [0, { hoverProgress: 0 }])
+  runFrame(175)
+  assert.deepEqual(states.at(-1), [0, { hoverProgress: 0.75 }])
+  runFrame(250)
+  assert.deepEqual(states.at(-1), [0, { hoverProgress: 1 }])
+  assert.equal(frames.size, 0)
+
+  handlers['mousemove:city-icons'](hover(1))
+  assert.deepEqual(states.at(-2), [0, { hover: false, hoverProgress: 0 }])
+  assert.equal(frames.size, 1)
+  handlers['mousemove:city-icons'](hover(2))
+  assert.deepEqual(states.at(-2), [1, { hover: false, hoverProgress: 0 }])
+  assert.equal(frames.size, 1)
+  handlers.movestart()
+  assert.deepEqual(states.at(-1), [2, { hover: false, hoverProgress: 0 }])
+  assert.equal(frames.size, 0)
+
+  reducedMotion = true
+  handlers['mousemove:city-circles'](hover(0))
+  assert.deepEqual(states.at(-1), [0, { hover: true, hoverProgress: 1 }])
+  assert.equal(frames.size, 0)
+  interactions.remove()
+  assert.deepEqual(states.at(-1), [0, { hover: false, hoverProgress: 0 }])
+})
+
 test('city interactions show a pointer and a closable popup, and stop when disabled', () => {
   const handlers = {}
+  const states = []
   const canvas = { style: { cursor: '' }, ownerDocument: document }
   const map = {
     getCanvas: () => canvas,
     doubleClickZoom: { isEnabled: () => true, disable() {}, enable() {} },
+    setFeatureState: (feature, state) => { states.push([feature.id, state.hover]) },
     on: (event, layer, handler) => { handlers[handler ? `${event}:${layer}` : event] = handler ?? layer },
     off: (event, layer) => { delete handlers[typeof layer === 'string' ? `${event}:${layer}` : event] },
   }
@@ -26,9 +97,26 @@ test('city interactions show a pointer and a closable popup, and stop when disab
     addTo(target) { this.map = target; this.open = true; return this },
     remove() { this.removed += 1; this.open = false; return this },
   }
-  const interactions = enableCityInteractions(map, popup)
-  handlers['mouseenter:city-circles']()
+  const hoverPopup = createHoverPopup()
+  const interactions = enableCityInteractions(map, popup, hoverPopup)
+  const hoverRome = {
+    features: [{ id: 0, geometry: { coordinates: [12.5, 41.9] }, properties: { name: 'Rome' } }],
+    lngLat: { lng: 372.5 },
+  }
+  handlers['mousemove:city-circles'](hoverRome)
   assert.equal(canvas.style.cursor, 'pointer')
+  assert.deepEqual(states, [[0, true]])
+  assert.equal(hoverPopup.text, 'Rome')
+  assert.deepEqual(hoverPopup.coordinates, [372.5, 41.9])
+  assert.equal(hoverPopup.open, true)
+  handlers['mousemove:city-circles'](hoverRome)
+  assert.deepEqual(states, [[0, true]])
+  handlers['mousemove:city-icons']({
+    features: [{ id: 1, geometry: { coordinates: [44.5, 33] }, properties: { name: 'Other' } }],
+    lngLat: { lng: 44.5 },
+  })
+  assert.deepEqual(states, [[0, true], [0, false], [1, true]])
+  assert.equal(hoverPopup.text, 'Other')
 
   const coordinates = [12.5, 41.9]
   const romeClick = {
@@ -74,18 +162,28 @@ test('city interactions show a pointer and a closable popup, and stop when disab
 
   handlers['mouseleave:city-circles']()
   assert.equal(canvas.style.cursor, '')
-  handlers['mouseenter:city-circles']()
+  assert.equal(hoverPopup.open, false)
+  assert.deepEqual(states.at(-1), [1, false])
+  handlers['mousemove:city-circles'](hoverRome)
   interactions.setEnabled(false)
   assert.equal(canvas.style.cursor, '')
+  assert.equal(hoverPopup.open, false)
+  assert.deepEqual(states.at(-1), [0, false])
   assert.equal(popup.removed, 4)
-  handlers['mouseenter:city-circles']()
+  handlers['mousemove:city-circles'](hoverRome)
   handlers['click:city-circles']({ features: [] })
   assert.equal(canvas.style.cursor, '')
   interactions.setEnabled(true)
-  handlers['mouseenter:city-circles']()
+  handlers['mousemove:city-circles'](hoverRome)
   assert.equal(canvas.style.cursor, 'pointer')
+  handlers.movestart()
+  assert.equal(hoverPopup.open, false)
+  assert.deepEqual(states.at(-1), [0, false])
+  handlers['mousemove:city-circles'](hoverRome)
   interactions.remove()
   assert.equal(canvas.style.cursor, '')
+  assert.equal(hoverPopup.open, false)
+  assert.deepEqual(states.at(-1), [0, false])
   assert.equal(popup.removed, 5)
   assert.deepEqual(handlers, {})
 })
@@ -95,6 +193,7 @@ test('city taps toggle the popup without zoom or duplicate clicks; drags do not 
   let zoomEnabled = true
   const map = {
     getCanvas: () => ({ style: { cursor: '' }, ownerDocument: document }),
+    setFeatureState() {},
     doubleClickZoom: {
       isEnabled: () => zoomEnabled,
       disable: () => { zoomEnabled = false },
@@ -111,7 +210,7 @@ test('city taps toggle the popup without zoom or duplicate clicks; drags do not 
     addTo() { this.open = true; return this },
     remove() { this.open = false; return this },
   }
-  const interactions = enableCityInteractions(map, popup)
+  const interactions = enableCityInteractions(map, popup, createHoverPopup())
   const feature = { id: 0, geometry: { coordinates: [12.5, 41.9] }, properties: { name: 'Rome', founded: '800 BCE - 701 BCE', description: 'An ancient city.' } }
   const touchEvent = (time, count, point = { x: 20, y: 30 }) => ({
     features: [feature], point, lngLat: { lng: 12.5 },

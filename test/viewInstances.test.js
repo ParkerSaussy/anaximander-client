@@ -65,13 +65,14 @@ test('renders only linked nodes and keeps shared nodes visible until all their l
     assert.equal(label.paint['text-color'], '#1a1a1a')
   }
   assert.deepEqual(data.unavailable, ['Missing'])
-  assert.deepEqual(data.features.map((feature) => feature.id), ['shared', 'other'])
+  assert.deepEqual(data.features.map((feature) => feature.id), [0, 1])
+  assert.deepEqual(data.features.map((feature) => feature.properties.node_instance_id), ['shared', 'other'])
   assert.deepEqual(data.features[0].geometry.coordinates, [135, 35])
   assert.equal(data.features[1].properties.description, 'Base')
   assert.equal(data.features[0].properties.icon, 'castle')
   assert.equal(data.features[1].properties.icon, '')
-  assert.deepEqual(visibleViewNodes(data, new Set(['a'])).features.map((feature) => feature.id), ['shared'])
-  assert.deepEqual(visibleViewNodes(data, new Set(['b'])).features.map((feature) => feature.id), ['shared', 'other'])
+  assert.deepEqual(visibleViewNodes(data, new Set(['a'])).features.map((feature) => feature.properties.node_instance_id), ['shared'])
+  assert.deepEqual(visibleViewNodes(data, new Set(['b'])).features.map((feature) => feature.properties.node_instance_id), ['shared', 'other'])
   assert.deepEqual(visibleViewNodes(data, new Set()).features, [])
 })
 

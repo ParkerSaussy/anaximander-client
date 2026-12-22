@@ -41,6 +41,30 @@
   margin: 0;
 }
 
+.node-hover-popup {
+  pointer-events: none;
+  animation: node-hover-fade-in 0.15s ease-out;
+}
+
+@keyframes node-hover-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .node-hover-popup {
+    animation: none;
+  }
+}
+
+.node-hover-popup .maplibregl-popup-content {
+  padding: 5px 8px;
+  color: #1a1a1a;
+  font-size: 13px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
 .city-popup .maplibregl-popup-close-button {
   padding: 0 7px;
   color: #1a1a1a;

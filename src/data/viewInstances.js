@@ -107,8 +107,9 @@ export function buildViewData({ layer_instances: layers, node_instances: nodes }
     }
     features.push({
       type: 'Feature',
-      id: instance.id,
+      id: features.length,
       properties: {
+        node_instance_id: instance.id,
         name: instance.name,
         description: instance.description_long ?? node.description_long ?? '',
         founded: node.founded ?? null,
@@ -128,5 +129,5 @@ export function visibleViewNodes(viewData, visibleLayerIds) {
   const ids = new Set(viewData.entities
     .filter((entity) => visibleLayerIds.has(entity.id))
     .flatMap((entity) => entity.nodeIds))
-  return { type: 'FeatureCollection', features: viewData.features.filter((feature) => ids.has(feature.id)) }
+  return { type: 'FeatureCollection', features: viewData.features.filter((feature) => ids.has(feature.properties.node_instance_id)) }
 }

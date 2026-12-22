@@ -14,23 +14,19 @@ async function getSymbols() {
   return symbols
 }
 
-async function rasterize(symbol) {
+async function rasterize(symbol, color, width) {
   const namespace = 'http://www.w3.org/2000/svg'
   const svg = document.createElementNS(namespace, 'svg')
   svg.setAttribute('xmlns', namespace)
   svg.setAttribute('viewBox', symbol.getAttribute('viewBox'))
   svg.setAttribute('width', ICON_SIZE)
   svg.setAttribute('height', ICON_SIZE)
-  for (const [color, width] of [['#ffffff', '4'], ['#1a1a1a', '2']]) {
-    const group = document.createElementNS(namespace, 'g')
-    group.setAttribute('fill', 'none')
-    group.setAttribute('stroke', color)
-    group.setAttribute('stroke-width', width)
-    group.setAttribute('stroke-linecap', 'round')
-    group.setAttribute('stroke-linejoin', 'round')
-    for (const child of symbol.children) group.append(child.cloneNode(true))
-    svg.append(group)
-  }
+  svg.setAttribute('fill', 'none')
+  svg.setAttribute('stroke', color)
+  svg.setAttribute('stroke-width', width)
+  svg.setAttribute('stroke-linecap', 'round')
+  svg.setAttribute('stroke-linejoin', 'round')
+  for (const child of symbol.children) svg.append(child.cloneNode(true))
 
   const image = new Image()
   const source = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml' }))
@@ -55,9 +51,12 @@ export async function registerNodeIcons(map, features, signal) {
   if (!features.length) return []
   const { icons, missing } = prepareNodeIcons(features, await getSymbols())
   await Promise.all([...icons].map(async ([id, symbol]) => {
-    if (map.hasImage(id)) return
-    const image = await rasterize(symbol)
-    if (!signal.aborted && !map.hasImage(id)) map.addImage(id, image, { pixelRatio: PIXEL_RATIO })
+    const variants = [[id, '#1a1a1a', '2'], [`${id}-halo`, '#ffffff', '4']]
+    await Promise.all(variants.map(async ([imageId, color, width]) => {
+      if (map.hasImage(imageId)) return
+      const image = await rasterize(symbol, color, width)
+      if (!signal.aborted && !map.hasImage(imageId)) map.addImage(imageId, image, { pixelRatio: PIXEL_RATIO })
+    }))
   }))
   return missing
 }

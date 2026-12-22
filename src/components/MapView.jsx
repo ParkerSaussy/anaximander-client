@@ -36,9 +36,11 @@ setWorkerUrl(maplibreWorkerUrl)
 // Style layer ids for the modern-day country borders & name labels overlay,
 // toggled on/off via its LayerToggleControl in the top-right corner.
 const COUNTRY_BORDER_LAYER_IDS = ['country-boundaries', 'country-labels']
-const CITY_LAYER_IDS = [...CITY_MARKER_LAYER_IDS, 'city-labels']
+const CITY_LAYER_IDS = [...CITY_MARKER_LAYER_IDS, 'city-icon-halos', 'city-labels']
 
 const EMPTY_NODES = { type: 'FeatureCollection', features: [] }
+const NODE_ICON_SIZE = ['*', 1.5, ['/', ['+', 9, ['*', 3, ['get', 'size']]], 24]]
+const NODE_HALO_OPACITY = ['+', 0.45, ['*', 0.55, ['number', ['feature-state', 'hoverProgress'], 0]]]
 
 // Topographic basemap rendered client-side from raw elevation data (the
 // free, public-domain "Terrarium" DEM tiles), rather than from pre-rendered
@@ -162,7 +164,21 @@ const DEFAULT_STYLE = {
         'circle-color': '#1a1a1a',
         'circle-stroke-color': '#ffffff',
         'circle-stroke-width': 1,
+        'circle-stroke-opacity': NODE_HALO_OPACITY,
       },
+    },
+    {
+      id: 'city-icon-halos',
+      type: 'symbol',
+      source: 'cities',
+      filter: ['has', 'icon'],
+      layout: {
+        'icon-image': ['concat', ['get', 'icon'], '-halo'],
+        'icon-size': NODE_ICON_SIZE,
+        'icon-allow-overlap': true,
+        'icon-ignore-placement': true,
+      },
+      paint: { 'icon-opacity': NODE_HALO_OPACITY },
     },
     {
       id: 'city-icons',
@@ -171,7 +187,7 @@ const DEFAULT_STYLE = {
       filter: ['has', 'icon'],
       layout: {
         'icon-image': ['get', 'icon'],
-        'icon-size': ['*', 1.5, ['/', ['+', 9, ['*', 3, ['get', 'size']]], 24]],
+        'icon-size': NODE_ICON_SIZE,
         'icon-allow-overlap': true,
         'icon-ignore-placement': true,
       },
@@ -298,7 +314,14 @@ function MapView({
           className: 'city-popup',
           maxWidth: 'min(300px, calc(100vw - 32px))',
         })
-        cityInteractionsRef.current = enableCityInteractions(instance, popup, citiesVisibleRef.current && !isDrawingRef.current)
+        const hoverPopup = new Popup({
+          closeButton: false,
+          closeOnClick: false,
+          offset: 22,
+          className: 'node-hover-popup',
+          maxWidth: 'min(300px, calc(100vw - 32px))',
+        })
+        cityInteractionsRef.current = enableCityInteractions(instance, popup, hoverPopup, citiesVisibleRef.current && !isDrawingRef.current)
       }
       // Collapse the attribution control to its small icon on load; by
       // default it opens expanded even with `compact: true` (that option

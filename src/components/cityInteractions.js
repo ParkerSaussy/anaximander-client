@@ -1,14 +1,18 @@
 export const CITY_MARKER_LAYER_IDS = ['city-circles', 'city-icons']
+const HOVER_FADE_DURATION = 150
 
-export function enableCityInteractions(map, popup, initiallyEnabled = true) {
+export function enableCityInteractions(map, popup, hoverPopup, initiallyEnabled = true) {
   let enabled = initiallyEnabled
   let showingPointer = false
+  let hoveredCityId = null
   let selectedCityId = null
   let touch = null
   let restoreZoomTimer = null
   let restoreZoom = false
   let lastTouch = null
+  let hoverFrame = null
   const canvas = map.getCanvas()
+  const view = canvas.ownerDocument.defaultView
 
   function restoreDoubleClickZoom() {
     clearTimeout(restoreZoomTimer)
@@ -17,17 +21,50 @@ export function enableCityInteractions(map, popup, initiallyEnabled = true) {
     restoreZoom = false
   }
 
+  function clearHoveredCity() {
+    if (hoverFrame !== null) {
+      view.cancelAnimationFrame(hoverFrame)
+      hoverFrame = null
+    }
+    if (hoveredCityId !== null) {
+      map.setFeatureState({ source: 'cities', id: hoveredCityId }, { hover: false, hoverProgress: 0 })
+      hoveredCityId = null
+    }
+  }
+
   function clearPointer() {
+    clearHoveredCity()
+    hoverPopup.remove()
     if (showingPointer) {
       canvas.style.cursor = ''
       showingPointer = false
     }
   }
 
-  function onEnter() {
+  function onMove(event) {
     if (!enabled) return
     canvas.style.cursor = 'pointer'
     showingPointer = true
+    const feature = event.features[0]
+    if (feature.id === hoveredCityId) return
+    clearHoveredCity()
+    hoveredCityId = feature.id
+    const reducedMotion = view.matchMedia('(prefers-reduced-motion: reduce)').matches
+    map.setFeatureState({ source: 'cities', id: hoveredCityId }, { hover: true, hoverProgress: reducedMotion ? 1 : 0 })
+    if (!reducedMotion) {
+      const start = view.performance.now()
+      function animateHover(time) {
+        const progress = Math.max(0, Math.min((time - start) / HOVER_FADE_DURATION, 1))
+        map.setFeatureState({ source: 'cities', id: hoveredCityId }, { hoverProgress: 1 - (1 - progress) ** 2 })
+        hoverFrame = progress < 1 ? view.requestAnimationFrame(animateHover) : null
+      }
+      hoverFrame = view.requestAnimationFrame(animateHover)
+    }
+    const coordinates = feature.geometry.coordinates.slice()
+    while (Math.abs(event.lngLat.lng - coordinates[0]) > 180) {
+      coordinates[0] += event.lngLat.lng > coordinates[0] ? 360 : -360
+    }
+    hoverPopup.setLngLat(coordinates).setText(feature.properties.name).addTo(map)
   }
 
   function activateCity(feature, lng) {
@@ -123,7 +160,7 @@ export function enableCityInteractions(map, popup, initiallyEnabled = true) {
   }
 
   for (const layer of CITY_MARKER_LAYER_IDS) {
-    map.on('mouseenter', layer, onEnter)
+    map.on('mousemove', layer, onMove)
     map.on('mouseleave', layer, clearPointer)
     map.on('click', layer, onClick)
     map.on('dblclick', layer, onDoubleClick)
@@ -133,6 +170,7 @@ export function enableCityInteractions(map, popup, initiallyEnabled = true) {
   map.on('touchmove', onTouchMove)
   map.on('touchend', onTouchEnd)
   map.on('touchcancel', onTouchCancel)
+  map.on('movestart', clearPointer)
 
   return {
     setEnabled(value) {
@@ -148,7 +186,7 @@ export function enableCityInteractions(map, popup, initiallyEnabled = true) {
       onTouchCancel()
       popup.remove()
       for (const layer of CITY_MARKER_LAYER_IDS) {
-        map.off('mouseenter', layer, onEnter)
+        map.off('mousemove', layer, onMove)
         map.off('mouseleave', layer, clearPointer)
         map.off('click', layer, onClick)
         map.off('dblclick', layer, onDoubleClick)
@@ -158,6 +196,7 @@ export function enableCityInteractions(map, popup, initiallyEnabled = true) {
       map.off('touchmove', onTouchMove)
       map.off('touchend', onTouchEnd)
       map.off('touchcancel', onTouchCancel)
+      map.off('movestart', clearPointer)
     },
   }
 }
