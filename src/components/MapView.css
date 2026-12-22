@@ -236,6 +236,11 @@
   accent-color: var(--accent);
 }
 
+.node-menu-panel .empire-menu-panel__item input[type='checkbox'] {
+  accent-color: #0a1f44;
+  cursor: pointer;
+}
+
 .node-menu-panel__icon {
   width: 18px;
   height: 18px;
