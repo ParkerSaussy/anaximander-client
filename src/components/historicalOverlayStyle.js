@@ -108,21 +108,19 @@ export function buildHistoricalSourcesAndLayers(entities) {
 // overriding its own lineColor so the boundary reads clearly regardless
 // of the entity's own fill/line colors.
 const HOVER_LINE_COLOR = '#000000'
-const HOVER_LABEL_SIZE = ['interpolate', ['linear'], ['zoom'], 2, 15, 5, 20, 8, 25]
 
 /**
  * Highlights the topmost visible historical entity under the pointer —
- * boosting its fill opacity, redrawing its border in black, and emphasizing
- * its label — and switches the cursor to a pointer to signal it's clickable.
+ * boosting its fill opacity and redrawing its border in black, while switching
+ * the cursor to a pointer to signal it's clickable.
  */
 export function enableHistoricalHover(map, entities, initiallyEnabled = true) {
   const canvas = map.getCanvas()
   const overlays = new Map(entities.map((entity) => {
-    const [fill, line, label] = historicalLayerIds(entity.id)
-    return [fill, { fill, line, label, style: entity.style }]
+    const [fill, line] = historicalLayerIds(entity.id)
+    return [fill, { fill, line, style: entity.style }]
   }))
   let hovered = null
-  let originalLabel = null
   let enabled = initiallyEnabled
 
   function setHovered(next) {
@@ -134,11 +132,6 @@ export function enableHistoricalHover(map, entities, initiallyEnabled = true) {
         map.setPaintProperty(hovered.line, 'line-color', hovered.style.lineColor)
         map.setPaintProperty(hovered.line, 'line-opacity', BASE_LINE_OPACITY)
       }
-      if (originalLabel && map.getLayer(hovered.label)) {
-        map.setLayoutProperty(hovered.label, 'text-font', originalLabel.font)
-        map.setLayoutProperty(hovered.label, 'text-size', originalLabel.size)
-      }
-      originalLabel = null
     }
     hovered = next
     if (hovered) {
@@ -147,14 +140,6 @@ export function enableHistoricalHover(map, entities, initiallyEnabled = true) {
         map.setPaintProperty(hovered.line, 'line-width', hovered.style.lineWidth + 0.6)
         map.setPaintProperty(hovered.line, 'line-color', HOVER_LINE_COLOR)
         map.setPaintProperty(hovered.line, 'line-opacity', HOVERED_LINE_OPACITY)
-      }
-      if (map.getLayer(hovered.label)) {
-        originalLabel = {
-          font: map.getLayoutProperty(hovered.label, 'text-font'),
-          size: map.getLayoutProperty(hovered.label, 'text-size'),
-        }
-        map.setLayoutProperty(hovered.label, 'text-font', ['Noto Sans Bold'])
-        map.setLayoutProperty(hovered.label, 'text-size', HOVER_LABEL_SIZE)
       }
     }
     canvas.style.cursor = hovered ? 'pointer' : ''

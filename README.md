@@ -32,7 +32,7 @@ The map currently supports:
 - **Historical layers and nodes** loaded from the selected context's view
   with index 1. The "Historical Layers" menu toggles each layer and its
   associated nodes; nodes shared with another visible layer remain visible.
-  Hovering a layer highlights its boundary and name. Nodes can also be
+  Hovering a layer highlights its fill and boundary. Nodes can also be
   toggled together, and clicking one opens its details. Context nodes use
   their type's Lucide icon, scaled from 15 to 30 pixels for node sizes 1 to 5.
 - An **in-app "Draw a new map" mode** for sketching new historical
