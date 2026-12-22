@@ -11,6 +11,7 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import { LayerToggleControl } from './layerToggleControl'
 import { EmpireOverlayMenuControl } from './empireOverlayMenuControl'
+import { NodeTypeMenuControl } from './nodeTypeMenuControl'
 import { DrawModeControl } from './DrawModeControl'
 import { CITY_INTERACTION_LAYER_ID, enableCityInteractions } from './cityInteractions'
 import { enableHistoricalHover, historicalLayerIds } from './historicalOverlayStyle'
@@ -20,6 +21,7 @@ import { viewLayerStyle } from './viewLayerStyle'
 import { HISTORICAL_ENTITIES } from '../data/historicalEntities'
 import cities from '../data/cities.json'
 import { buildViewData, getViewInstances, prepareContext, visibleViewNodes } from '../data/viewInstances'
+import { nodeTypeFilter } from '../data/nodeTypes'
 import './MapView.css'
 
 // MapLibre loads its own worker script at runtime by constructing a URL
@@ -282,7 +284,6 @@ function MapView({
   const drawControlRef = useRef(null)
   const cityInteractionsRef = useRef(null)
   const historicalHoverRef = useRef(null)
-  const citiesVisibleRef = useRef(true)
   const isDrawingRef = useRef(false)
   const [map, setMap] = useState(null)
   const [isDrawMode, setIsDrawMode] = useState(false)
@@ -304,6 +305,21 @@ function MapView({
       attributionControl: false,
     })
 
+    let nodeTypeSelection = null
+    const baseNodeFilters = new Map()
+    const applyNodeTypeSelection = () => {
+      if (!nodeTypeSelection || !instance.getLayer(CITY_INTERACTION_LAYER_ID)) return
+      cityInteractionsRef.current?.setEnabled(false)
+      const filter = nodeTypeFilter(nodeTypeSelection.types, nodeTypeSelection.selected)
+      for (const id of CITY_LAYER_IDS) {
+        if (!instance.getLayer(id)) continue
+        if (!baseNodeFilters.has(id)) baseNodeFilters.set(id, instance.getFilter(id))
+        const base = baseNodeFilters.get(id)
+        instance.setFilter(id, base ? ['all', base, filter] : filter)
+      }
+      cityInteractionsRef.current?.setEnabled(!isDrawingRef.current)
+    }
+
     instance.addControl(new NavigationControl(), 'top-right')
     instance.addControl(
       new LayerToggleControl(COUNTRY_BORDER_LAYER_IDS, {
@@ -320,21 +336,9 @@ function MapView({
       'top-right',
     )
     instance.addControl(
-      new LayerToggleControl(CITY_LAYER_IDS, {
-        initiallyVisible: true,
-        label: 'Toggle Nodes',
-        iconClassName: 'city-ctrl',
-        onAriaLabel: 'Hide nodes',
-        offAriaLabel: 'Show nodes',
-        onVisibilityChange: (visible) => {
-          citiesVisibleRef.current = visible
-          cityInteractionsRef.current?.setEnabled(visible && !isDrawingRef.current)
-        },
-        iconSvg:
-          '<svg viewBox="0 0 20 20" width="16" height="16" focusable="false" aria-hidden="true">' +
-          '<circle cx="10" cy="10" r="5" fill="none" stroke="currentColor" stroke-width="1.6" />' +
-          '<circle cx="10" cy="10" r="1.5" fill="currentColor" />' +
-          '</svg>',
+      new NodeTypeMenuControl((types, selected) => {
+        nodeTypeSelection = { types, selected }
+        applyNodeTypeSelection()
       }),
       'top-right',
     )
@@ -342,7 +346,7 @@ function MapView({
       onToggle: (active) => {
         isDrawingRef.current = active
         historicalHoverRef.current?.setEnabled(!active)
-        cityInteractionsRef.current?.setEnabled(citiesVisibleRef.current && !active)
+        cityInteractionsRef.current?.setEnabled(!active)
         setIsDrawMode(active)
       },
     })
@@ -366,7 +370,8 @@ function MapView({
           className: 'node-hover-popup',
           maxWidth: 'min(300px, calc(100vw - 32px))',
         })
-        cityInteractionsRef.current = enableCityInteractions(instance, popup, hoverPopup, citiesVisibleRef.current && !isDrawingRef.current)
+        cityInteractionsRef.current = enableCityInteractions(instance, popup, hoverPopup, !isDrawingRef.current)
+        applyNodeTypeSelection()
       }
       // Collapse the attribution control to its small icon on load; by
       // default it opens expanded even with `compact: true` (that option
@@ -417,7 +422,7 @@ function MapView({
       map.removeControl(control)
       cityInteractionsRef.current?.setEnabled(false)
       removeBundledData()
-      cityInteractionsRef.current?.setEnabled(citiesVisibleRef.current && !isDrawingRef.current)
+      cityInteractionsRef.current?.setEnabled(!isDrawingRef.current)
     }
   }, [map, context])
 
@@ -438,7 +443,7 @@ function MapView({
       control = null
       cityInteractionsRef.current?.setEnabled(false)
       map.getSource('cities').setData(EMPTY_NODES)
-      cityInteractionsRef.current?.setEnabled(citiesVisibleRef.current && !isDrawingRef.current)
+      cityInteractionsRef.current?.setEnabled(!isDrawingRef.current)
       for (const id of addedLayers.reverse()) if (map.getLayer(id)) map.removeLayer(id)
       for (const id of addedSources.reverse()) if (map.getSource(id)) map.removeSource(id)
       addedLayers.length = 0
@@ -468,7 +473,7 @@ function MapView({
           const updateNodes = (ids) => {
             cityInteractionsRef.current?.setEnabled(false)
             map.getSource('cities').setData(visibleViewNodes(data, new Set(ids)))
-            cityInteractionsRef.current?.setEnabled(citiesVisibleRef.current && !isDrawingRef.current)
+            cityInteractionsRef.current?.setEnabled(!isDrawingRef.current)
           }
           updateNodes(data.entities.map((entity) => entity.id))
           if (data.entities.length) {

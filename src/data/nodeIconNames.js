@@ -1,4 +1,4 @@
-function resolveSymbol(symbols, name) {
+export function resolveSymbol(symbols, name) {
   const seen = new Set()
   let symbol = symbols.get(name)
   while (symbol?.children.length === 1 && symbol.children[0].localName === 'use') {

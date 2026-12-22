@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { installBundledMapData } from '../src/components/bundledMapData.js'
+import { BUNDLED_SETTLEMENT_TYPE } from '../src/data/nodeTypes.js'
 
 test('installs and removes bundled overlays and independently identifiable cities', () => {
   const layers = new Map()
@@ -31,6 +32,7 @@ test('installs and removes bundled overlays and independently identifiable citie
   assert.match(sources.get('historical-legacy').attribution, /Source/)
   assert.equal(layers.get('historical-legacy-fill').layout.visibility, 'none')
   assert.deepEqual(cityData.features.map((feature) => feature.id), [0, 1])
+  assert.equal(cityData.features[0].properties.node_type_id, BUNDLED_SETTLEMENT_TYPE)
   assert.deepEqual(cityData.features[0].geometry.coordinates, [2, 1])
 
   remove()

@@ -155,14 +155,12 @@
   visibility: visible;
 }
 
-/* City and modern country border toggles: grey when off, accent when on. */
-.country-borders-ctrl svg,
-.city-ctrl svg {
+/* Modern country borders toggle: grey when off, accent when on. */
+.country-borders-ctrl svg {
   color: #333;
 }
 
-.country-borders-ctrl[aria-pressed='true'] svg,
-.city-ctrl[aria-pressed='true'] svg {
+.country-borders-ctrl[aria-pressed='true'] svg {
   /* A bolder, higher-contrast color than the hover-glow blue, matching the
      app's accent color so the "on" state reads clearly against the white
      control background. */
@@ -185,12 +183,18 @@
    (rather than extending further right), since the control stack sits
    flush against the map's right edge and `.maplibregl-map` clips
    overflow — extending right would clip the panel entirely. */
-.empire-menu-ctrl svg {
+.empire-menu-ctrl svg,
+.node-menu-ctrl svg {
   color: #333;
 }
 
-.empire-menu-ctrl[aria-expanded='true'] svg {
+.empire-menu-ctrl[aria-expanded='true'] svg,
+.node-menu-ctrl[aria-expanded='true'] svg {
   color: var(--accent);
+}
+
+.node-menu-ctrl-group {
+  z-index: 1;
 }
 
 .empire-menu-panel {
@@ -238,4 +242,22 @@
 .empire-menu-panel__item input[type='checkbox'] {
   margin: 0;
   accent-color: var(--accent);
+}
+
+.node-menu-panel__icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.maplibregl-ctrl .node-menu-panel__retry {
+  display: inline;
+  width: auto;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
 }

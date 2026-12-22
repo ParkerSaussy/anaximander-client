@@ -1,4 +1,4 @@
-import { prepareNodeIcons } from '../data/nodeIconNames.js'
+import { prepareNodeIcons, resolveSymbol } from '../data/nodeIconNames.js'
 
 const ICON_SIZE = 24
 const PIXEL_RATIO = 4
@@ -13,6 +13,29 @@ async function getSymbols() {
     symbols = new Map([...document.querySelectorAll('symbol')].map((symbol) => [symbol.id, symbol]))
   }
   return symbols
+}
+
+export async function createNodeTypeIcons(types) {
+  const available = await getSymbols()
+  const missing = []
+  const icons = new Map()
+  for (const type of types) {
+    const name = available.has(type.icon_name) ? type.icon_name : 'map-pin'
+    if (name !== type.icon_name) missing.push(type.name)
+    const symbol = resolveSymbol(available, name)
+    if (!symbol) throw new Error(`Lucide icon "${name}" is not available`)
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+    svg.setAttribute('viewBox', symbol.getAttribute('viewBox'))
+    svg.setAttribute('fill', 'none')
+    svg.setAttribute('stroke', 'currentColor')
+    svg.setAttribute('stroke-width', '2')
+    svg.setAttribute('stroke-linecap', 'round')
+    svg.setAttribute('stroke-linejoin', 'round')
+    svg.setAttribute('aria-hidden', 'true')
+    for (const child of symbol.children) svg.append(child.cloneNode(true))
+    icons.set(type.id, svg)
+  }
+  return { icons, missing }
 }
 
 async function rasterize(symbol, color, width, fill = 'none', padding = 0) {

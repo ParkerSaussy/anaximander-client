@@ -102,8 +102,7 @@ export class EmpireOverlayMenuControl {
     this._map = undefined
   }
 
-  _onButtonClick(event) {
-    event.stopPropagation()
+  _onButtonClick() {
     this._setOpen(!this._open)
   }
 

@@ -1,10 +1,14 @@
 import { citiesToGeoJSON } from '../data/cities.js'
 import { buildHistoricalSourcesAndLayers } from './historicalOverlayStyle.js'
+import { BUNDLED_SETTLEMENT_TYPE } from '../data/nodeTypes.js'
 
 export function installBundledMapData(map, entities, cities) {
   const { sources, layers } = buildHistoricalSourcesAndLayers(entities)
   const cityData = citiesToGeoJSON(cities)
-  cityData.features.forEach((feature, index) => { feature.id = index })
+  cityData.features.forEach((feature, index) => {
+    feature.id = index
+    feature.properties.node_type_id = BUNDLED_SETTLEMENT_TYPE
+  })
 
   for (const [id, source] of Object.entries(sources)) map.addSource(id, source)
   for (const layer of layers) map.addLayer(layer, 'country-boundaries')

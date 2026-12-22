@@ -12,6 +12,7 @@ export function createAPI(baseUrl = import.meta.env?.VITE_API_BASE_URL || DEFAUL
     healthUrl: `${serverUrl}/health`,
     testUrl: `${apiUrl}/test`,
     contextsUrl: `${apiUrl}/contexts`,
+    nodeTypesUrl: `${apiUrl}/node-types`,
     viewInstances: (contextId, viewId) =>
       `${apiUrl}/contexts/${encodeURIComponent(contextId)}/views/${encodeURIComponent(viewId)}/instances`,
   }

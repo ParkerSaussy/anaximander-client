@@ -32,8 +32,9 @@ The map currently supports:
 - **Historical layers and nodes** loaded from the selected context's view
   with index 1. The "Historical Layers" menu toggles each layer and its
   associated nodes; nodes shared with another visible layer remain visible.
-  Hovering a layer highlights its fill and boundary. Nodes can also be
-  toggled together; hovering one shows its name and brightens its outline,
+  Hovering a layer highlights its fill and boundary. The node menu filters
+  types independently, including uncategorized nodes; bundled cities count as
+  settlements. All types start selected. Hovering a node shows its name and brightens its outline,
   widening the white highlight on non-capital nodes,
   and clicking one opens its details. Settlement nodes use circle markers;
   other context nodes use their type's Lucide icon, scaled nonlinearly from 24
@@ -53,7 +54,8 @@ The map currently supports:
 ## Server API URLs
 
 [src/data/api.js](./src/data/api.js) exports an `API` registry containing the
-implemented server route URLs and a `viewInstances(contextId, viewId)` builder.
+implemented server route URLs, including `nodeTypesUrl`, and a
+`viewInstances(contextId, viewId)` builder.
 Wrap new API requests with `withLoading` from `src/data/loading.js` so they
 participate in the shared loading overlay.
 The context selector fetches `API.contextsUrl` on startup. When a context is
