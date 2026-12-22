@@ -36,7 +36,7 @@ setWorkerUrl(maplibreWorkerUrl)
 // Style layer ids for the modern-day country borders & name labels overlay,
 // toggled on/off via its LayerToggleControl in the top-right corner.
 const COUNTRY_BORDER_LAYER_IDS = ['country-boundaries', 'country-labels']
-const CITY_LAYER_IDS = ['city-circles', 'city-icons', 'city-icon-hover-halos', 'city-icon-halos', 'city-labels', CITY_INTERACTION_LAYER_ID]
+const CITY_LAYER_IDS = ['city-circles', 'city-icons', 'city-battle-backgrounds', 'city-icon-hover-halos', 'city-icon-halos', 'city-labels', CITY_INTERACTION_LAYER_ID]
 
 const EMPTY_NODES = { type: 'FeatureCollection', features: [] }
 const NODE_ICON_PIXELS = ['interpolate', ['linear'], ['get', 'size'], 1, 24, 2, 28, 3, 31, 4, 34, 5, 36]
@@ -154,6 +154,17 @@ const DEFAULT_STYLE = {
         'text-color': '#1a1a1a',
         'text-halo-color': 'rgba(255, 255, 255, 0.9)',
         'text-halo-width': 1.4,
+      },
+    },
+    {
+      id: 'city-battle-backgrounds',
+      type: 'circle',
+      source: 'cities',
+      filter: ['==', ['get', 'node_type_slug'], 'battle'],
+      paint: {
+        'circle-radius': ['*', NODE_ICON_PIXELS, 0.5],
+        'circle-color': '#dc2626',
+        'circle-opacity': 0.3,
       },
     },
     {

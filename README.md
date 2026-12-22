@@ -39,7 +39,7 @@ The map currently supports:
   other context nodes use their type's Lucide icon, scaled nonlinearly from 24
   to 36 pixels for node sizes 1 to 5. Nodes have a minimum 24-pixel-wide
   interaction area. Capital nodes have a bright yellow outline, and capital
-  stars are filled with the same color.
+  stars are filled with the same color; battle nodes have a subtle red backdrop.
 - An **in-app "Draw a new map" mode** for sketching new historical
   boundaries directly on the live basemap and exporting their geometry — see
   "Drawing a new boundary in-app" below.

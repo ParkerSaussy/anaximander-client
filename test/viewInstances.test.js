@@ -90,16 +90,18 @@ test('rejects invalid layer data and reports missing linked nodes', () => {
 
 test('uses circles for settlements and preserves icons for other node types', () => {
   const data = buildViewData({
-    layer_instances: [{ id: 'layer', name: 'Layer', node_instance_ids: ['capital', 'town', 'fort'] }],
+    layer_instances: [{ id: 'layer', name: 'Layer', node_instance_ids: ['capital', 'town', 'fort', 'battle'] }],
     node_instances: [
       { id: 'capital', name: 'Capital', node: { lat: 1, long: 1, size: 2, node_type: { slug: 'capital', icon_name: 'building-2' } } },
       { id: 'town', name: 'Town', node: { lat: 2, long: 2, size: 2, node_type: { slug: 'town-city-settlement', icon_name: 'building-2' } } },
       { id: 'fort', name: 'Fort', node: { lat: 3, long: 3, size: 2, node_type: { slug: 'fortification', icon_name: 'castle' } } },
+      { id: 'battle', name: 'Battle', node: { lat: 4, long: 4, size: 2, node_type: { slug: 'battle', icon_name: 'swords' } } },
     ],
   })
   const symbols = new Map([
     ['building-2', { id: 'building-2', children: [] }],
     ['castle', { id: 'castle', children: [] }],
+    ['swords', { id: 'swords', children: [] }],
   ])
   assert.equal(Object.hasOwn(data.features[1].properties, 'icon'), false)
   assert.deepEqual(prepareNodeIcons(data.features.filter(({ properties }) => Object.hasOwn(properties, 'icon')), symbols).missing, [])
@@ -107,6 +109,7 @@ test('uses circles for settlements and preserves icons for other node types', ()
     ['capital', 'node-icon-building-2'],
     ['town-city-settlement', undefined],
     ['fortification', 'node-icon-castle'],
+    ['battle', 'node-icon-swords'],
   ])
 })
 
