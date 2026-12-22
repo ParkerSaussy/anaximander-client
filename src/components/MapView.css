@@ -39,6 +39,7 @@
 
 .city-popup__description {
   margin: 0;
+  white-space: pre-line;
 }
 
 .node-hover-popup {

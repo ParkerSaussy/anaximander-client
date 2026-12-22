@@ -120,7 +120,7 @@ test('city interactions show a pointer and a closable popup, and stop when disab
 
   const coordinates = [12.5, 41.9]
   const romeClick = {
-    features: [{ id: 0, geometry: { coordinates }, properties: { name: 'Rome', founded: '800 BCE - 701 BCE', description: 'A <historic> city.' } }],
+    features: [{ id: 0, geometry: { coordinates }, properties: { name: 'Rome', founded: '800 BCE - 701 BCE', description: 'A <historic> city.\n\nA second paragraph.' } }],
     lngLat: { lng: 372.5 },
   }
   handlers['click:city-hit-targets'](romeClick)
@@ -132,7 +132,7 @@ test('city interactions show a pointer and a closable popup, and stop when disab
   assert.equal(popup.content.children[1].className, 'city-popup__founded')
   assert.equal(popup.content.children[1].textContent, 'Founded 800 BCE - 701 BCE')
   assert.equal(popup.content.children[2].tag, 'p')
-  assert.equal(popup.content.children[2].textContent, 'A <historic> city.')
+  assert.equal(popup.content.children[2].textContent, 'A <historic> city.\n\nA second paragraph.')
   assert.equal(popup.map, map)
 
   handlers['click:city-hit-targets'](romeClick)
