@@ -9,7 +9,7 @@ function ContextPanel({ context, selectedViewId, onSelectView, hidden }) {
 
   return (
     <section className="context-panel" aria-label="Context details" hidden={hidden}>
-      <div className={`context-panel__header${expanded && context.time_range ? ' context-panel__header--with-time-range' : ''}`}>
+      <div className="context-panel__header">
         <h2 className="context-panel__heading">
           <button
             type="button"
@@ -18,13 +18,15 @@ function ContextPanel({ context, selectedViewId, onSelectView, hidden }) {
             aria-controls={contentId}
             onClick={() => setExpanded(!expanded)}
           >
-            <span>{context.name}</span>
+            <span className="context-panel__title">
+              <span>{context.name}</span>
+              {context.time_range && <span className="context-panel__time-range">{context.time_range}</span>}
+            </span>
             <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
               <path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" />
             </svg>
           </button>
         </h2>
-        {expanded && context.time_range && <p className="context-panel__time-range">{context.time_range}</p>}
       </div>
       <div
         id={contentId}

@@ -58,13 +58,15 @@
   overflow-wrap: anywhere;
 }
 
-.context-panel__header--with-time-range .context-panel__toggle {
-  padding-bottom: 2px;
+.context-panel__title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .context-panel__toggle svg {
-  width: 14px;
-  height: 14px;
+  width: 18px;
+  height: 18px;
   flex: none;
   transition: transform 0.25s ease;
 }
@@ -97,8 +99,6 @@
 }
 
 .context-panel__time-range {
-  margin: 0;
-  padding: 0 14px 8px;
   color: var(--text);
   font-size: 11px;
   line-height: 1.5;
