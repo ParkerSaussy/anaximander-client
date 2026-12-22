@@ -49,7 +49,7 @@ test('node highlight fades in and cancels when hover changes or interactions sto
     callback(time)
   }
 
-  handlers['mousemove:city-circles'](hover(0))
+  handlers['mousemove:city-hit-targets'](hover(0))
   assert.deepEqual(states.at(-1), [0, { hover: true, hoverProgress: 0 }])
   runFrame(95)
   assert.deepEqual(states.at(-1), [0, { hoverProgress: 0 }])
@@ -59,10 +59,10 @@ test('node highlight fades in and cancels when hover changes or interactions sto
   assert.deepEqual(states.at(-1), [0, { hoverProgress: 1 }])
   assert.equal(frames.size, 0)
 
-  handlers['mousemove:city-icons'](hover(1))
+  handlers['mousemove:city-hit-targets'](hover(1))
   assert.deepEqual(states.at(-2), [0, { hover: false, hoverProgress: 0 }])
   assert.equal(frames.size, 1)
-  handlers['mousemove:city-icons'](hover(2))
+  handlers['mousemove:city-hit-targets'](hover(2))
   assert.deepEqual(states.at(-2), [1, { hover: false, hoverProgress: 0 }])
   assert.equal(frames.size, 1)
   handlers.movestart()
@@ -70,7 +70,7 @@ test('node highlight fades in and cancels when hover changes or interactions sto
   assert.equal(frames.size, 0)
 
   reducedMotion = true
-  handlers['mousemove:city-circles'](hover(0))
+  handlers['mousemove:city-hit-targets'](hover(0))
   assert.deepEqual(states.at(-1), [0, { hover: true, hoverProgress: 1 }])
   assert.equal(frames.size, 0)
   interactions.remove()
@@ -103,15 +103,15 @@ test('city interactions show a pointer and a closable popup, and stop when disab
     features: [{ id: 0, geometry: { coordinates: [12.5, 41.9] }, properties: { name: 'Rome' } }],
     lngLat: { lng: 372.5 },
   }
-  handlers['mousemove:city-circles'](hoverRome)
+  handlers['mousemove:city-hit-targets'](hoverRome)
   assert.equal(canvas.style.cursor, 'pointer')
   assert.deepEqual(states, [[0, true]])
   assert.equal(hoverPopup.text, 'Rome')
   assert.deepEqual(hoverPopup.coordinates, [372.5, 41.9])
   assert.equal(hoverPopup.open, true)
-  handlers['mousemove:city-circles'](hoverRome)
+  handlers['mousemove:city-hit-targets'](hoverRome)
   assert.deepEqual(states, [[0, true]])
-  handlers['mousemove:city-icons']({
+  handlers['mousemove:city-hit-targets']({
     features: [{ id: 1, geometry: { coordinates: [44.5, 33] }, properties: { name: 'Other' } }],
     lngLat: { lng: 44.5 },
   })
@@ -123,7 +123,7 @@ test('city interactions show a pointer and a closable popup, and stop when disab
     features: [{ id: 0, geometry: { coordinates }, properties: { name: 'Rome', founded: '800 BCE - 701 BCE', description: 'A <historic> city.' } }],
     lngLat: { lng: 372.5 },
   }
-  handlers['click:city-circles'](romeClick)
+  handlers['click:city-hit-targets'](romeClick)
   assert.deepEqual(popup.coordinates, [372.5, 41.9])
   assert.deepEqual(coordinates, [12.5, 41.9])
   assert.equal(popup.content.children[0].tag, 'strong')
@@ -135,57 +135,96 @@ test('city interactions show a pointer and a closable popup, and stop when disab
   assert.equal(popup.content.children[2].textContent, 'A <historic> city.')
   assert.equal(popup.map, map)
 
-  handlers['click:city-circles'](romeClick)
+  handlers['click:city-hit-targets'](romeClick)
   assert.equal(popup.isOpen(), false)
-  handlers['click:city-icons'](romeClick)
+  handlers['click:city-hit-targets'](romeClick)
   assert.equal(popup.isOpen(), true)
   const ctesiphonClick = {
     features: [{ id: 1, geometry: { coordinates: [44.575, 33.093] }, properties: { name: 'Ctesiphon', founded: null, description: 'A Persian capital.' } }],
     lngLat: { lng: 44.575 },
   }
-  handlers['click:city-circles'](ctesiphonClick)
+  handlers['click:city-hit-targets'](ctesiphonClick)
   assert.equal(popup.isOpen(), true)
   assert.equal(popup.content.children[0].textContent, 'Ctesiphon')
   assert.equal(popup.content.children.length, 2)
   assert.equal(popup.content.children[1].textContent, 'A Persian capital.')
   delete ctesiphonClick.features[0].properties.founded
   popup.remove()
-  handlers['click:city-circles'](ctesiphonClick)
+  handlers['click:city-hit-targets'](ctesiphonClick)
   assert.equal(popup.content.children.length, 2)
   assert.equal(popup.content.children[1].textContent, 'A Persian capital.')
   popup.remove()
-  handlers['click:city-circles'](ctesiphonClick)
+  handlers['click:city-hit-targets'](ctesiphonClick)
   assert.equal(popup.isOpen(), true)
-  handlers['click:city-circles'](romeClick)
+  handlers['click:city-hit-targets'](romeClick)
   assert.equal(popup.isOpen(), true)
   assert.equal(popup.content.children[0].textContent, 'Rome')
 
-  handlers['mouseleave:city-circles']()
+  handlers['mouseleave:city-hit-targets']()
   assert.equal(canvas.style.cursor, '')
   assert.equal(hoverPopup.open, false)
   assert.deepEqual(states.at(-1), [1, false])
-  handlers['mousemove:city-circles'](hoverRome)
+  handlers['mousemove:city-hit-targets'](hoverRome)
   interactions.setEnabled(false)
   assert.equal(canvas.style.cursor, '')
   assert.equal(hoverPopup.open, false)
   assert.deepEqual(states.at(-1), [0, false])
   assert.equal(popup.removed, 4)
-  handlers['mousemove:city-circles'](hoverRome)
-  handlers['click:city-circles']({ features: [] })
+  handlers['mousemove:city-hit-targets'](hoverRome)
+  handlers['click:city-hit-targets']({ features: [] })
   assert.equal(canvas.style.cursor, '')
   interactions.setEnabled(true)
-  handlers['mousemove:city-circles'](hoverRome)
+  handlers['mousemove:city-hit-targets'](hoverRome)
   assert.equal(canvas.style.cursor, 'pointer')
   handlers.movestart()
   assert.equal(hoverPopup.open, false)
   assert.deepEqual(states.at(-1), [0, false])
-  handlers['mousemove:city-circles'](hoverRome)
+  handlers['mousemove:city-hit-targets'](hoverRome)
   interactions.remove()
   assert.equal(canvas.style.cursor, '')
   assert.equal(hoverPopup.open, false)
   assert.deepEqual(states.at(-1), [0, false])
   assert.equal(popup.removed, 5)
   assert.deepEqual(handlers, {})
+})
+
+test('overlapping hit targets select the closest node in the visible world copy', () => {
+  const handlers = {}
+  const map = {
+    getCanvas: () => ({ style: {}, ownerDocument: document }),
+    project: ([x, y]) => ({ x, y }),
+    setFeatureState() {},
+    doubleClickZoom: { isEnabled: () => false, enable() {} },
+    on: (event, layer, handler) => { handlers[handler ? `${event}:${layer}` : event] = handler ?? layer },
+    off() {},
+  }
+  const popup = {
+    isOpen: () => false,
+    setLngLat() { return this },
+    setDOMContent(content) { this.content = content; return this },
+    addTo() { return this },
+    remove() {},
+  }
+  const hoverPopup = createHoverPopup()
+  const interactions = enableCityInteractions(map, popup, hoverPopup)
+  const event = {
+    features: [
+      { id: 0, geometry: { coordinates: [0, 0] }, properties: { name: 'First' } },
+      { id: 1, geometry: { coordinates: [2, 0] }, properties: { name: 'Closest' } },
+    ],
+    point: { x: 362, y: 0 },
+    lngLat: { lng: 362 },
+    originalEvent: { touches: [{}], timeStamp: 10 },
+  }
+
+  handlers['mousemove:city-hit-targets'](event)
+  assert.equal(hoverPopup.text, 'Closest')
+  handlers['click:city-hit-targets'](event)
+  assert.equal(popup.content.children[0].textContent, 'Closest')
+  handlers['touchstart:city-hit-targets'](event)
+  handlers.touchend({ ...event, originalEvent: { touches: [], timeStamp: 20 } })
+  assert.equal(popup.content.children[0].textContent, 'Closest')
+  interactions.remove()
 })
 
 test('city taps toggle the popup without zoom or duplicate clicks; drags do not select', async () => {
@@ -217,31 +256,31 @@ test('city taps toggle the popup without zoom or duplicate clicks; drags do not 
     originalEvent: { timeStamp: time, touches: Array(count), cancelable: true, preventDefault() { this.prevented = true } },
   })
 
-  handlers['touchstart:city-circles'](touchEvent(100, 1))
+  handlers['touchstart:city-hit-targets'](touchEvent(100, 1))
   assert.equal(zoomEnabled, false)
   const end = touchEvent(150, 0)
   handlers.touchend(end)
   assert.equal(end.originalEvent.prevented, true)
   assert.equal(popup.isOpen(), true)
-  handlers['click:city-circles']({ ...end, originalEvent: { timeStamp: 160 } })
+  handlers['click:city-hit-targets']({ ...end, originalEvent: { timeStamp: 160 } })
   assert.equal(popup.isOpen(), true)
   await new Promise((resolve) => setTimeout(resolve, 0))
   assert.equal(zoomEnabled, true)
 
-  handlers['touchstart:city-circles'](touchEvent(200, 1))
+  handlers['touchstart:city-hit-targets'](touchEvent(200, 1))
   handlers.touchend(touchEvent(250, 0))
   assert.equal(popup.isOpen(), false)
   await new Promise((resolve) => setTimeout(resolve, 0))
   assert.equal(zoomEnabled, true)
 
-  handlers['touchstart:city-circles'](touchEvent(300, 1))
+  handlers['touchstart:city-hit-targets'](touchEvent(300, 1))
   handlers.touchmove(touchEvent(320, 1, { x: 50, y: 30 }))
   handlers.touchend(touchEvent(350, 0, { x: 50, y: 30 }))
   assert.equal(popup.isOpen(), false)
   await new Promise((resolve) => setTimeout(resolve, 0))
   assert.equal(zoomEnabled, true)
 
-  handlers['touchstart:city-circles'](touchEvent(400, 1))
+  handlers['touchstart:city-hit-targets'](touchEvent(400, 1))
   handlers.touchstart(touchEvent(410, 2))
   handlers.touchend(touchEvent(420, 1))
   handlers.touchend(touchEvent(430, 0))
@@ -250,10 +289,10 @@ test('city taps toggle the popup without zoom or duplicate clicks; drags do not 
   assert.equal(zoomEnabled, true)
 
   let prevented = false
-  handlers['dblclick:city-circles']({ preventDefault() { prevented = true } })
+  handlers['dblclick:city-hit-targets']({ preventDefault() { prevented = true } })
   assert.equal(prevented, true)
   zoomEnabled = false
-  handlers['touchstart:city-circles'](touchEvent(500, 1))
+  handlers['touchstart:city-hit-targets'](touchEvent(500, 1))
   handlers.touchend(touchEvent(550, 0))
   await new Promise((resolve) => setTimeout(resolve, 0))
   assert.equal(zoomEnabled, false)

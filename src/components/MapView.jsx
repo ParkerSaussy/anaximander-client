@@ -12,7 +12,7 @@ import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import { LayerToggleControl } from './layerToggleControl'
 import { EmpireOverlayMenuControl } from './empireOverlayMenuControl'
 import { DrawModeControl } from './DrawModeControl'
-import { CITY_MARKER_LAYER_IDS, enableCityInteractions } from './cityInteractions'
+import { CITY_INTERACTION_LAYER_ID, enableCityInteractions } from './cityInteractions'
 import { enableHistoricalHover, historicalLayerIds } from './historicalOverlayStyle'
 import { installBundledMapData } from './bundledMapData'
 import { registerNodeIcons } from './nodeIcons'
@@ -36,10 +36,11 @@ setWorkerUrl(maplibreWorkerUrl)
 // Style layer ids for the modern-day country borders & name labels overlay,
 // toggled on/off via its LayerToggleControl in the top-right corner.
 const COUNTRY_BORDER_LAYER_IDS = ['country-boundaries', 'country-labels']
-const CITY_LAYER_IDS = [...CITY_MARKER_LAYER_IDS, 'city-icon-hover-halos', 'city-icon-halos', 'city-labels']
+const CITY_LAYER_IDS = ['city-circles', 'city-icons', 'city-icon-hover-halos', 'city-icon-halos', 'city-labels', CITY_INTERACTION_LAYER_ID]
 
 const EMPTY_NODES = { type: 'FeatureCollection', features: [] }
-const NODE_ICON_SIZE = ['*', 1.5, ['/', ['+', 9, ['*', 3, ['get', 'size']]], 24]]
+const NODE_ICON_PIXELS = ['interpolate', ['linear'], ['get', 'size'], 1, 24, 2, 28, 3, 31, 4, 34, 5, 36]
+const NODE_ICON_SIZE = ['/', NODE_ICON_PIXELS, 24]
 const NODE_HOVER_PROGRESS = ['number', ['feature-state', 'hoverProgress'], 0]
 const NODE_HALO_OPACITY = ['+', 0.45, ['*', 0.55, NODE_HOVER_PROGRESS]]
 
@@ -161,7 +162,7 @@ const DEFAULT_STYLE = {
       source: 'cities',
       filter: ['!', ['has', 'icon']],
       paint: {
-        'circle-radius': ['*', ['get', 'size'], 1.8],
+        'circle-radius': ['interpolate', ['linear'], ['get', 'size'], 1, 4, 2, 5.5, 3, 7, 4, 8, 5, 9],
         'circle-color': '#1a1a1a',
         'circle-stroke-color': '#ffffff',
         'circle-stroke-width': ['+', 1, ['*', 1.5, NODE_HOVER_PROGRESS]],
@@ -214,6 +215,15 @@ const DEFAULT_STYLE = {
         'icon-size': NODE_ICON_SIZE,
         'icon-allow-overlap': true,
         'icon-ignore-placement': true,
+      },
+    },
+    {
+      id: CITY_INTERACTION_LAYER_ID,
+      type: 'circle',
+      source: 'cities',
+      paint: {
+        'circle-radius': ['case', ['has', 'icon'], ['*', NODE_ICON_PIXELS, 0.71], 12],
+        'circle-opacity': 0,
       },
     },
     {

@@ -1,5 +1,13 @@
-export const CITY_MARKER_LAYER_IDS = ['city-circles', 'city-icons']
+export const CITY_INTERACTION_LAYER_ID = 'city-hit-targets'
 const HOVER_FADE_DURATION = 150
+
+function coordinatesForLongitude(feature, lng) {
+  const coordinates = feature.geometry.coordinates.slice()
+  while (Math.abs(lng - coordinates[0]) > 180) {
+    coordinates[0] += lng > coordinates[0] ? 360 : -360
+  }
+  return coordinates
+}
 
 export function enableCityInteractions(map, popup, hoverPopup, initiallyEnabled = true) {
   let enabled = initiallyEnabled
@@ -13,6 +21,21 @@ export function enableCityInteractions(map, popup, hoverPopup, initiallyEnabled 
   let hoverFrame = null
   const canvas = map.getCanvas()
   const view = canvas.ownerDocument.defaultView
+
+  function closestFeature(event) {
+    if (event.features.length === 1) return event.features[0]
+    let closest = event.features[0]
+    let distance = Infinity
+    for (const feature of event.features) {
+      const point = map.project(coordinatesForLongitude(feature, event.lngLat.lng))
+      const candidate = Math.hypot(event.point.x - point.x, event.point.y - point.y)
+      if (candidate < distance) {
+        closest = feature
+        distance = candidate
+      }
+    }
+    return closest
+  }
 
   function restoreDoubleClickZoom() {
     clearTimeout(restoreZoomTimer)
@@ -45,7 +68,7 @@ export function enableCityInteractions(map, popup, hoverPopup, initiallyEnabled 
     if (!enabled) return
     canvas.style.cursor = 'pointer'
     showingPointer = true
-    const feature = event.features[0]
+    const feature = closestFeature(event)
     if (feature.id === hoveredCityId) return
     clearHoveredCity()
     hoveredCityId = feature.id
@@ -60,10 +83,7 @@ export function enableCityInteractions(map, popup, hoverPopup, initiallyEnabled 
       }
       hoverFrame = view.requestAnimationFrame(animateHover)
     }
-    const coordinates = feature.geometry.coordinates.slice()
-    while (Math.abs(event.lngLat.lng - coordinates[0]) > 180) {
-      coordinates[0] += event.lngLat.lng > coordinates[0] ? 360 : -360
-    }
+    const coordinates = coordinatesForLongitude(feature, event.lngLat.lng)
     hoverPopup.setLngLat(coordinates).setText(feature.properties.name).addTo(map)
   }
 
@@ -73,11 +93,7 @@ export function enableCityInteractions(map, popup, hoverPopup, initiallyEnabled 
       return
     }
     selectedCityId = feature.id
-    const coordinates = feature.geometry.coordinates.slice()
-    // Place the popup on the copy of the world that was clicked.
-    while (Math.abs(lng - coordinates[0]) > 180) {
-      coordinates[0] += lng > coordinates[0] ? 360 : -360
-    }
+    const coordinates = coordinatesForLongitude(feature, lng)
     const document = canvas.ownerDocument
     const content = document.createElement('div')
     const title = document.createElement('strong')
@@ -106,14 +122,14 @@ export function enableCityInteractions(map, popup, hoverPopup, initiallyEnabled 
       original.timeStamp - lastTouch.time >= 0 && original.timeStamp - lastTouch.time < 800 &&
       Math.hypot(event.point.x - lastTouch.x, event.point.y - lastTouch.y) < 25
     ) return
-    activateCity(event.features[0], event.lngLat.lng)
+    activateCity(closestFeature(event), event.lngLat.lng)
   }
 
   function onTouchStart(event) {
     if (!enabled || event.originalEvent.touches.length !== 1 || touch) return
     restoreDoubleClickZoom()
     touch = {
-      feature: event.features[0],
+      feature: closestFeature(event),
       point: event.point,
       time: event.originalEvent.timeStamp,
       moved: false,
@@ -159,13 +175,11 @@ export function enableCityInteractions(map, popup, hoverPopup, initiallyEnabled 
     if (enabled) event.preventDefault()
   }
 
-  for (const layer of CITY_MARKER_LAYER_IDS) {
-    map.on('mousemove', layer, onMove)
-    map.on('mouseleave', layer, clearPointer)
-    map.on('click', layer, onClick)
-    map.on('dblclick', layer, onDoubleClick)
-    map.on('touchstart', layer, onTouchStart)
-  }
+  map.on('mousemove', CITY_INTERACTION_LAYER_ID, onMove)
+  map.on('mouseleave', CITY_INTERACTION_LAYER_ID, clearPointer)
+  map.on('click', CITY_INTERACTION_LAYER_ID, onClick)
+  map.on('dblclick', CITY_INTERACTION_LAYER_ID, onDoubleClick)
+  map.on('touchstart', CITY_INTERACTION_LAYER_ID, onTouchStart)
   map.on('touchstart', onAdditionalTouch)
   map.on('touchmove', onTouchMove)
   map.on('touchend', onTouchEnd)
@@ -185,13 +199,11 @@ export function enableCityInteractions(map, popup, hoverPopup, initiallyEnabled 
       clearPointer()
       onTouchCancel()
       popup.remove()
-      for (const layer of CITY_MARKER_LAYER_IDS) {
-        map.off('mousemove', layer, onMove)
-        map.off('mouseleave', layer, clearPointer)
-        map.off('click', layer, onClick)
-        map.off('dblclick', layer, onDoubleClick)
-        map.off('touchstart', layer, onTouchStart)
-      }
+      map.off('mousemove', CITY_INTERACTION_LAYER_ID, onMove)
+      map.off('mouseleave', CITY_INTERACTION_LAYER_ID, clearPointer)
+      map.off('click', CITY_INTERACTION_LAYER_ID, onClick)
+      map.off('dblclick', CITY_INTERACTION_LAYER_ID, onDoubleClick)
+      map.off('touchstart', CITY_INTERACTION_LAYER_ID, onTouchStart)
       map.off('touchstart', onAdditionalTouch)
       map.off('touchmove', onTouchMove)
       map.off('touchend', onTouchEnd)

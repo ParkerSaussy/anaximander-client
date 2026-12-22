@@ -36,8 +36,9 @@ The map currently supports:
   toggled together; hovering one shows its name and brightens its outline,
   widening the white highlight on non-capital nodes,
   and clicking one opens its details. Settlement nodes use circle markers;
-  other context nodes use their type's Lucide icon, scaled from 18 to 36 pixels
-  for node sizes 1 to 5. Capital nodes have a bright yellow outline, and capital
+  other context nodes use their type's Lucide icon, scaled nonlinearly from 24
+  to 36 pixels for node sizes 1 to 5. Nodes have a minimum 24-pixel-wide
+  interaction area. Capital nodes have a bright yellow outline, and capital
   stars are filled with the same color.
 - An **in-app "Draw a new map" mode** for sketching new historical
   boundaries directly on the live basemap and exporting their geometry — see
