@@ -12,6 +12,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "lucide-static": "^1.94.0",
     "maplibre-gl": "^6.20.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

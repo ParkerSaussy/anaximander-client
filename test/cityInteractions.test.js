@@ -49,7 +49,7 @@ test('city interactions show a pointer and a closable popup, and stop when disab
 
   handlers['click:city-circles'](romeClick)
   assert.equal(popup.isOpen(), false)
-  handlers['click:city-circles'](romeClick)
+  handlers['click:city-icons'](romeClick)
   assert.equal(popup.isOpen(), true)
   const ctesiphonClick = {
     features: [{ id: 1, geometry: { coordinates: [44.575, 33.093] }, properties: { name: 'Ctesiphon', founded: null, description: 'A Persian capital.' } }],

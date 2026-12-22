@@ -12,9 +12,10 @@ import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import { LayerToggleControl } from './layerToggleControl'
 import { EmpireOverlayMenuControl } from './empireOverlayMenuControl'
 import { DrawModeControl } from './DrawModeControl'
-import { enableCityInteractions } from './cityInteractions'
+import { CITY_MARKER_LAYER_IDS, enableCityInteractions } from './cityInteractions'
 import { enableHistoricalHover, historicalLayerIds } from './historicalOverlayStyle'
 import { installBundledMapData } from './bundledMapData'
+import { registerNodeIcons } from './nodeIcons'
 import { viewLayerStyle } from './viewLayerStyle'
 import { HISTORICAL_ENTITIES } from '../data/historicalEntities'
 import cities from '../data/cities.json'
@@ -35,7 +36,7 @@ setWorkerUrl(maplibreWorkerUrl)
 // Style layer ids for the modern-day country borders & name labels overlay,
 // toggled on/off via its LayerToggleControl in the top-right corner.
 const COUNTRY_BORDER_LAYER_IDS = ['country-boundaries', 'country-labels']
-const CITY_LAYER_IDS = ['city-circles', 'city-labels']
+const CITY_LAYER_IDS = [...CITY_MARKER_LAYER_IDS, 'city-labels']
 
 const EMPTY_NODES = { type: 'FeatureCollection', features: [] }
 
@@ -155,11 +156,24 @@ const DEFAULT_STYLE = {
       id: 'city-circles',
       type: 'circle',
       source: 'cities',
+      filter: ['!', ['has', 'icon']],
       paint: {
         'circle-radius': ['*', ['get', 'size'], 1.8],
         'circle-color': '#1a1a1a',
         'circle-stroke-color': '#ffffff',
         'circle-stroke-width': 1,
+      },
+    },
+    {
+      id: 'city-icons',
+      type: 'symbol',
+      source: 'cities',
+      filter: ['has', 'icon'],
+      layout: {
+        'icon-image': ['get', 'icon'],
+        'icon-size': ['*', 1.25, ['/', ['+', 9, ['*', 3, ['get', 'size']]], 24]],
+        'icon-allow-overlap': true,
+        'icon-ignore-placement': true,
       },
     },
     {
@@ -171,7 +185,7 @@ const DEFAULT_STYLE = {
         'text-font': ['Open Sans Semibold'],
         'text-size': 12,
         'text-anchor': 'top',
-        'text-offset': [0, 0.8],
+        'text-offset': ['case', ['has', 'icon'], ['literal', [0, 1.5]], ['literal', [0, 0.8]]],
       },
       paint: {
         'text-color': '#1a1a1a',
@@ -368,9 +382,11 @@ function MapView({
       console.error('Unable to select the initial view:', context.id, setup.warnings)
     } else {
       getViewInstances(context.id, setup.view.id, controller.signal)
-        .then((response) => {
+        .then(async (response) => {
           if (controller.signal.aborted) return
           const data = buildViewData(response)
+          const withoutIcons = await registerNodeIcons(map, data.features, controller.signal)
+          if (controller.signal.aborted) return
           for (const entity of data.entities) {
             if (!entity.geojson) continue
             const style = viewLayerStyle(entity)
@@ -408,6 +424,11 @@ function MapView({
           if (data.withoutGeometry.length) {
             const message = `${data.withoutGeometry.length} layer(s) have no boundary geometry.`
             console.error(message, data.withoutGeometry)
+            warnings.push(message)
+          }
+          if (withoutIcons.length) {
+            const message = `${withoutIcons.length} node(s) have no recognized Lucide icon and use the default marker.`
+            console.warn(message, withoutIcons)
             warnings.push(message)
           }
           setViewStatus({ context, message: warnings.join(' ') })

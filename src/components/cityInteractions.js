@@ -1,3 +1,5 @@
+export const CITY_MARKER_LAYER_IDS = ['city-circles', 'city-icons']
+
 export function enableCityInteractions(map, popup, initiallyEnabled = true) {
   let enabled = initiallyEnabled
   let showingPointer = false
@@ -120,11 +122,13 @@ export function enableCityInteractions(map, popup, initiallyEnabled = true) {
     if (enabled) event.preventDefault()
   }
 
-  map.on('mouseenter', 'city-circles', onEnter)
-  map.on('mouseleave', 'city-circles', clearPointer)
-  map.on('click', 'city-circles', onClick)
-  map.on('dblclick', 'city-circles', onDoubleClick)
-  map.on('touchstart', 'city-circles', onTouchStart)
+  for (const layer of CITY_MARKER_LAYER_IDS) {
+    map.on('mouseenter', layer, onEnter)
+    map.on('mouseleave', layer, clearPointer)
+    map.on('click', layer, onClick)
+    map.on('dblclick', layer, onDoubleClick)
+    map.on('touchstart', layer, onTouchStart)
+  }
   map.on('touchstart', onAdditionalTouch)
   map.on('touchmove', onTouchMove)
   map.on('touchend', onTouchEnd)
@@ -143,11 +147,13 @@ export function enableCityInteractions(map, popup, initiallyEnabled = true) {
       clearPointer()
       onTouchCancel()
       popup.remove()
-      map.off('mouseenter', 'city-circles', onEnter)
-      map.off('mouseleave', 'city-circles', clearPointer)
-      map.off('click', 'city-circles', onClick)
-      map.off('dblclick', 'city-circles', onDoubleClick)
-      map.off('touchstart', 'city-circles', onTouchStart)
+      for (const layer of CITY_MARKER_LAYER_IDS) {
+        map.off('mouseenter', layer, onEnter)
+        map.off('mouseleave', layer, clearPointer)
+        map.off('click', layer, onClick)
+        map.off('dblclick', layer, onDoubleClick)
+        map.off('touchstart', layer, onTouchStart)
+      }
       map.off('touchstart', onAdditionalTouch)
       map.off('touchmove', onTouchMove)
       map.off('touchend', onTouchEnd)

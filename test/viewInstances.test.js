@@ -44,7 +44,7 @@ test('renders only linked nodes and keeps shared nodes visible until all their l
       { id: 'b', name: 'B', color: '#abcdef', geojson: geometry, node_instance_ids: ['shared', 'other'] },
     ],
     node_instances: [
-      { id: 'shared', name: 'Shared', description_long: 'Instance', node: { lat: 35, long: 135, size: 2, founded: '800 CE' } },
+      { id: 'shared', name: 'Shared', description_long: 'Instance', node: { lat: 35, long: 135, size: 2, founded: '800 CE', node_type: { icon_name: 'castle' } } },
       { id: 'other', name: 'Other', node: { lat: 36, long: 136, size: 1, description_long: 'Base' } },
       { id: 'missing', name: 'Missing', node: null },
       { id: 'unlinked', name: 'Unlinked', node: { lat: 0, long: 0, size: 1 } },
@@ -68,6 +68,8 @@ test('renders only linked nodes and keeps shared nodes visible until all their l
   assert.deepEqual(data.features.map((feature) => feature.id), ['shared', 'other'])
   assert.deepEqual(data.features[0].geometry.coordinates, [135, 35])
   assert.equal(data.features[1].properties.description, 'Base')
+  assert.equal(data.features[0].properties.icon, 'castle')
+  assert.equal(data.features[1].properties.icon, '')
   assert.deepEqual(visibleViewNodes(data, new Set(['a'])).features.map((feature) => feature.id), ['shared'])
   assert.deepEqual(visibleViewNodes(data, new Set(['b'])).features.map((feature) => feature.id), ['shared', 'other'])
   assert.deepEqual(visibleViewNodes(data, new Set()).features, [])

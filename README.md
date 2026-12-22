@@ -33,7 +33,8 @@ The map currently supports:
   with index 1. The "Historical Layers" menu toggles each layer and its
   associated nodes; nodes shared with another visible layer remain visible.
   Hovering a layer highlights its boundary and name. Nodes can also be
-  toggled together, and clicking one opens its details.
+  toggled together, and clicking one opens its details. Context nodes use
+  their type's Lucide icon, scaled from 15 to 30 pixels for node sizes 1 to 5.
 - An **in-app "Draw a new map" mode** for sketching new historical
   boundaries directly on the live basemap and exporting their geometry — see
   "Drawing a new boundary in-app" below.
@@ -53,7 +54,8 @@ participate in the shared loading overlay.
 The context selector fetches `API.contextsUrl` on startup. When a context is
 selected, the map jumps to its `center_lng`, `center_lat`, and optional `zoom`
 and fetches `API.viewInstances` for its unique view with index 1. The server
-must return linked base nodes and layers in that response. Missing views,
+must return linked base nodes, their node types, and layers in that response.
+Nodes with a missing or unknown icon use a map pin and are reported. Missing views,
 invalid centers, and loading failures are reported on the map. Nodes without
 usable base coordinates and size cannot be displayed and are reported.
 

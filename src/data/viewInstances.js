@@ -113,6 +113,7 @@ export function buildViewData({ layer_instances: layers, node_instances: nodes }
         description: instance.description_long ?? node.description_long ?? '',
         founded: node.founded ?? null,
         size: node.size,
+        icon: typeof node.node_type?.icon_name === 'string' ? node.node_type.icon_name : '',
       },
       geometry: { type: 'Point', coordinates: [node.long, node.lat] },
     })
