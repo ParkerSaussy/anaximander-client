@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { enableHistoricalHover } from '../src/components/historicalOverlayStyle.js'
+import { CITY_INTERACTION_LAYER_ID } from '../src/components/cityInteractions.js'
 
 test('highlights only the topmost hovered entity without changing labels and restores it on exit or while drawing', () => {
   const handlers = {}
@@ -60,4 +61,53 @@ test('highlights only the topmost hovered entity without changing labels and res
   hover.remove()
   assert.deepEqual(handlers, {})
   assert.deepEqual(canvasHandlers, {})
+})
+
+test('suppresses and restores layer hover when entering and leaving a visible node', () => {
+  const handlers = {}
+  const changes = []
+  let features = []
+  let nodeLayerExists = true
+  const canvas = {
+    style: { cursor: '' },
+    addEventListener() {},
+    removeEventListener() {},
+  }
+  const map = {
+    on: (event, handler) => { handlers[event] = handler },
+    off() {},
+    getCanvas: () => canvas,
+    getLayer: (id) => id !== CITY_INTERACTION_LAYER_ID || nodeLayerExists,
+    queryRenderedFeatures: (_point, { layers }) => features.filter((feature) => layers.includes(feature.layer.id)),
+    setPaintProperty: (...args) => { changes.push(args) },
+  }
+  const layer = { layer: { id: 'historical-one-fill' } }
+  const node = { layer: { id: CITY_INTERACTION_LAYER_ID } }
+  const hover = enableHistoricalHover(map, [
+    { id: 'one', style: { fillOpacity: 0.5, lineWidth: 2, lineColor: '#111111' } },
+  ])
+  const move = () => handlers.mousemove({ point: [0, 0] })
+
+  features = [layer]
+  move()
+  assert.deepEqual(changes[0], ['historical-one-fill', 'fill-opacity', 0.62])
+
+  features = [layer, node]
+  move()
+  assert.deepEqual(changes[4], ['historical-one-fill', 'fill-opacity', 0.5])
+  assert.equal(canvas.style.cursor, 'pointer')
+  move()
+  assert.equal(changes.length, 8)
+
+  features = [layer]
+  move()
+  assert.deepEqual(changes[8], ['historical-one-fill', 'fill-opacity', 0.62])
+
+  features = [node, layer]
+  move()
+  assert.deepEqual(changes[12], ['historical-one-fill', 'fill-opacity', 0.5])
+  nodeLayerExists = false
+  move()
+  assert.deepEqual(changes[16], ['historical-one-fill', 'fill-opacity', 0.62])
+  hover.remove()
 })

@@ -1,3 +1,5 @@
+import { CITY_INTERACTION_LAYER_ID } from './cityInteractions.js'
+
 /**
  * Generates MapLibre style sources/layers from HISTORICAL_ENTITIES
  * (src/data/historicalEntities.js), so MapView.jsx's style definition
@@ -112,7 +114,8 @@ const HOVER_LINE_COLOR = '#000000'
 /**
  * Highlights the topmost visible historical entity under the pointer —
  * boosting its fill opacity and redrawing its border in black, while switching
- * the cursor to a pointer to signal it's clickable.
+ * the cursor to a pointer to signal it's clickable. Nodes take precedence
+ * over layers when their interaction targets overlap.
  */
 export function enableHistoricalHover(map, entities, initiallyEnabled = true) {
   const canvas = map.getCanvas()
@@ -148,8 +151,12 @@ export function enableHistoricalHover(map, entities, initiallyEnabled = true) {
   function onMouseMove(event) {
     if (!enabled) return
     const layers = [...overlays.keys()].filter((id) => map.getLayer(id))
-    const feature = layers.length ? map.queryRenderedFeatures(event.point, { layers })[0] : null
+    if (map.getLayer(CITY_INTERACTION_LAYER_ID)) layers.push(CITY_INTERACTION_LAYER_ID)
+    const features = layers.length ? map.queryRenderedFeatures(event.point, { layers }) : []
+    const overNode = features.some((feature) => feature.layer.id === CITY_INTERACTION_LAYER_ID)
+    const feature = overNode ? null : features[0]
     setHovered(feature ? overlays.get(feature.layer.id) : null)
+    if (overNode) canvas.style.cursor = 'pointer'
   }
 
   const clear = () => setHovered(null)

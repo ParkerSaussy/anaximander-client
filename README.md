@@ -32,7 +32,8 @@ The map currently supports:
 - **Historical layers and nodes** loaded from the selected context's view
   with index 1. The "Historical Layers" menu toggles each layer and its
   associated nodes; nodes shared with another visible layer remain visible.
-  Hovering a layer highlights its fill and boundary. The node menu filters
+  Hovering a layer highlights its fill and boundary, except while hovering a
+  node, when only the node is highlighted. The node menu filters
   types independently, including uncategorized nodes; bundled cities count as
   settlements. All types start selected. Hovering a node shows its name and brightens its outline,
   widening the white highlight on non-capital nodes,
