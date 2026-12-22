@@ -171,7 +171,7 @@ const DEFAULT_STYLE = {
       filter: ['has', 'icon'],
       layout: {
         'icon-image': ['get', 'icon'],
-        'icon-size': ['*', 1.25, ['/', ['+', 9, ['*', 3, ['get', 'size']]], 24]],
+        'icon-size': ['*', 1.5, ['/', ['+', 9, ['*', 3, ['get', 'size']]], 24]],
         'icon-allow-overlap': true,
         'icon-ignore-placement': true,
       },
@@ -185,7 +185,7 @@ const DEFAULT_STYLE = {
         'text-font': ['Open Sans Semibold'],
         'text-size': 12,
         'text-anchor': 'top',
-        'text-offset': ['case', ['has', 'icon'], ['literal', [0, 1.5]], ['literal', [0, 0.8]]],
+        'text-offset': ['case', ['has', 'icon'], ['literal', [0, 1.75]], ['literal', [0, 0.8]]],
       },
       paint: {
         'text-color': '#1a1a1a',
