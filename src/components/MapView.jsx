@@ -15,7 +15,6 @@ import { DrawModeControl } from './DrawModeControl'
 import { enableCityInteractions } from './cityInteractions'
 import { enableHistoricalHover, historicalLayerIds } from './historicalOverlayStyle'
 import { installBundledMapData } from './bundledMapData'
-import { trackMapLoading } from './mapLoading'
 import { viewLayerStyle } from './viewLayerStyle'
 import { HISTORICAL_ENTITIES } from '../data/historicalEntities'
 import cities from '../data/cities.json'
@@ -229,7 +228,6 @@ function MapView({
       // only controls its *styling*, not its initial open/closed state).
       attributionControl: false,
     })
-    const stopTrackingLoading = trackMapLoading(instance)
 
     instance.addControl(new NavigationControl(), 'top-right')
     instance.addControl(
@@ -304,7 +302,6 @@ function MapView({
     mapRef.current = instance
 
     return () => {
-      stopTrackingLoading()
       cityInteractionsRef.current?.remove()
       cityInteractionsRef.current = null
       mapRef.current = null

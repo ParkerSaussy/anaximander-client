@@ -40,7 +40,7 @@ The map currently supports:
   selection; selecting a context centers the map and loads its initial view.
   Until a context is selected, the map displays the bundled historical
   overlays and cities.
-- A loading overlay appears while server requests or map data are loading.
+- A loading overlay appears while server API requests are loading.
   Map interaction remains available while it is displayed.
 
 ## Server API URLs
