@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { API } from '../src/data/api.js'
+import { prepareNodeIcons } from '../src/data/nodeIconNames.js'
 import { buildViewData, getInitialView, getViewInstances, prepareContext, visibleViewNodes } from '../src/data/viewInstances.js'
 import { viewLayerStyle } from '../src/components/viewLayerStyle.js'
 
@@ -44,7 +45,7 @@ test('renders only linked nodes and keeps shared nodes visible until all their l
       { id: 'b', name: 'B', color: '#abcdef', geojson: geometry, node_instance_ids: ['shared', 'other'] },
     ],
     node_instances: [
-      { id: 'shared', name: 'Shared', description_long: 'Instance', node: { lat: 35, long: 135, size: 2, founded: '800 CE', node_type: { icon_name: 'castle' } } },
+      { id: 'shared', name: 'Shared', description_long: 'Instance', node: { lat: 35, long: 135, size: 2, founded: '800 CE', node_type: { slug: 'capital', icon_name: 'castle' } } },
       { id: 'other', name: 'Other', node: { lat: 36, long: 136, size: 1, description_long: 'Base' } },
       { id: 'missing', name: 'Missing', node: null },
       { id: 'unlinked', name: 'Unlinked', node: { lat: 0, long: 0, size: 1 } },
@@ -70,7 +71,9 @@ test('renders only linked nodes and keeps shared nodes visible until all their l
   assert.deepEqual(data.features[0].geometry.coordinates, [135, 35])
   assert.equal(data.features[1].properties.description, 'Base')
   assert.equal(data.features[0].properties.icon, 'castle')
+  assert.equal(data.features[0].properties.node_type_slug, 'capital')
   assert.equal(data.features[1].properties.icon, '')
+  assert.equal(data.features[1].properties.node_type_slug, null)
   assert.deepEqual(visibleViewNodes(data, new Set(['a'])).features.map((feature) => feature.properties.node_instance_id), ['shared'])
   assert.deepEqual(visibleViewNodes(data, new Set(['b'])).features.map((feature) => feature.properties.node_instance_id), ['shared', 'other'])
   assert.deepEqual(visibleViewNodes(data, new Set()).features, [])
@@ -83,6 +86,27 @@ test('rejects invalid layer data and reports missing linked nodes', () => {
   const missing = buildViewData({ layer_instances: [{ id: 'x', name: 'X', node_instance_ids: ['absent'] }], node_instances: [] })
   assert.deepEqual(missing.unavailable, ['absent'])
   assert.deepEqual(missing.withoutGeometry, ['X'])
+})
+
+test('preserves each node type and icon through icon preparation', () => {
+  const data = buildViewData({
+    layer_instances: [{ id: 'layer', name: 'Layer', node_instance_ids: ['capital', 'town', 'fort'] }],
+    node_instances: [
+      { id: 'capital', name: 'Capital', node: { lat: 1, long: 1, size: 2, node_type: { slug: 'capital', icon_name: 'building-2' } } },
+      { id: 'town', name: 'Town', node: { lat: 2, long: 2, size: 2, node_type: { slug: 'town-city-settlement', icon_name: 'building-2' } } },
+      { id: 'fort', name: 'Fort', node: { lat: 3, long: 3, size: 2, node_type: { slug: 'fortification', icon_name: 'castle' } } },
+    ],
+  })
+  const symbols = new Map([
+    ['building-2', { id: 'building-2', children: [] }],
+    ['castle', { id: 'castle', children: [] }],
+  ])
+  assert.deepEqual(prepareNodeIcons(data.features, symbols).missing, [])
+  assert.deepEqual(data.features.map(({ properties }) => [properties.node_type_slug, properties.icon]), [
+    ['capital', 'node-icon-building-2'],
+    ['town-city-settlement', 'node-icon-building-2'],
+    ['fortification', 'node-icon-castle'],
+  ])
 })
 
 test('preserves and escapes geometry source attribution', () => {

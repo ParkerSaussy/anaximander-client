@@ -173,7 +173,12 @@ const DEFAULT_STYLE = {
       source: 'cities',
       filter: ['has', 'icon'],
       layout: {
-        'icon-image': ['concat', ['get', 'icon'], '-halo'],
+        'icon-image': [
+          'case',
+          ['==', ['get', 'node_type_slug'], 'capital'],
+          ['concat', 'capital-halo-', ['get', 'icon']],
+          ['concat', ['get', 'icon'], '-halo'],
+        ],
         'icon-size': NODE_ICON_SIZE,
         'icon-allow-overlap': true,
         'icon-ignore-placement': true,

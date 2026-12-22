@@ -35,7 +35,8 @@ The map currently supports:
   Hovering a layer highlights its fill and boundary. Nodes can also be
   toggled together; hovering one shows its name and brightens its outline,
   and clicking one opens its details. Context nodes use
-  their type's Lucide icon, scaled from 18 to 36 pixels for node sizes 1 to 5.
+  their type's Lucide icon, scaled from 18 to 36 pixels for node sizes 1 to 5;
+  capital nodes have a bright yellow outline.
 - An **in-app "Draw a new map" mode** for sketching new historical
   boundaries directly on the live basemap and exporting their geometry — see
   "Drawing a new boundary in-app" below.

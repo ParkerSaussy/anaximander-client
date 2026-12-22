@@ -50,8 +50,12 @@ async function rasterize(symbol, color, width) {
 export async function registerNodeIcons(map, features, signal) {
   if (!features.length) return []
   const { icons, missing } = prepareNodeIcons(features, await getSymbols())
+  const capitalIcons = new Set(features
+    .filter((feature) => feature.properties.node_type_slug === 'capital')
+    .map((feature) => feature.properties.icon))
   await Promise.all([...icons].map(async ([id, symbol]) => {
     const variants = [[id, '#1a1a1a', '2'], [`${id}-halo`, '#ffffff', '4']]
+    if (capitalIcons.has(id)) variants.push([`capital-halo-${id}`, '#f4ff00', '4'])
     await Promise.all(variants.map(async ([imageId, color, width]) => {
       if (map.hasImage(imageId)) return
       const image = await rasterize(symbol, color, width)
