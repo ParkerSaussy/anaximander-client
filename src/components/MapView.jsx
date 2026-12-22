@@ -14,7 +14,10 @@ import { EmpireOverlayMenuControl } from './empireOverlayMenuControl'
 import { DrawModeControl } from './DrawModeControl'
 import { enableCityInteractions } from './cityInteractions'
 import { enableHistoricalHover, historicalLayerIds } from './historicalOverlayStyle'
+import { installBundledMapData } from './bundledMapData'
 import { viewLayerStyle } from './viewLayerStyle'
+import { HISTORICAL_ENTITIES } from '../data/historicalEntities'
+import cities from '../data/cities.json'
 import { buildViewData, getViewInstances, prepareContext, visibleViewNodes } from '../data/viewInstances'
 import './MapView.css'
 
@@ -310,6 +313,31 @@ function MapView({
     // not re-initializing the map here.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  useEffect(() => {
+    if (!map || context) return
+
+    const removeBundledData = installBundledMapData(map, HISTORICAL_ENTITIES, cities)
+    const control = new EmpireOverlayMenuControl(HISTORICAL_ENTITIES.map((entity) => ({
+      id: entity.id,
+      label: `${entity.name} (${entity.yearLabel})`,
+      layerIds: historicalLayerIds(entity.id),
+      initiallyVisible: entity.initiallyVisible,
+    })))
+    map.addControl(control, 'top-right')
+    const hover = enableHistoricalHover(map, HISTORICAL_ENTITIES, !isDrawingRef.current)
+    historicalHoverRef.current = hover
+
+    return () => {
+      if (mapRef.current !== map) return
+      hover.remove()
+      if (historicalHoverRef.current === hover) historicalHoverRef.current = null
+      map.removeControl(control)
+      cityInteractionsRef.current?.setEnabled(false)
+      removeBundledData()
+      cityInteractionsRef.current?.setEnabled(citiesVisibleRef.current && !isDrawingRef.current)
+    }
+  }, [map, context])
 
   useEffect(() => {
     if (!map || !context) return

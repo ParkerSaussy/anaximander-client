@@ -38,7 +38,8 @@ The map currently supports:
   "Drawing a new boundary in-app" below.
 - A **context selector** populated from the server. It starts with no
   selection; selecting a context centers the map and loads its initial view.
-  Until a context is selected, no historical layers or nodes are shown.
+  Until a context is selected, the map displays the bundled historical
+  overlays and cities.
 
 ## Server API URLs
 
@@ -64,9 +65,9 @@ origin. Use an HTTPS backend URL for a deployed HTTPS frontend.
 
 ## Historical data
 
-Historical layers and nodes now come from the server's view instances, rather
-than the bundled city and historical-entity files. Add or associate records
-on the server; see its
+Historical layers and nodes come from the server's view instances after a
+context is selected; the bundled city and historical-entity files are used
+only when no context is selected. Add or associate context records on the server; see its
 [endpoint map](https://github.com/ParkerSaussy/anaximander-server/blob/main/docs/ENDPOINT_MAP.md)
 and database documentation. Layer-instance geometry and color override the
 base layer's values when present.
