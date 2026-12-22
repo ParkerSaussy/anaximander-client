@@ -134,7 +134,7 @@
 
 .context-panel__timeline li::before {
   position: absolute;
-  top: 13px;
+  top: 11px;
   left: -22px;
   box-sizing: border-box;
   width: 10px;
@@ -162,7 +162,7 @@
   gap: 2px 12px;
   box-sizing: border-box;
   width: 100%;
-  padding: 7px 10px;
+  padding: 5px 10px;
   border: 1px solid var(--border);
   border-radius: 4px;
   background: var(--bg);

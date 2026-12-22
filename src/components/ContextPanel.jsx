@@ -6,6 +6,7 @@ function ContextPanel({ context, selectedViewId, onSelectView, hidden }) {
   const [expanded, setExpanded] = useState(true)
   const contentId = useId()
   const views = getOrderedViews(context)
+  const selectedView = views.find((view) => view.id === selectedViewId)
 
   return (
     <section className="context-panel" aria-label="Context details" hidden={hidden}>
@@ -21,6 +22,7 @@ function ContextPanel({ context, selectedViewId, onSelectView, hidden }) {
             <span className="context-panel__title">
               <span>{context.name}</span>
               {context.time_range && <span className="context-panel__time-range">{context.time_range}</span>}
+              {!expanded && selectedView && <span className="context-panel__time-range">Selected: {selectedView.name}</span>}
             </span>
             <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
               <path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" />
