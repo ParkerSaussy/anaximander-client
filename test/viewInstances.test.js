@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { API } from '../src/data/api.js'
 import { prepareNodeIcons } from '../src/data/nodeIconNames.js'
-import { buildViewData, getInitialView, getViewInstances, prepareContext, visibleViewNodes } from '../src/data/viewInstances.js'
+import { buildViewData, getInitialView, getOrderedViews, getViewInstances, prepareContext, visibleViewNodes } from '../src/data/viewInstances.js'
 import { viewLayerStyle } from '../src/components/viewLayerStyle.js'
 
 test('chooses the unique view with index 1', () => {
@@ -11,6 +11,20 @@ test('chooses the unique view with index 1', () => {
   for (const views of [[], [{ id: 'later', index: 2 }], [first, { id: 'duplicate', index: 1 }], [{ index: 1 }]]) {
     assert.throws(() => getInitialView({ views }), /exactly one view with index 1/)
   }
+})
+
+test('orders views by index and places unindexed views last without mutating the context', () => {
+  const views = [
+    { id: 'later', index: 3 },
+    { id: 'unindexed', index: null },
+    { id: 'first', index: 1 },
+    { id: 'also-unindexed', index: null },
+    { id: 'middle', index: 2 },
+  ]
+  assert.deepEqual(getOrderedViews({ views }).map((view) => view.id), [
+    'first', 'middle', 'later', 'unindexed', 'also-unindexed',
+  ])
+  assert.equal(views[0].id, 'later')
 })
 
 test('prepares context camera in longitude-latitude order and reports invalid fields', () => {

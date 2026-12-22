@@ -29,8 +29,8 @@ The map currently supports:
 - **A modern-day country borders & labels overlay**, toggleable
   independently of everything else, for orienting against today's political
   map.
-- **Historical layers and nodes** loaded from the selected context's view
-  with index 1. The "Historical Layers" menu toggles each layer and its
+- **Historical layers and nodes** loaded from the selected context's view.
+  The "Historical Layers" menu toggles each layer and its
   associated nodes; nodes shared with another visible layer remain visible.
   Hovering a layer highlights its fill and boundary, except while hovering a
   node, when only the node is highlighted. The node menu filters
@@ -48,6 +48,9 @@ The map currently supports:
   "Drawing a new boundary in-app" below.
 - A **context selector** populated from the server. It starts with no
   selection; selecting a context centers the map and loads its initial view.
+  A collapsible panel shows the context's description, time range, and
+  timeline of views. Selecting a timeline entry loads that view without moving
+  the map; views without an index appear last.
   Until a context is selected, the map displays the bundled historical
   overlays and cities.
 - A loading overlay appears while server API requests are loading.
@@ -62,7 +65,8 @@ Wrap new API requests with `withLoading` from `src/data/loading.js` so they
 participate in the shared loading overlay.
 The context selector fetches `API.contextsUrl` on startup. When a context is
 selected, the map jumps to its `center_lng`, `center_lat`, and optional `zoom`
-and fetches `API.viewInstances` for its unique view with index 1. The server
+and fetches `API.viewInstances` for its unique view with index 1. Timeline
+buttons fetch the same endpoint for the selected view. The server
 must return linked base nodes, their node types, and layers in that response.
 Nodes with a missing or unknown icon use a map pin and are reported. Missing views,
 invalid centers, and loading failures are reported on the map. Nodes without

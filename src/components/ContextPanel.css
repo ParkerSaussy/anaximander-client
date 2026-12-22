@@ -1,0 +1,126 @@
+.context-panel {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 2;
+  box-sizing: border-box;
+  width: min(320px, calc(100% - 72px));
+  max-height: calc(100% - 64px);
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text-h);
+  box-shadow: 4px 5px 14px rgba(0, 0, 0, 0.25);
+}
+
+.context-panel__heading {
+  margin: 0;
+  font-size: 16px;
+}
+
+.context-panel__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.context-panel__toggle span {
+  overflow-wrap: anywhere;
+}
+
+.context-panel__toggle svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.context-panel__toggle[aria-expanded='false'] svg {
+  transform: rotate(-90deg);
+}
+
+.context-panel__content {
+  padding: 0 14px 14px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.context-panel__time-range {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.context-panel__description {
+  margin: 0 0 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.context-panel__timeline-heading {
+  margin: 0 0 8px;
+  font-size: 13px;
+}
+
+.context-panel__timeline {
+  margin: 0 0 0 6px;
+  padding: 0 0 0 16px;
+  border-left: 2px solid var(--border);
+  list-style: none;
+}
+
+.context-panel__timeline li {
+  position: relative;
+  padding: 0 0 8px;
+}
+
+.context-panel__timeline li:last-child {
+  padding-bottom: 0;
+}
+
+.context-panel__timeline li::before {
+  position: absolute;
+  top: 13px;
+  left: -22px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #0a1f44;
+  content: '';
+}
+
+.context-panel__timeline button {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text-h);
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.context-panel__timeline button[aria-pressed='true'] {
+  border-color: #fff;
+  background: #0a1f44;
+  color: #fff;
+}
+
+.context-panel__empty {
+  margin: 0;
+  color: var(--text);
+}

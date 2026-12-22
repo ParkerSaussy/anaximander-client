@@ -5,7 +5,12 @@ import { getContexts } from '../src/data/contexts.js'
 
 test('loads contexts from the API and forwards the abort signal', async (t) => {
   const signal = new AbortController().signal
-  const contexts = [{ id: 'one', name: 'First', views: [] }, { id: 'two', name: 'Second', views: [] }]
+  const contexts = [
+    { id: 'one', name: 'First', description_long: 'Description', time_range: '100-200', views: [
+      { id: 'view', name: 'View', index: null },
+    ] },
+    { id: 'two', name: 'Second', description_long: null, views: [] },
+  ]
   const fetchMock = t.mock.method(globalThis, 'fetch', async () =>
     new Response(JSON.stringify({ contexts }), { status: 200 }),
   )
@@ -21,7 +26,15 @@ test('accepts an empty context list and rejects unsuccessful or malformed respon
   assert.deepEqual(await getContexts(), [])
   fetchMock.mock.mockImplementation(async () => new Response(null, { status: 503 }))
   await assert.rejects(getContexts(), /HTTP 503/)
-  for (const body of [{}, { contexts: [null] }, { contexts: [{ id: '', name: 'Name' }] }, { contexts: [{ id: 'id', name: '' }] }]) {
+  for (const body of [
+    {}, { contexts: [null] }, { contexts: [{ id: '', name: 'Name', views: [] }] },
+    { contexts: [{ id: 'id', name: '', views: [] }] },
+    { contexts: [{ id: 'id', name: 'Name' }] },
+    { contexts: [{ id: 'id', name: 'Name', description_long: {}, views: [] }] },
+    { contexts: [{ id: 'id', name: 'Name', views: [{ id: 'view', name: 'View', index: '1' }] }] },
+    { contexts: [{ id: 'id', name: 'Name', views: [{ id: 'view', name: 'View' }, { id: 'view', name: 'Duplicate' }] }] },
+    { contexts: [{ id: 'id', name: 'Name', views: [{ id: 'view', name: '' }] }] },
+  ]) {
     fetchMock.mock.mockImplementation(async () => new Response(JSON.stringify(body), { status: 200 }))
     await assert.rejects(getContexts(), /unexpected response/)
   }

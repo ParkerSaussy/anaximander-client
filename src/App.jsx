@@ -2,8 +2,10 @@ import { useState, useSyncExternalStore } from 'react'
 import MapView from './components/MapView'
 import DrawPanel from './components/DrawPanel'
 import ContextSelector from './components/ContextSelector'
+import ContextPanel from './components/ContextPanel'
 import LoadingSpinner from './components/LoadingSpinner'
 import { isLoading, subscribeToLoading } from './data/loading'
+import { prepareContext } from './data/viewInstances'
 import './App.css'
 
 // Computed once at module load (not during render) so oxlint's react
@@ -11,8 +13,17 @@ import './App.css'
 const currentYear = new Date().getFullYear()
 
 function App() {
-  const [context, setContext] = useState(null)
+  const [selection, setSelection] = useState({ context: null, viewId: null })
+  const { context, viewId } = selection
   const loading = useSyncExternalStore(subscribeToLoading, isLoading)
+
+  function selectContext(selected) {
+    setSelection({ context: { ...selected }, viewId: prepareContext(selected).view?.id ?? null })
+  }
+
+  function selectView(id) {
+    setSelection((current) => current.viewId === id ? current : { ...current, viewId: id })
+  }
 
   return (
     <div className="app">
@@ -21,11 +32,20 @@ function App() {
           <img src="/favicon.svg" className="site-logo__icon" alt="" />
           Anaximander
         </a>
-        <ContextSelector value={context?.id ?? ''} onChange={(selected) => setContext({ ...selected })} />
+        <ContextSelector value={context?.id ?? ''} onChange={selectContext} />
       </header>
-      <MapView context={context}>
+      <MapView context={context} viewId={viewId}>
         {(map, { isDrawMode, closeDrawMode }) => (
           <>
+            {context && (
+              <ContextPanel
+                key={context.id}
+                context={context}
+                selectedViewId={viewId}
+                onSelectView={selectView}
+                hidden={isDrawMode}
+              />
+            )}
             <footer className="site-footer">
               <small>&copy; Parker Saussy {currentYear}. Built with React, Vite &amp; MapLibre GL JS.</small>
             </footer>

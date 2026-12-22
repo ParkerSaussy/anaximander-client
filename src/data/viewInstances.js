@@ -24,6 +24,14 @@ export function getInitialView(context) {
   return views[0]
 }
 
+export function getOrderedViews(context) {
+  return [...context.views].sort((a, b) => {
+    if (a.index == null) return b.index == null ? 0 : 1
+    if (b.index == null) return -1
+    return a.index - b.index
+  })
+}
+
 export function prepareContext(context) {
   const warnings = []
   let camera = null

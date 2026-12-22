@@ -276,6 +276,7 @@ function MapView({
   center = DEFAULT_CENTER,
   zoom = DEFAULT_ZOOM,
   context,
+  viewId,
   onLoad,
   children,
 }) {
@@ -289,9 +290,9 @@ function MapView({
   const [isDrawMode, setIsDrawMode] = useState(false)
   const [viewStatus, setViewStatus] = useState(null)
   const setup = useMemo(() => context ? prepareContext(context) : null, [context])
-  const statusMessage = !setup ? '' : viewStatus?.context === context
+  const statusMessage = !setup ? '' : viewStatus?.context === context && viewStatus.viewId === viewId
     ? viewStatus.message
-    : [...setup.warnings, ...(setup.view ? ['Loading view...'] : [])].join(' ')
+    : [...setup.warnings, ...(viewId ? ['Loading view...'] : [])].join(' ')
 
   useEffect(() => {
     const instance = new MapLibreMap({
@@ -427,6 +428,10 @@ function MapView({
   }, [map, context])
 
   useEffect(() => {
+    if (map && setup?.camera) map.jumpTo(setup.camera)
+  }, [map, setup])
+
+  useEffect(() => {
     if (!map || !context) return
 
     const controller = new AbortController()
@@ -450,11 +455,10 @@ function MapView({
       addedSources.length = 0
     }
 
-    if (setup.camera) map.jumpTo(setup.camera)
-    if (!setup.view) {
+    if (!viewId) {
       console.error('Unable to select the initial view:', context.id, setup.warnings)
     } else {
-      getViewInstances(context.id, setup.view.id, controller.signal)
+      getViewInstances(context.id, viewId, controller.signal)
         .then(async (response) => {
           if (controller.signal.aborted) return
           const data = buildViewData(response)
@@ -504,13 +508,13 @@ function MapView({
             console.warn(message, withoutIcons)
             warnings.push(message)
           }
-          setViewStatus({ context, message: warnings.join(' ') })
+          setViewStatus({ context, viewId, message: warnings.join(' ') })
         })
         .catch((error) => {
           if (!controller.signal.aborted) {
             clearView()
             console.error('Unable to load the selected view:', error)
-            setViewStatus({ context, message: [...warnings, 'Unable to load the selected view.'].join(' ') })
+            setViewStatus({ context, viewId, message: [...warnings, 'Unable to load the selected view.'].join(' ') })
           }
         })
     }
@@ -520,7 +524,7 @@ function MapView({
       if (mapRef.current !== map) return
       clearView()
     }
-  }, [map, context, setup])
+  }, [map, context, setup, viewId])
 
   const closeDrawMode = useCallback(() => drawControlRef.current?.setActive(false), [])
 

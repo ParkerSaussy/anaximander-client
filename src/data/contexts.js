@@ -9,9 +9,21 @@ export function getContexts(signal) {
     }
 
     const data = await response.json()
-    if (!Array.isArray(data?.contexts) || data.contexts.some(
-      (context) => typeof context?.id !== 'string' || !context.id || typeof context.name !== 'string' || !context.name.trim(),
-    )) {
+    if (!Array.isArray(data?.contexts) || data.contexts.some((context) => {
+      if (typeof context?.id !== 'string' || !context.id ||
+          typeof context.name !== 'string' || !context.name.trim() ||
+          (context.description_long != null && typeof context.description_long !== 'string') ||
+          (context.time_range != null && typeof context.time_range !== 'string') ||
+          !Array.isArray(context.views)) return true
+      const ids = new Set()
+      return context.views.some((view) => {
+        if (typeof view?.id !== 'string' || !view.id || ids.has(view.id) ||
+            typeof view.name !== 'string' || !view.name.trim() ||
+            (view.index != null && !Number.isInteger(view.index))) return true
+        ids.add(view.id)
+        return false
+      })
+    })) {
       throw new Error('Contexts request returned an unexpected response')
     }
     return data.contexts

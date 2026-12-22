@@ -88,9 +88,10 @@
 
 .map-view__status {
   position: absolute;
-  top: 12px;
-  left: 12px;
-  max-width: min(420px, 70%);
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: min(420px, 80%);
   padding: 8px 10px;
   color: #0a1f44;
   background: #fff;

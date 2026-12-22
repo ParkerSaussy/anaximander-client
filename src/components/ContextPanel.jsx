@@ -1,0 +1,50 @@
+import { useId, useState } from 'react'
+import { getOrderedViews } from '../data/viewInstances'
+import './ContextPanel.css'
+
+function ContextPanel({ context, selectedViewId, onSelectView, hidden }) {
+  const [expanded, setExpanded] = useState(true)
+  const contentId = useId()
+  const views = getOrderedViews(context)
+
+  return (
+    <section className="context-panel" aria-label="Context details" hidden={hidden}>
+      <h2 className="context-panel__heading">
+        <button
+          type="button"
+          className="context-panel__toggle"
+          aria-expanded={expanded}
+          aria-controls={contentId}
+          onClick={() => setExpanded(!expanded)}
+        >
+          <span>{context.name}</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" />
+          </svg>
+        </button>
+      </h2>
+      <div id={contentId} className="context-panel__content" hidden={!expanded}>
+        {context.time_range && <p className="context-panel__time-range">{context.time_range}</p>}
+        {context.description_long && <p className="context-panel__description">{context.description_long}</p>}
+        <h3 className="context-panel__timeline-heading">Timeline</h3>
+        {views.length ? (
+          <ol className="context-panel__timeline">
+            {views.map((view) => (
+              <li key={view.id}>
+                <button
+                  type="button"
+                  aria-pressed={view.id === selectedViewId}
+                  onClick={() => onSelectView(view.id)}
+                >
+                  {view.name}
+                </button>
+              </li>
+            ))}
+          </ol>
+        ) : <p className="context-panel__empty">No views available.</p>}
+      </div>
+    </section>
+  )
+}
+
+export default ContextPanel
