@@ -4,6 +4,10 @@ import { withLoading } from './loading.js'
 export const UNCATEGORIZED_NODE_TYPE = '__uncategorized__'
 export const BUNDLED_SETTLEMENT_TYPE = '__bundled_settlement__'
 
+export function isSettlementType(type) {
+  return type?.slug === 'town-city-settlement'
+}
+
 export function getNodeTypes(signal) {
   return withLoading(async () => {
     const response = await fetch(API.nodeTypesUrl, { signal })
@@ -28,7 +32,7 @@ export function getNodeTypes(signal) {
 export function nodeTypeFilter(types, selected) {
   const known = types.map((type) => type.id)
   const selectedIds = types.filter((type) => selected.has(type.id)).map((type) => type.id)
-  const settlements = types.filter((type) => type.slug === 'town-city-settlement')
+  const settlements = types.filter(isSettlementType)
   if (settlements.length) {
     known.push(BUNDLED_SETTLEMENT_TYPE)
     if (settlements.some((type) => selected.has(type.id))) selectedIds.push(BUNDLED_SETTLEMENT_TYPE)

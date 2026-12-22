@@ -56,8 +56,12 @@ test('menu selects individual types, uncategorized, and all types', async (t) =>
   })
   const container = control.onAdd()
   await flush()
-  const [button, , panel] = container.children
+  const [button, label, panel] = container.children
   assert.deepEqual(changes[0], [types, ['town', 'fort', UNCATEGORIZED_NODE_TYPE]])
+  assert.equal(button.attributes['aria-label'], 'Toggle Node Types')
+  assert.equal(label.textContent, 'Toggle Node Types')
+  assert.equal(panel.attributes['aria-label'], 'Toggle Node Types')
+  assert.equal(panel.children[0].textContent, 'Toggle Node Types')
   assert.equal(panel.hidden, true)
   button.emit('click')
   assert.equal(panel.hidden, false)
@@ -117,7 +121,7 @@ test('reports loading failures and retries without filtering existing nodes', as
   assert.equal(changes, 0)
   panel.children[0].emit('click')
   await flush()
-  assert.equal(button.attributes['aria-label'], 'Node types')
+  assert.equal(button.attributes['aria-label'], 'Toggle Node Types')
   assert.equal(changes, 1)
   control.onRemove()
 })

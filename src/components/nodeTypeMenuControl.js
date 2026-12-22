@@ -21,7 +21,7 @@ export class NodeTypeMenuControl {
     this._button.className = 'maplibregl-ctrl-icon layer-toggle-ctrl node-menu-ctrl'
     this._button.setAttribute('aria-haspopup', 'true')
     this._button.setAttribute('aria-expanded', 'false')
-    this._button.setAttribute('aria-label', 'Node types')
+    this._button.setAttribute('aria-label', 'Toggle Node Types')
     this._button.innerHTML =
       '<svg viewBox="0 0 20 20" width="16" height="16" focusable="false" aria-hidden="true">' +
       '<circle cx="10" cy="10" r="5" fill="none" stroke="currentColor" stroke-width="1.6" />' +
@@ -31,12 +31,12 @@ export class NodeTypeMenuControl {
 
     this._label = document.createElement('span')
     this._label.className = 'layer-toggle-ctrl-label'
-    this._label.textContent = 'Node Types'
+    this._label.textContent = 'Toggle Node Types'
     this._panel = document.createElement('div')
     this._panel.className = 'empire-menu-panel node-menu-panel'
     this._panel.hidden = true
     this._panel.setAttribute('role', 'group')
-    this._panel.setAttribute('aria-label', 'Node types')
+    this._panel.setAttribute('aria-label', 'Toggle Node Types')
     this._container.append(this._button, this._label, this._panel)
     this._load()
     return this._container
@@ -59,7 +59,7 @@ export class NodeTypeMenuControl {
       const { icons, missing } = await this._loadIcons([...types, uncategorized])
       if (this._controller.signal.aborted) return
       if (missing.length) console.warn('Node types with missing or unknown icons use the default marker:', missing)
-      this._button.setAttribute('aria-label', 'Node types')
+      this._button.setAttribute('aria-label', 'Toggle Node Types')
       this._types = types
       this._items = [...types, uncategorized]
       this._selected = new Set(this._items.map((item) => item.id))
@@ -83,7 +83,7 @@ export class NodeTypeMenuControl {
     this._panel.textContent = ''
     const heading = document.createElement('div')
     heading.className = 'empire-menu-panel__heading'
-    heading.textContent = 'Node types'
+    heading.textContent = 'Toggle Node Types'
     this._panel.appendChild(heading)
 
     const allRow = document.createElement('label')

@@ -97,16 +97,9 @@
   font-size: 13px;
 }
 
-/* Shared layer-toggle control styling: a recoloring icon (grey when off,
-   an accent color when on) plus a hover glow and hover-reveal label,
-   reused by every LayerToggleControl AND EmpireOverlayMenuControl instance
-   (modern borders, the historical-empires menu button, etc). The icon is
-   colored via `color`/`currentColor` on an inline SVG rather than
-   `background-color` on the button, since MapLibre's own
-   `.maplibregl-ctrl button:hover` rule sets `background-color` with higher
-   specificity and would otherwise override a mask-painted icon on hover. */
 .layer-toggle-ctrl {
   position: relative;
+  color: #333;
 }
 
 .layer-toggle-ctrl svg {
@@ -155,42 +148,24 @@
   visibility: visible;
 }
 
-/* Modern country borders toggle: grey when off, accent when on. */
-.country-borders-ctrl svg {
-  color: #333;
+.layer-toggle-ctrl[aria-expanded='true'] ~ .layer-toggle-ctrl-label {
+  opacity: 0;
+  visibility: hidden;
 }
 
-.country-borders-ctrl[aria-pressed='true'] svg {
-  /* A bolder, higher-contrast color than the hover-glow blue, matching the
-     app's accent color so the "on" state reads clearly against the white
-     control background. */
-  color: var(--accent);
+.maplibregl-ctrl button.layer-toggle-ctrl[aria-pressed='true'],
+.maplibregl-ctrl button.layer-toggle-ctrl[aria-expanded='true'],
+.maplibregl-ctrl button.layer-toggle-ctrl[aria-pressed='true']:not(:disabled):hover,
+.maplibregl-ctrl button.layer-toggle-ctrl[aria-expanded='true']:not(:disabled):hover {
+  border: 1px solid #fff;
+  border-radius: 4px;
+  background-color: #0a1f44;
+  color: #fff;
 }
 
-/* Draw-mode toggle: grey when off, app accent when active, matching the
-   other single-purpose toggle buttons. */
-.draw-mode-ctrl svg {
-  color: #333;
-}
-
-.draw-mode-ctrl[aria-pressed='true'] svg {
-  color: var(--accent);
-}
-
-/* Historical empires dropdown: the button reuses the same icon/hover/glow
-   treatment as the toggle above, recoloring to the app accent while the
-   menu is open. The panel opens downward, right-aligned to the button
-   (rather than extending further right), since the control stack sits
-   flush against the map's right edge and `.maplibregl-map` clips
-   overflow — extending right would clip the panel entirely. */
-.empire-menu-ctrl svg,
-.node-menu-ctrl svg {
-  color: #333;
-}
-
-.empire-menu-ctrl[aria-expanded='true'] svg,
-.node-menu-ctrl[aria-expanded='true'] svg {
-  color: var(--accent);
+.maplibregl-ctrl button.layer-toggle-ctrl[aria-pressed='true'] svg,
+.maplibregl-ctrl button.layer-toggle-ctrl[aria-expanded='true'] svg {
+  color: #fff;
 }
 
 .node-menu-ctrl-group {
@@ -213,6 +188,19 @@
   box-shadow: var(--shadow);
 }
 
+.node-menu-panel {
+  top: 0;
+  right: calc(100% + 8px);
+  box-sizing: border-box;
+  min-width: min(220px, calc(100vw - 64px));
+  max-width: calc(100vw - 64px);
+  margin-top: 0;
+}
+
+.node-menu-panel__item span {
+  overflow-wrap: anywhere;
+}
+
 .empire-menu-panel__heading {
   margin-bottom: 4px;
   padding: 2px 6px 6px;
@@ -222,6 +210,10 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--text);
+}
+
+.node-menu-panel .empire-menu-panel__heading {
+  text-transform: none;
 }
 
 .empire-menu-panel__item {

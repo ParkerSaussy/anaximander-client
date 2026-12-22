@@ -76,6 +76,12 @@
   opacity: 0.7;
 }
 
+.context-selector__trigger[aria-expanded='true'] {
+  color: #fff;
+  background: #0a1f44;
+  border-color: #fff;
+}
+
 .context-selector__trigger span {
   display: block;
   overflow: hidden;

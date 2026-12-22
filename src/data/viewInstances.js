@@ -1,5 +1,6 @@
 import { API } from './api.js'
 import { withLoading } from './loading.js'
+import { isSettlementType } from './nodeTypes.js'
 
 export function getViewInstances(contextId, viewId, signal) {
   return withLoading(async () => {
@@ -114,7 +115,7 @@ export function buildViewData({ layer_instances: layers, node_instances: nodes }
         description: instance.description_long ?? node.description_long ?? '',
         founded: node.founded ?? null,
         size: node.size,
-        ...(node.node_type?.slug === 'town-city-settlement'
+        ...(isSettlementType(node.node_type)
           ? {}
           : { icon: typeof node.node_type?.icon_name === 'string' ? node.node_type.icon_name : '' }),
         node_type_slug: node.node_type?.slug ?? null,
