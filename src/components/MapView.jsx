@@ -36,11 +36,12 @@ setWorkerUrl(maplibreWorkerUrl)
 // Style layer ids for the modern-day country borders & name labels overlay,
 // toggled on/off via its LayerToggleControl in the top-right corner.
 const COUNTRY_BORDER_LAYER_IDS = ['country-boundaries', 'country-labels']
-const CITY_LAYER_IDS = [...CITY_MARKER_LAYER_IDS, 'city-icon-halos', 'city-labels']
+const CITY_LAYER_IDS = [...CITY_MARKER_LAYER_IDS, 'city-icon-hover-halos', 'city-icon-halos', 'city-labels']
 
 const EMPTY_NODES = { type: 'FeatureCollection', features: [] }
 const NODE_ICON_SIZE = ['*', 1.5, ['/', ['+', 9, ['*', 3, ['get', 'size']]], 24]]
-const NODE_HALO_OPACITY = ['+', 0.45, ['*', 0.55, ['number', ['feature-state', 'hoverProgress'], 0]]]
+const NODE_HOVER_PROGRESS = ['number', ['feature-state', 'hoverProgress'], 0]
+const NODE_HALO_OPACITY = ['+', 0.45, ['*', 0.55, NODE_HOVER_PROGRESS]]
 
 // Topographic basemap rendered client-side from raw elevation data (the
 // free, public-domain "Terrarium" DEM tiles), rather than from pre-rendered
@@ -163,9 +164,22 @@ const DEFAULT_STYLE = {
         'circle-radius': ['*', ['get', 'size'], 1.8],
         'circle-color': '#1a1a1a',
         'circle-stroke-color': '#ffffff',
-        'circle-stroke-width': 1,
+        'circle-stroke-width': ['+', 1, ['*', 1.5, NODE_HOVER_PROGRESS]],
         'circle-stroke-opacity': NODE_HALO_OPACITY,
       },
+    },
+    {
+      id: 'city-icon-hover-halos',
+      type: 'symbol',
+      source: 'cities',
+      filter: ['all', ['has', 'icon'], ['!=', ['get', 'node_type_slug'], 'capital']],
+      layout: {
+        'icon-image': ['concat', 'hover-halo-', ['get', 'icon']],
+        'icon-size': NODE_ICON_SIZE,
+        'icon-allow-overlap': true,
+        'icon-ignore-placement': true,
+      },
+      paint: { 'icon-opacity': NODE_HOVER_PROGRESS },
     },
     {
       id: 'city-icon-halos',
