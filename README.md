@@ -32,7 +32,8 @@ The map currently supports:
 - **Historical layers and nodes** loaded from the selected context's view
   with index 1. The "Historical Layers" menu toggles each layer and its
   associated nodes; nodes shared with another visible layer remain visible.
-  Nodes can also be toggled together, and clicking one opens its details.
+  Hovering a layer highlights its boundary and name. Nodes can also be
+  toggled together, and clicking one opens its details.
 - An **in-app "Draw a new map" mode** for sketching new historical
   boundaries directly on the live basemap and exporting their geometry — see
   "Drawing a new boundary in-app" below.

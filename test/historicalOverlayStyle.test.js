@@ -19,6 +19,8 @@ test('highlights only the topmost hovered entity, shows a pointer cursor, brings
     getLayer: () => true,
     queryRenderedFeatures: () => features,
     setPaintProperty: (...args) => { changes.push(args) },
+    getLayoutProperty: () => null,
+    setLayoutProperty: () => {},
   }
   const entity = (id, lineColor) => ({ id, style: { fillOpacity: 0.5, lineWidth: 2, lineColor } })
   const hoverGroup = (id) => [
@@ -59,4 +61,45 @@ test('highlights only the topmost hovered entity, shows a pointer cursor, brings
   hover.remove()
   assert.deepEqual(handlers, {})
   assert.deepEqual(canvasHandlers, {})
+})
+
+test('emphasizes only the hovered label and restores its original font and size', () => {
+  const handlers = {}
+  const canvasHandlers = {}
+  const originalSize = ['interpolate', ['linear'], ['zoom'], 2, 12, 5, 16, 8, 20]
+  const properties = new Map([
+    ['historical-one-label', { 'text-font': ['Open Sans Semibold'], 'text-size': originalSize }],
+    ['historical-two-label', { 'text-font': ['Noto Sans Regular'], 'text-size': 14 }],
+  ])
+  let features = []
+  const canvas = {
+    style: {},
+    addEventListener: (event, handler) => { canvasHandlers[event] = handler },
+    removeEventListener: (event) => { delete canvasHandlers[event] },
+  }
+  const map = {
+    on: (event, handler) => { handlers[event] = handler },
+    off: (event) => { delete handlers[event] },
+    getCanvas: () => canvas,
+    getLayer: () => true,
+    queryRenderedFeatures: () => features,
+    setPaintProperty: () => {},
+    getLayoutProperty: (id, name) => properties.get(id)[name],
+    setLayoutProperty: (id, name, value) => { properties.get(id)[name] = value },
+  }
+  const entity = (id) => ({ id, style: { fillOpacity: 0.5, lineWidth: 2, lineColor: '#123456' } })
+  const hover = enableHistoricalHover(map, [entity('one'), entity('two')])
+  features = [{ layer: { id: 'historical-one-fill' } }]
+  handlers.mousemove({ point: [0, 0] })
+  assert.deepEqual(properties.get('historical-one-label')['text-font'], ['Noto Sans Bold'])
+  assert.deepEqual(properties.get('historical-one-label')['text-size'], ['interpolate', ['linear'], ['zoom'], 2, 15, 5, 20, 8, 25])
+  assert.deepEqual(properties.get('historical-two-label')['text-font'], ['Noto Sans Regular'])
+
+  features = [{ layer: { id: 'historical-two-fill' } }]
+  handlers.mousemove({ point: [0, 0] })
+  assert.deepEqual(properties.get('historical-one-label'), { 'text-font': ['Open Sans Semibold'], 'text-size': originalSize })
+  assert.deepEqual(properties.get('historical-two-label')['text-font'], ['Noto Sans Bold'])
+  hover.setEnabled(false)
+  assert.deepEqual(properties.get('historical-two-label'), { 'text-font': ['Noto Sans Regular'], 'text-size': 14 })
+  hover.remove()
 })
