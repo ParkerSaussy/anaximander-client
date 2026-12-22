@@ -44,30 +44,26 @@ The map currently supports:
 - An **in-app "Draw a new map" mode** for sketching new historical
   boundaries directly on the live basemap and exporting them in the exact
   format this app expects — see "Drawing a new boundary in-app" below.
+- A **context selector** populated from the server. It starts with no
+  selection; selecting a context does not yet change the map.
 
 ## Server API URLs
 
 [src/data/api.js](./src/data/api.js) exports an `API` registry containing the
 implemented server route URLs and a `viewInstances(contextId, viewId)` builder.
-On startup, `App` calls `checkServerStatus` in
-[src/data/serverStatus.js](./src/data/serverStatus.js), which fetches
-`API.testUrl`. The header reports whether the server is connected or
-unavailable; failures are also logged in the browser console. This checks only
-the test route, not database health. The map still uses bundled data.
+The context selector fetches `API.contextsUrl` on startup and shows an error
+if it cannot load the list. The map still uses bundled data.
 
-The server base URL
-defaults to `http://localhost:3000`. Set `VITE_API_BASE_URL` to the server root
-(without `/api`) when running or building Vite to use another backend. For
-example:
+API URLs default to `http://localhost:3000`. Set `VITE_API_BASE_URL` to the
+server root (without `/api`) when running or building Vite to use a different
+backend. For example:
 
 ```sh
 VITE_API_BASE_URL=https://example.com npm run build
 ```
 
-Only the server's `/api/test` route currently allows cross-origin browser
-requests. Other routes need a same-origin proxy or appropriate server CORS
-configuration before the browser can access them. Use HTTPS for a deployed
-HTTPS frontend.
+The server currently allows credential-free cross-origin requests from any
+origin. Use an HTTPS backend URL for a deployed HTTPS frontend.
 
 ## Adding a new historical entity
 

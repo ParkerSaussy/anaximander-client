@@ -8,6 +8,8 @@
 .site-header {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
   flex-shrink: 0;
   padding: 10px 16px;
   background: #0a1f44;
@@ -35,11 +37,28 @@
   opacity: 0.85;
 }
 
-.server-status {
+.context-selector {
   margin-left: auto;
-  padding-left: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
   color: #fff;
-  text-align: right;
+}
+
+.context-selector select {
+  max-width: 100%;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 14px;
+  color: #0a1f44;
+  background: #fff;
+  border: 1px solid #d5dbe6;
+  border-radius: 4px;
+}
+
+.context-selector small {
+  font-size: 12px;
 }
 
 .site-footer {
