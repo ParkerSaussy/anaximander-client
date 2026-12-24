@@ -124,6 +124,9 @@ function ContextPanel({ context, selectedViewId, selectedLayer, onClearLayer, on
         </h2>
         {selectedLayer && (
           <button type="button" className="context-panel__back" onClick={onClearLayer}>
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <path d="m7 3-5 5 5 5M2 8h12" fill="none" stroke="currentColor" strokeWidth="1.5" />
+            </svg>
             Back to context
           </button>
         )}

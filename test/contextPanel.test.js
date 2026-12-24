@@ -43,6 +43,7 @@ test('shows the selected view name and description below the timeline', async (t
   assert.match(details, /class="context-panel__layer-image"><img[^>]*src="https:\/\/example.com\/clan.svg"[^>]*alt="Selected clan"/)
   assert.match(details, /aria-label="Layer description" tabindex="0"><p class="context-panel__description">Layer history\n\nMore history<\/p>/)
   assert.match(details, /Back to context/)
+  assert.match(details, /class="context-panel__back"><svg[^>]*aria-hidden="true"[^>]*>.*<\/svg>Back to context<\/button>/)
   assert.doesNotMatch(details, /View timeline|Context description|First description|Selected view/)
   assert.ok(details.indexOf('context-panel__layer-image') < details.indexOf('aria-label="Layer description"'))
 

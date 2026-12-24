@@ -35,7 +35,7 @@ The map currently supports:
   Hovering a layer highlights its fill and boundary, except while hovering a
   node, when only the node is highlighted. Clicking a layer in a selected view
   smoothly fits its full boundary into the unobstructed map area and remembers
-  the previous camera for a future return action. The selected layer keeps its
+  the original camera for returning to context. The selected layer keeps its
   highlighted fill and black outline even when the pointer moves elsewhere.
   Selecting another layer replaces the selection; changing the context or view
   clears it. The focused map is top-down;
@@ -67,8 +67,11 @@ The map currently supports:
   Selecting a layer replaces the panel content with its name, image centered
   in a black frame, and independently scrolling long description. Instance
   details override base layer details when provided. "Back to context" clears
-  the layer selection and restores the context and timeline without moving
-  the camera. Missing or failed images are indicated in the frame.
+  the layer selection and restores the context and timeline, smoothly returning
+  to the camera saved before entering layer details, including its zoom and
+  orientation. Switching between layers keeps that original return camera;
+  returning to context starts a fresh selection session.
+  Missing or failed images are indicated in the frame.
   Until a context is selected, the map displays the bundled historical
   overlays and cities.
 - A loading overlay appears while server API requests are loading.

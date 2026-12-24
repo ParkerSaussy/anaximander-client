@@ -46,7 +46,7 @@ function App() {
         </div>
       )}
       <MapView context={context} viewId={viewId} selectedLayerId={layer?.id ?? null} onSelectLayer={selectLayer}>
-        {(map, { isDrawMode, closeDrawMode }) => (
+        {(map, { isDrawMode, closeDrawMode, clearLayer }) => (
           <>
             {context && (
               <ContextPanel
@@ -54,7 +54,7 @@ function App() {
                 context={context}
                 selectedViewId={viewId}
                 selectedLayer={layer}
-                onClearLayer={() => selectLayer(null)}
+                onClearLayer={clearLayer}
                 onSelectView={selectView}
                 hidden={isDrawMode}
               />

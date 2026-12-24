@@ -505,7 +505,12 @@ function MapView({
                 try {
                   const panel = overlayRef.current?.querySelector('.context-panel')
                   const camera = focusLayer(map, entity, panel, event.lngLat.lng)
-                  previousLayerCameraRef.current = { ...camera, contextId: context.id, viewId, layerId: entity.id }
+                  previousLayerCameraRef.current = {
+                    ...(previousLayerCameraRef.current ?? camera),
+                    contextId: context.id,
+                    viewId,
+                    layerId: entity.id,
+                  }
                   onSelectLayer?.(entity)
                   setViewStatus({ context, viewId, message: warnings.join(' ') })
                 } catch (error) {
@@ -550,6 +555,26 @@ function MapView({
 
   const closeDrawMode = useCallback(() => drawControlRef.current?.setActive(false), [])
 
+  const clearLayer = useCallback(() => {
+    const previous = previousLayerCameraRef.current
+    if (!map || !previous || previous.contextId !== context?.id ||
+        previous.viewId !== viewId || previous.layerId !== selectedLayerId) {
+      const message = 'Unable to return to context: the previous map camera is unavailable.'
+      console.error(message)
+      setViewStatus({ context, viewId, message })
+      return
+    }
+    try {
+      const { center, zoom, bearing, pitch, roll } = previous
+      map.easeTo({ center, zoom, bearing, pitch, roll, duration: 900 })
+      previousLayerCameraRef.current = null
+      onSelectLayer?.(null)
+    } catch (error) {
+      console.error('Unable to restore the previous map camera:', error)
+      setViewStatus({ context, viewId, message: `Unable to return to context: ${error.message}` })
+    }
+  }, [map, context, viewId, selectedLayerId, onSelectLayer])
+
   return (
     <div className="map-view">
       <div ref={containerRef} className="map-view__canvas" />
@@ -562,7 +587,7 @@ function MapView({
             not while this render-prop call is being evaluated -- the
             linter can't see that distinction, hence the disable below. */}
         {/* eslint-disable-next-line react/refs */}
-        {typeof children === 'function' ? children(map, { isDrawMode, closeDrawMode }) : children}
+        {typeof children === 'function' ? children(map, { isDrawMode, closeDrawMode, clearLayer }) : children}
       </div>
     </div>
   )
