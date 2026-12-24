@@ -103,7 +103,7 @@ function ContextPanel({ context, selectedViewId, selectedLayer, onClearLayer, on
         (timeline?.getBoundingClientRect().height ?? 0) + margins(view) + viewHeight +
         (layerImage?.getBoundingClientRect().height ?? 0) + margins(layerImage) +
         (layerText?.getBoundingClientRect().height ?? 0)
-      const availableHeight = panel.parentElement.clientHeight - 2 * parseFloat(panelStyle.top)
+      const availableHeight = panel.parentElement.clientHeight - parseFloat(panelStyle.top) - 16
       setOverflowing(naturalHeight > availableHeight)
       updateScrollIndicators()
     }

@@ -175,11 +175,11 @@ test('keeps selection highlighted through hover, nodes, movement, and disabled i
     assert.equal(paint.get(`historical-${id}-line:line-opacity`), highlighted ? 1 : 0.6)
   }
   const assertMuted = (id) => {
-    assert.equal(paint.get(`historical-${id}-fill:fill-opacity`), 0.1)
+    assert.equal(paint.get(`historical-${id}-fill:fill-opacity`), 0.15)
     assert.equal(paint.get(`historical-${id}-line:line-width`), 2)
     assert.equal(paint.get(`historical-${id}-line:line-color`), '#123456')
-    assert.equal(paint.get(`historical-${id}-line:line-opacity`), 0.12)
-    assert.equal(paint.get(`historical-${id}-label:text-opacity`), 0.35)
+    assert.equal(paint.get(`historical-${id}-line:line-opacity`), 0.18)
+    assert.equal(paint.get(`historical-${id}-label:text-opacity`), 0.45)
   }
   const move = (...ids) => {
     features = ids.map((id) => ({ layer: { id } }))

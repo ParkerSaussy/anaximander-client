@@ -1,11 +1,11 @@
 .context-panel {
   position: absolute;
-  top: 16px;
+  top: var(--context-panel-top, 16px);
   left: 16px;
   z-index: 2;
   box-sizing: border-box;
   width: min(480px, calc(100% - 72px));
-  max-height: calc(100% - 32px);
+  max-height: calc(100% - var(--context-panel-top, 16px) - 16px);
   display: flex;
   flex-direction: column;
   overflow-y: auto;
@@ -92,7 +92,7 @@
 }
 
 .context-panel--overflowing {
-  height: calc(100% - 32px);
+  height: calc(100% - var(--context-panel-top, 16px) - 16px);
 }
 
 .context-panel--overflowing .context-panel__body--expanded {

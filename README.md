@@ -37,7 +37,7 @@ The map currently supports:
   smoothly fits its full boundary into the unobstructed map area and remembers
   the original camera for returning to context. The selected layer keeps its
   highlighted fill and black outline even when the pointer moves elsewhere.
-  Other historical layers are muted to 20% of their normal fill and border
+  Other historical layers are muted to 30% of their normal fill and border
   opacity, with dimmed labels, including while hovered. Clearing selection
   restores their normal styling.
   Selecting another layer replaces the selection; changing the context or view
@@ -81,6 +81,9 @@ The map currently supports:
   to the camera saved before entering layer details, including its zoom and
   orientation. Switching between layers keeps that original return camera;
   returning to context starts a fresh selection session.
+  A prominent "Zoom Out" button beside the right-side controls performs the
+  same return action while layer details are selected (except in draw mode).
+  On narrow screens, the details panel sits below it to avoid overlap.
   Missing or failed images are indicated in the frame.
   Until a context is selected, the map displays the bundled historical
   overlays and cities.

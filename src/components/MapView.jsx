@@ -588,6 +588,15 @@ function MapView({
     <div className="map-view">
       <div ref={containerRef} className="map-view__canvas" />
       <div ref={overlayRef} className="map-view__overlay">
+        {selectedLayerId && !isDrawMode && (
+          <button type="button" className="map-view__zoom-out" onClick={clearLayer}>
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.7" />
+              <path d="m12 12 5 5M5 8h6" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+            </svg>
+            Zoom Out
+          </button>
+        )}
         {statusMessage && (
           <div className="map-view__status" role="status">{statusMessage}</div>
         )}

@@ -110,8 +110,8 @@ export function buildHistoricalSourcesAndLayers(entities) {
 // overriding its own lineColor so the boundary reads clearly regardless
 // of the entity's own fill/line colors.
 const HOVER_LINE_COLOR = '#000000'
-const MUTED_OPACITY_FACTOR = 0.2
-const MUTED_LABEL_OPACITY = 0.35
+const MUTED_OPACITY_FACTOR = 0.3
+const MUTED_LABEL_OPACITY = 0.45
 
 /**
  * Highlights the topmost visible historical entity under the pointer —

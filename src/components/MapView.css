@@ -86,6 +86,44 @@
   pointer-events: auto;
 }
 
+.map-view__zoom-out {
+  position: absolute;
+  top: 10px;
+  right: 52px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #0a1f44;
+  color: #fff;
+  box-shadow: var(--shadow);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.map-view__zoom-out svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.map-view__zoom-out:is(:hover, :focus-visible) {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+  .map-view__zoom-out ~ .context-panel {
+    --context-panel-top: 70px;
+  }
+}
+
 .map-view__status {
   position: absolute;
   z-index: 3;
