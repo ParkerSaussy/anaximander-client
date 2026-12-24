@@ -61,6 +61,14 @@ function ContextPanel({ context, selectedViewId, onSelectView, hidden }) {
                 ))}
               </ol>
             ) : <p className="context-panel__empty">No views available.</p>}
+            {selectedView && (
+              <section className="context-panel__selected-view" aria-label="Selected view">
+                <h3 className="context-panel__view-heading">{selectedView.name}</h3>
+                {selectedView.description_long && (
+                  <p className="context-panel__description">{selectedView.description_long}</p>
+                )}
+              </section>
+            )}
           </div>
         </div>
       </div>

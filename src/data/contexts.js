@@ -21,6 +21,7 @@ export function getContexts(signal) {
         if (typeof view?.id !== 'string' || !view.id || ids.has(view.id) ||
             typeof view.name !== 'string' || !view.name.trim() ||
             (view.timeframe != null && typeof view.timeframe !== 'string') ||
+            (view.description_long != null && typeof view.description_long !== 'string') ||
             (view.index != null && !Number.isInteger(view.index))) return true
         ids.add(view.id)
         return false

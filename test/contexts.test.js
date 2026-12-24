@@ -8,8 +8,8 @@ test('loads contexts from the API and forwards the abort signal', async (t) => {
   const signal = new AbortController().signal
   const contexts = [
     { id: 'one', name: 'First', description_long: 'Description', time_range: '100-200', views: [
-      { id: 'view', name: 'View', index: null, timeframe: '1467 AD' },
-      { id: 'second', name: 'Second view', index: 1, timeframe: null },
+      { id: 'view', name: 'View', index: null, timeframe: '1467 AD', description_long: 'First view' },
+      { id: 'second', name: 'Second view', index: 1, timeframe: null, description_long: null },
     ] },
     { id: 'two', name: 'Second', description_long: null, views: [] },
   ]
@@ -35,6 +35,7 @@ test('accepts an empty context list and rejects unsuccessful or malformed respon
     { contexts: [{ id: 'id', name: 'Name', description_long: {}, views: [] }] },
     { contexts: [{ id: 'id', name: 'Name', views: [{ id: 'view', name: 'View', index: '1' }] }] },
     { contexts: [{ id: 'id', name: 'Name', views: [{ id: 'view', name: 'View', timeframe: 1467 }] }] },
+    { contexts: [{ id: 'id', name: 'Name', views: [{ id: 'view', name: 'View', description_long: {} }] }] },
     { contexts: [{ id: 'id', name: 'Name', views: [{ id: 'view', name: 'View' }, { id: 'view', name: 'Duplicate' }] }] },
     { contexts: [{ id: 'id', name: 'Name', views: [{ id: 'view', name: '' }] }] },
   ]) {
