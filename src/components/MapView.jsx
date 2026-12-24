@@ -13,6 +13,7 @@ import { LayerToggleControl } from './layerToggleControl'
 import { EmpireOverlayMenuControl } from './empireOverlayMenuControl'
 import { NodeTypeMenuControl } from './nodeTypeMenuControl'
 import { DrawModeControl } from './DrawModeControl'
+import { RecenterControl } from './recenterControl'
 import { CITY_INTERACTION_LAYER_ID, enableCityInteractions } from './cityInteractions'
 import { enableHistoricalHover, historicalLayerIds } from './historicalOverlayStyle'
 import { focusLayer } from './layerFocus'
@@ -286,6 +287,7 @@ function MapView({
   const containerRef = useRef(null)
   const mapRef = useRef(null)
   const drawControlRef = useRef(null)
+  const recenterControlRef = useRef(null)
   const cityInteractionsRef = useRef(null)
   const historicalHoverRef = useRef(null)
   const previousLayerCameraRef = useRef(null)
@@ -327,6 +329,9 @@ function MapView({
     }
 
     instance.addControl(new NavigationControl(), 'top-right')
+    const recenterControl = new RecenterControl()
+    recenterControlRef.current = recenterControl
+    instance.addControl(recenterControl, 'top-right')
     instance.addControl(
       new LayerToggleControl(COUNTRY_BORDER_LAYER_IDS, {
         initiallyVisible: false,
@@ -400,6 +405,7 @@ function MapView({
       mapRef.current = null
       instance.remove()
       drawControlRef.current = null
+      recenterControlRef.current = null
       setMap(null)
     }
     // Map is created once on mount; style/center/zoom changes are intentionally
@@ -433,7 +439,10 @@ function MapView({
   }, [map, context])
 
   useEffect(() => {
-    if (map && setup?.camera) map.easeTo({ ...setup.camera, duration: 900 })
+    if (!map) return
+    const camera = setup?.camera ? { ...setup.camera, zoom: setup.camera.zoom ?? map.getZoom() } : null
+    recenterControlRef.current?.setCamera(camera)
+    if (camera) map.easeTo({ ...camera, duration: 900 })
   }, [map, setup])
 
   useEffect(() => {

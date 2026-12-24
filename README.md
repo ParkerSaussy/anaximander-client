@@ -58,6 +58,9 @@ The map currently supports:
   selection; selecting a context smoothly pans and zooms the map to its
   configured camera and loads its initial view. Camera animations respect
   reduced-motion preferences.
+  The right-side "Recenter on context" control smoothly restores that initial
+  center and zoom without changing the selected view or layer. It is disabled
+  until a context with a valid map center is selected.
   A collapsible panel shows the context's description, time range, and
   timeline of views and their available timeframes, followed by the selected
   view's name and description. The timeline scrolls horizontally when its

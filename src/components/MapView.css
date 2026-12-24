@@ -118,6 +118,12 @@
   box-shadow: 0 0 6px 2px rgba(51, 181, 229, 0.7);
 }
 
+.recenter-ctrl:disabled {
+  opacity: 0.4;
+  cursor: default;
+  box-shadow: none;
+}
+
 /* Anchors the hover label; positioned to each button's left (rather than
    its right) since the control stack sits flush against the map's right
    edge and `.maplibregl-map` clips overflow, which would otherwise hide a
