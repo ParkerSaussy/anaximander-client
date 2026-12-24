@@ -431,7 +431,7 @@ function MapView({
   }, [map, context])
 
   useEffect(() => {
-    if (map && setup?.camera) map.jumpTo(setup.camera)
+    if (map && setup?.camera) map.easeTo({ ...setup.camera, duration: 900 })
   }, [map, setup])
 
   useEffect(() => {

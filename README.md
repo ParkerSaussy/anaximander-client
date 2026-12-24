@@ -52,7 +52,9 @@ The map currently supports:
   boundaries directly on the live basemap and exporting their geometry — see
   "Drawing a new boundary in-app" below.
 - A **context selector** populated from the server. It starts with no
-  selection; selecting a context centers the map and loads its initial view.
+  selection; selecting a context smoothly pans and zooms the map to its
+  configured camera and loads its initial view. Camera animations respect
+  reduced-motion preferences.
   A collapsible panel shows the context's description, time range, and
   timeline of views and their available timeframes, followed by the selected
   view's name and description. The timeline scrolls horizontally when its
@@ -74,7 +76,7 @@ Send API reads through `apiClient.request` from
 directly, to participate in offline routing. Wrap them with `withLoading` from
 `src/data/loading.js` so they participate in the shared loading overlay.
 The context selector fetches `API.contextsUrl` on startup. When a context is
-selected, the map jumps to its `center_lng`, `center_lat`, and optional `zoom`
+selected, the map smoothly transitions to its `center_lng`, `center_lat`, and optional `zoom`
 and fetches `API.viewInstances` for its unique view with index 1. Timeline
 buttons fetch the same endpoint for the selected view. The server
 must return linked base nodes, their node types, and layers in that response.
