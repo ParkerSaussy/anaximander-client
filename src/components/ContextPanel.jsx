@@ -2,6 +2,29 @@ import { useId, useLayoutEffect, useRef, useState } from 'react'
 import { getOrderedViews } from '../data/viewInstances'
 import './ContextPanel.css'
 
+function ScrollMore({ section }) {
+  return (
+    <button
+      type="button"
+      className="context-panel__scroll-more"
+      aria-label={`Scroll to bottom of ${section}`}
+      onClick={(event) => {
+        const area = event.currentTarget.parentElement
+        area.focus({ preventScroll: true })
+        area.scrollTo({
+          top: area.scrollHeight,
+          behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+        })
+      }}
+    >
+      More
+      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+        <path d="m3 3 5 4 5-4M3 9l5 4 5-4" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      </svg>
+    </button>
+  )
+}
+
 function LayerImage({ layer }) {
   const [failed, setFailed] = useState(false)
   return (
@@ -155,6 +178,7 @@ function ContextPanel({ context, selectedViewId, selectedLayer, onClearLayer, on
                         <p className="context-panel__description">{selectedLayer.description_long}</p>
                       )}
                     </div>
+                    <ScrollMore section="layer description" />
                   </div>
                 )}
               </>
@@ -163,6 +187,7 @@ function ContextPanel({ context, selectedViewId, selectedLayer, onClearLayer, on
                 {context.description_long && (
                   <div className="context-panel__context-description" role="region" aria-label="Context description" tabIndex={0}>
                     <p className="context-panel__description">{context.description_long}</p>
+                    <ScrollMore section="context description" />
                   </div>
                 )}
                 <div className="context-panel__timeline-section">
@@ -197,6 +222,7 @@ function ContextPanel({ context, selectedViewId, selectedLayer, onClearLayer, on
                     {selectedView.description_long && (
                       <div className="context-panel__view-description" role="region" aria-label="View description" tabIndex={0}>
                         <p className="context-panel__description">{selectedView.description_long}</p>
+                        <ScrollMore section="view description" />
                       </div>
                     )}
                   </section>

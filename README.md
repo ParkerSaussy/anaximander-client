@@ -65,7 +65,9 @@ The map currently supports:
   timeline of views and their available timeframes, followed by the selected
   view's name and description. The timeline scrolls horizontally when its
   labels need more room; descriptions scroll independently and show a
-  "Scroll for more" cue when there is more text below. Selecting a timeline
+  "More" button with a double-down chevron when there is more text below.
+  Clicking it smoothly scrolls that description to the bottom (instantly with
+  reduced motion enabled). Selecting a timeline
   entry loads that view without moving the map; views without an index appear last.
   Selecting a layer replaces the panel content with its name, image centered
   in a black frame, and scrolling descriptions: the base layer's general

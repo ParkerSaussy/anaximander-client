@@ -24,15 +24,16 @@ test('shows the selected view name and description below the timeline', async (t
   const first = render('one')
   assert.match(first, /aria-label="Context description" tabindex="0"/)
   assert.match(first, /aria-label="View description" tabindex="0"/)
-  assert.match(first, /<\/ol><\/div><\/div><section[^>]*><h3[^>]*>First view<\/h3><div[^>]*aria-label="View description"[^>]*><p[^>]*>First description<\/p><\/div><\/section>/)
+  assert.match(first, /<\/ol><\/div><\/div><section[^>]*><h3[^>]*>First view<\/h3><div[^>]*aria-label="View description"[^>]*><p[^>]*>First description<\/p><button[^>]*aria-label="Scroll to bottom of view description"/)
   assert.doesNotMatch(first, /Second description/)
 
   const second = render('two')
-  assert.match(second, /<\/ol><\/div><\/div><section[^>]*><h3[^>]*>Second view<\/h3><div[^>]*aria-label="View description"[^>]*><p[^>]*>Second description<\/p><\/div><\/section>/)
+  assert.match(second, /<\/ol><\/div><\/div><section[^>]*><h3[^>]*>Second view<\/h3><div[^>]*aria-label="View description"[^>]*><p[^>]*>Second description<\/p><button[^>]*aria-label="Scroll to bottom of view description"/)
   assert.doesNotMatch(second, /First description/)
 
   assert.match(render('three'), /<\/ol><\/div><\/div><section[^>]*><h3[^>]*>Third view<\/h3><\/section>/)
   assert.doesNotMatch(render(null), /aria-label="Selected view"/)
+  assert.match(first, /aria-label="Scroll to bottom of context description">More<svg[^>]*aria-hidden="true"/)
 
   const layer = {
     id: 'layer', name: 'Selected clan', image_url: 'https://example.com/clan.svg',
@@ -46,6 +47,7 @@ test('shows the selected view name and description below the timeline', async (t
   assert.match(details, /class="context-panel__layer-image"><img[^>]*src="https:\/\/example.com\/clan.svg"[^>]*alt="Selected clan"/)
   assert.match(details, /aria-label="Layer description" tabindex="0"><div class="context-panel__layer-text"><p class="context-panel__description">General layer history<\/p><hr class="context-panel__description-divider"\/><p class="context-panel__description">Instance history\n\nMore history<\/p>/)
   assert.match(details, /Back to context/)
+  assert.match(details, /aria-label="Scroll to bottom of layer description">More<svg[^>]*aria-hidden="true"/)
   assert.match(details, /class="context-panel__back"><svg[^>]*aria-hidden="true"[^>]*>.*<\/svg>Back to context<\/button>/)
   assert.doesNotMatch(details, /View timeline|Context description|First description|Selected view/)
   assert.ok(details.indexOf('context-panel__layer-image') < details.indexOf('aria-label="Layer description"'))
