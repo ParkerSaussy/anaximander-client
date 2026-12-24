@@ -145,3 +145,67 @@ test('focuses the topmost clicked layer unless a node or draw mode takes precede
   hover.remove()
   assert.equal(handlers.click, undefined)
 })
+
+test('keeps selection highlighted through hover, nodes, movement, and disabled interactions', () => {
+  const handlers = {}
+  const canvasHandlers = {}
+  const paint = new Map()
+  let features = []
+  const canvas = {
+    style: {},
+    addEventListener: (event, handler) => { canvasHandlers[event] = handler },
+    removeEventListener: (event) => { delete canvasHandlers[event] },
+  }
+  const map = {
+    on: (event, handler) => { handlers[event] = handler },
+    off: (event) => { delete handlers[event] },
+    getCanvas: () => canvas,
+    getLayer: () => true,
+    queryRenderedFeatures: () => features,
+    setPaintProperty: (id, property, value) => { paint.set(`${id}:${property}`, value) },
+  }
+  const entities = ['one', 'two'].map((id) => ({
+    id, style: { fillOpacity: 0.5, lineWidth: 2, lineColor: '#123456' },
+  }))
+  const hover = enableHistoricalHover(map, entities)
+  const assertHighlight = (id, highlighted) => {
+    assert.equal(paint.get(`historical-${id}-fill:fill-opacity`), highlighted ? 0.62 : 0.5)
+    assert.equal(paint.get(`historical-${id}-line:line-width`), highlighted ? 2.6 : 2)
+    assert.equal(paint.get(`historical-${id}-line:line-color`), highlighted ? '#000000' : '#123456')
+    assert.equal(paint.get(`historical-${id}-line:line-opacity`), highlighted ? 1 : 0.6)
+  }
+  const move = (...ids) => {
+    features = ids.map((id) => ({ layer: { id } }))
+    handlers.mousemove({ point: [0, 0] })
+  }
+
+  move('historical-one-fill')
+  hover.setSelected('one')
+  handlers.movestart()
+  assertHighlight('one', true)
+  move('historical-two-fill')
+  assertHighlight('one', true)
+  assertHighlight('two', true)
+  move(CITY_INTERACTION_LAYER_ID)
+  assertHighlight('one', true)
+  assertHighlight('two', false)
+  canvasHandlers.mouseleave()
+  hover.setEnabled(false)
+  assertHighlight('one', true)
+  hover.setEnabled(true)
+
+  move('historical-one-fill')
+  hover.setSelected('two')
+  assertHighlight('one', true)
+  assertHighlight('two', true)
+  move()
+  assertHighlight('one', false)
+  assertHighlight('two', true)
+  hover.setSelected(null)
+  assertHighlight('two', false)
+  hover.setSelected('one')
+  hover.remove()
+  assertHighlight('one', false)
+  assert.deepEqual(handlers, {})
+  assert.deepEqual(canvasHandlers, {})
+})

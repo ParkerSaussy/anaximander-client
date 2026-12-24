@@ -278,6 +278,8 @@ function MapView({
   zoom = DEFAULT_ZOOM,
   context,
   viewId,
+  selectedLayerId,
+  onSelectLayer,
   onLoad,
   children,
 }) {
@@ -435,6 +437,10 @@ function MapView({
   }, [map, setup])
 
   useEffect(() => {
+    historicalHoverRef.current?.setSelected(selectedLayerId)
+  }, [map, selectedLayerId])
+
+  useEffect(() => {
     previousLayerCameraRef.current = null
     if (!map || !context) return
 
@@ -500,6 +506,7 @@ function MapView({
                   const panel = overlayRef.current?.querySelector('.context-panel')
                   const camera = focusLayer(map, entity, panel, event.lngLat.lng)
                   previousLayerCameraRef.current = { ...camera, contextId: context.id, viewId, layerId: entity.id }
+                  onSelectLayer?.(entity.id)
                   setViewStatus({ context, viewId, message: warnings.join(' ') })
                 } catch (error) {
                   console.error(`Unable to focus layer ${entity.name}:`, error)
@@ -539,7 +546,7 @@ function MapView({
       if (mapRef.current !== map) return
       clearView()
     }
-  }, [map, context, setup, viewId])
+  }, [map, context, setup, viewId, onSelectLayer])
 
   const closeDrawMode = useCallback(() => drawControlRef.current?.setActive(false), [])
 

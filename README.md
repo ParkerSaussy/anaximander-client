@@ -35,7 +35,10 @@ The map currently supports:
   Hovering a layer highlights its fill and boundary, except while hovering a
   node, when only the node is highlighted. Clicking a layer in a selected view
   smoothly fits its full boundary into the unobstructed map area and remembers
-  the previous camera for a future return action. The focused map is top-down;
+  the previous camera for a future return action. The selected layer keeps its
+  highlighted fill and black outline even when the pointer moves elsewhere.
+  Selecting another layer replaces the selection; changing the context or view
+  clears it. The focused map is top-down;
   its previous pitch and roll are saved along with its center, zoom, and bearing.
   On narrow screens, the context panel may need to be collapsed to leave enough
   room. The node menu filters

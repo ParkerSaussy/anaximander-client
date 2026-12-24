@@ -1,4 +1,4 @@
-import { useState, useSyncExternalStore } from 'react'
+import { useCallback, useState, useSyncExternalStore } from 'react'
 import MapView from './components/MapView'
 import DrawPanel from './components/DrawPanel'
 import ContextSelector from './components/ContextSelector'
@@ -14,18 +14,22 @@ import './App.css'
 const currentYear = new Date().getFullYear()
 
 function App() {
-  const [selection, setSelection] = useState({ context: null, viewId: null })
-  const { context, viewId } = selection
+  const [selection, setSelection] = useState({ context: null, viewId: null, layerId: null })
+  const { context, viewId, layerId } = selection
   const loading = useSyncExternalStore(subscribeToLoading, isLoading)
   const apiStatus = useSyncExternalStore(apiClient.subscribe, apiClient.getStatus)
 
   function selectContext(selected) {
-    setSelection({ context: { ...selected }, viewId: prepareContext(selected).view?.id ?? null })
+    setSelection({ context: { ...selected }, viewId: prepareContext(selected).view?.id ?? null, layerId: null })
   }
 
   function selectView(id) {
-    setSelection((current) => current.viewId === id ? current : { ...current, viewId: id })
+    setSelection((current) => current.viewId === id ? current : { ...current, viewId: id, layerId: null })
   }
+
+  const selectLayer = useCallback((id) => {
+    setSelection((current) => current.layerId === id ? current : { ...current, layerId: id })
+  }, [])
 
   return (
     <div className="app">
@@ -41,7 +45,7 @@ function App() {
           Offline data snapshot: {apiStatus.snapshotExportedAt}. Reload to retry the live server.
         </div>
       )}
-      <MapView context={context} viewId={viewId}>
+      <MapView context={context} viewId={viewId} selectedLayerId={layerId} onSelectLayer={selectLayer}>
         {(map, { isDrawMode, closeDrawMode }) => (
           <>
             {context && (
