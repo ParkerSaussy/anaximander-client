@@ -33,4 +33,22 @@ test('shows the selected view name and description below the timeline', async (t
 
   assert.match(render('three'), /<\/ol><\/div><\/div><section[^>]*><h3[^>]*>Third view<\/h3><\/section>/)
   assert.doesNotMatch(render(null), /aria-label="Selected view"/)
+
+  const layer = { id: 'layer', name: 'Selected clan', image_url: 'https://example.com/clan.svg', description_long: 'Layer history\n\nMore history' }
+  const details = renderToStaticMarkup(createElement(ContextPanel, {
+    context, selectedViewId: 'one', selectedLayer: layer, onClearLayer() {},
+  }))
+  assert.match(details, /aria-label="Layer details"/)
+  assert.match(details, /<span>Selected clan<\/span>/)
+  assert.match(details, /class="context-panel__layer-image"><img[^>]*src="https:\/\/example.com\/clan.svg"[^>]*alt="Selected clan"/)
+  assert.match(details, /aria-label="Layer description" tabindex="0"><p class="context-panel__description">Layer history\n\nMore history<\/p>/)
+  assert.match(details, /Back to context/)
+  assert.doesNotMatch(details, /View timeline|Context description|First description|Selected view/)
+  assert.ok(details.indexOf('context-panel__layer-image') < details.indexOf('aria-label="Layer description"'))
+
+  const missingImage = renderToStaticMarkup(createElement(ContextPanel, {
+    context, selectedLayer: { ...layer, image_url: null, description_long: '' },
+  }))
+  assert.match(missingImage, /No image available\./)
+  assert.doesNotMatch(missingImage, /aria-label="Layer description"/)
 })

@@ -328,8 +328,57 @@
   scrollbar-color: var(--text) transparent;
 }
 
+.context-panel__back {
+  margin: 0 14px 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-h);
+  font: inherit;
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.context-panel__layer-image {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: min(200px, 25vh);
+  margin-bottom: 16px;
+  background: #000;
+  color: #fff;
+}
+
+.context-panel__layer-image img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.context-panel__layer-image p {
+  margin: 0;
+  padding: 12px;
+  text-align: center;
+}
+
+.context-panel--layer.context-panel--overflowing .context-panel__body--expanded,
+.context-panel--layer .context-panel__content {
+  min-height: 0;
+}
+
+.context-panel__layer-description {
+  flex: 1 1 auto;
+  min-height: 1.5em;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--text) transparent;
+}
+
 .context-panel__context-description[data-scroll-below='true']::after,
-.context-panel__view-description[data-scroll-below='true']::after {
+.context-panel__view-description[data-scroll-below='true']::after,
+.context-panel__layer-description[data-scroll-below='true']::after {
   position: sticky;
   bottom: 0;
   display: block;

@@ -103,6 +103,25 @@ test('rejects invalid layer data and reports missing linked nodes', () => {
   assert.deepEqual(missing.withoutGeometry, ['X'])
 })
 
+test('preserves layer instance details and falls back to base layer details only when absent', () => {
+  const base = { description_long: 'Base description', image_url: 'https://example.com/base.svg' }
+  const { entities } = buildViewData({
+    layer_instances: [
+      { id: 'override', name: 'Override', node_instance_ids: [], layer: base, description_long: 'Instance description', image_url: 'https://example.com/instance.svg' },
+      { id: 'base', name: 'Base', node_instance_ids: [], layer: base, description_long: null, image_url: null },
+      { id: 'empty', name: 'Empty', node_instance_ids: [], layer: base, description_long: '', image_url: '' },
+      { id: 'missing', name: 'Missing', node_instance_ids: [] },
+    ],
+    node_instances: [],
+  })
+  assert.deepEqual(entities.map(({ description_long, image_url }) => ({ description_long, image_url })), [
+    { description_long: 'Instance description', image_url: 'https://example.com/instance.svg' },
+    { description_long: 'Base description', image_url: 'https://example.com/base.svg' },
+    { description_long: '', image_url: '' },
+    { description_long: '', image_url: null },
+  ])
+})
+
 test('uses circles for settlements and preserves icons for other node types', () => {
   const data = buildViewData({
     layer_instances: [{ id: 'layer', name: 'Layer', node_instance_ids: ['capital', 'town', 'fort', 'battle'] }],

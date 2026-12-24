@@ -14,21 +14,21 @@ import './App.css'
 const currentYear = new Date().getFullYear()
 
 function App() {
-  const [selection, setSelection] = useState({ context: null, viewId: null, layerId: null })
-  const { context, viewId, layerId } = selection
+  const [selection, setSelection] = useState({ context: null, viewId: null, layer: null })
+  const { context, viewId, layer } = selection
   const loading = useSyncExternalStore(subscribeToLoading, isLoading)
   const apiStatus = useSyncExternalStore(apiClient.subscribe, apiClient.getStatus)
 
   function selectContext(selected) {
-    setSelection({ context: { ...selected }, viewId: prepareContext(selected).view?.id ?? null, layerId: null })
+    setSelection({ context: { ...selected }, viewId: prepareContext(selected).view?.id ?? null, layer: null })
   }
 
   function selectView(id) {
-    setSelection((current) => current.viewId === id ? current : { ...current, viewId: id, layerId: null })
+    setSelection((current) => current.viewId === id ? current : { ...current, viewId: id, layer: null })
   }
 
-  const selectLayer = useCallback((id) => {
-    setSelection((current) => current.layerId === id ? current : { ...current, layerId: id })
+  const selectLayer = useCallback((selected) => {
+    setSelection((current) => current.layer === selected ? current : { ...current, layer: selected })
   }, [])
 
   return (
@@ -45,7 +45,7 @@ function App() {
           Offline data snapshot: {apiStatus.snapshotExportedAt}. Reload to retry the live server.
         </div>
       )}
-      <MapView context={context} viewId={viewId} selectedLayerId={layerId} onSelectLayer={selectLayer}>
+      <MapView context={context} viewId={viewId} selectedLayerId={layer?.id ?? null} onSelectLayer={selectLayer}>
         {(map, { isDrawMode, closeDrawMode }) => (
           <>
             {context && (
@@ -53,6 +53,8 @@ function App() {
                 key={context.id}
                 context={context}
                 selectedViewId={viewId}
+                selectedLayer={layer}
+                onClearLayer={() => selectLayer(null)}
                 onSelectView={selectView}
                 hidden={isDrawMode}
               />

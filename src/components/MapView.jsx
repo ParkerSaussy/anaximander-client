@@ -506,7 +506,7 @@ function MapView({
                   const panel = overlayRef.current?.querySelector('.context-panel')
                   const camera = focusLayer(map, entity, panel, event.lngLat.lng)
                   previousLayerCameraRef.current = { ...camera, contextId: context.id, viewId, layerId: entity.id }
-                  onSelectLayer?.(entity.id)
+                  onSelectLayer?.(entity)
                   setViewStatus({ context, viewId, message: warnings.join(' ') })
                 } catch (error) {
                   console.error(`Unable to focus layer ${entity.name}:`, error)

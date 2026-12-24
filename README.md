@@ -64,6 +64,11 @@ The map currently supports:
   labels need more room; descriptions scroll independently and show a
   "Scroll for more" cue when there is more text below. Selecting a timeline
   entry loads that view without moving the map; views without an index appear last.
+  Selecting a layer replaces the panel content with its name, image centered
+  in a black frame, and independently scrolling long description. Instance
+  details override base layer details when provided. "Back to context" clears
+  the layer selection and restores the context and timeline without moving
+  the camera. Missing or failed images are indicated in the frame.
   Until a context is selected, the map displays the bundled historical
   overlays and cities.
 - A loading overlay appears while server API requests are loading.
