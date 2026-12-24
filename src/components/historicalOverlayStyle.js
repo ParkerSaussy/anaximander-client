@@ -110,6 +110,8 @@ export function buildHistoricalSourcesAndLayers(entities) {
 // overriding its own lineColor so the boundary reads clearly regardless
 // of the entity's own fill/line colors.
 const HOVER_LINE_COLOR = '#000000'
+const MUTED_OPACITY_FACTOR = 0.2
+const MUTED_LABEL_OPACITY = 0.35
 
 /**
  * Highlights the topmost visible historical entity under the pointer —
@@ -121,8 +123,8 @@ const HOVER_LINE_COLOR = '#000000'
 export function enableHistoricalHover(map, entities, initiallyEnabled = true, onLayerClick) {
   const canvas = map.getCanvas()
   const overlays = new Map(entities.map((entity) => {
-    const [fill, line] = historicalLayerIds(entity.id)
-    return [fill, { fill, line, style: entity.style, entity }]
+    const [fill, line, label] = historicalLayerIds(entity.id)
+    return [fill, { fill, line, label, style: entity.style, entity }]
   }))
   const clickTargets = new Map([...overlays.values()].flatMap((overlay) =>
     [[overlay.fill, overlay.entity], [overlay.line, overlay.entity]]))
@@ -131,14 +133,17 @@ export function enableHistoricalHover(map, entities, initiallyEnabled = true, on
   let enabled = initiallyEnabled
 
   function paint(overlay, highlighted) {
+    const muted = selected !== null && overlay !== selected
+    highlighted = highlighted && !muted
+    const opacityFactor = muted ? MUTED_OPACITY_FACTOR : 1
     if (map.getLayer(overlay.fill)) {
       map.setPaintProperty(overlay.fill, 'fill-opacity',
-        highlighted ? Math.min(1, overlay.style.fillOpacity + 0.12) : overlay.style.fillOpacity)
+        highlighted ? Math.min(1, overlay.style.fillOpacity + 0.12) : overlay.style.fillOpacity * opacityFactor)
     }
     if (map.getLayer(overlay.line)) {
       map.setPaintProperty(overlay.line, 'line-width', overlay.style.lineWidth + (highlighted ? 0.6 : 0))
       map.setPaintProperty(overlay.line, 'line-color', highlighted ? HOVER_LINE_COLOR : overlay.style.lineColor)
-      map.setPaintProperty(overlay.line, 'line-opacity', highlighted ? HOVERED_LINE_OPACITY : BASE_LINE_OPACITY)
+      map.setPaintProperty(overlay.line, 'line-opacity', highlighted ? HOVERED_LINE_OPACITY : BASE_LINE_OPACITY * opacityFactor)
     }
   }
 
@@ -153,9 +158,14 @@ export function enableHistoricalHover(map, entities, initiallyEnabled = true, on
   function setSelected(id) {
     const next = id ? overlays.get(historicalLayerIds(id)[0]) ?? null : null
     if (selected === next) return
-    if (selected && selected !== hovered) paint(selected, false)
     selected = next
-    if (selected && selected !== hovered) paint(selected, true)
+    for (const overlay of overlays.values()) {
+      paint(overlay, overlay === selected || overlay === hovered)
+      if (map.getLayer(overlay.label)) {
+        map.setPaintProperty(overlay.label, 'text-opacity',
+          selected && overlay !== selected ? MUTED_LABEL_OPACITY : 1)
+      }
+    }
   }
 
   function onMouseMove(event) {

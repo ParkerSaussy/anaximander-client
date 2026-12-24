@@ -37,6 +37,9 @@ The map currently supports:
   smoothly fits its full boundary into the unobstructed map area and remembers
   the original camera for returning to context. The selected layer keeps its
   highlighted fill and black outline even when the pointer moves elsewhere.
+  Other historical layers are muted to 20% of their normal fill and border
+  opacity, with dimmed labels, including while hovered. Clearing selection
+  restores their normal styling.
   Selecting another layer replaces the selection; changing the context or view
   clears it. The focused map is top-down;
   its previous pitch and roll are saved along with its center, zoom, and bearing.
