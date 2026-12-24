@@ -1,15 +1,85 @@
-import { useId, useState } from 'react'
+import { useId, useLayoutEffect, useRef, useState } from 'react'
 import { getOrderedViews } from '../data/viewInstances'
 import './ContextPanel.css'
 
 function ContextPanel({ context, selectedViewId, onSelectView, hidden }) {
   const [expanded, setExpanded] = useState(true)
+  const [overflowing, setOverflowing] = useState(false)
+  const panelRef = useRef(null)
   const contentId = useId()
   const views = getOrderedViews(context)
   const selectedView = views.find((view) => view.id === selectedViewId)
 
+  useLayoutEffect(() => {
+    if (!expanded || hidden) return
+    const panel = panelRef.current
+    const header = panel.querySelector('.context-panel__header')
+    const content = panel.querySelector('.context-panel__content')
+    const contextDescription = content.querySelector('.context-panel__context-description')
+    const contextText = contextDescription?.querySelector('.context-panel__description')
+    const timeline = content.querySelector('.context-panel__timeline-section')
+    const view = content.querySelector('.context-panel__selected-view')
+    const viewHeading = view?.querySelector('.context-panel__view-heading')
+    const viewDescription = view?.querySelector('.context-panel__view-description')
+    const viewText = view?.querySelector('.context-panel__description')
+    const scrollAreas = [contextDescription, viewDescription].filter(Boolean)
+
+    const updateScrollIndicators = () => {
+      scrollAreas.forEach((element) => {
+        element.dataset.scrollBelow = element.scrollHeight - element.clientHeight - element.scrollTop > 1
+      })
+    }
+
+    const margins = (element) => {
+      if (!element) return 0
+      const style = getComputedStyle(element)
+      return parseFloat(style.marginTop) + parseFloat(style.marginBottom)
+    }
+
+    const updateOverflow = () => {
+      const panelStyle = getComputedStyle(panel)
+      const contentStyle = getComputedStyle(content)
+      const minimumViewHeight = view
+        ? viewHeading.getBoundingClientRect().height + margins(viewHeading) +
+          (viewDescription ? parseFloat(getComputedStyle(viewDescription).minHeight) : 0)
+        : 0
+      const contextHeight = contextText?.getBoundingClientRect().height ?? 0
+      panel.style.setProperty('--context-panel-view-min-height', `${minimumViewHeight}px`)
+      panel.style.setProperty('--context-panel-context-max-height', `${contextHeight}px`)
+      const viewHeight = view
+        ? viewHeading.getBoundingClientRect().height + margins(viewHeading) +
+          Math.max(viewDescription ? parseFloat(getComputedStyle(viewDescription).minHeight) : 0,
+            viewText?.getBoundingClientRect().height ?? 0)
+        : 0
+      // Scroll containers conceal their content height after the panel is constrained.
+      const naturalHeight =
+        header.getBoundingClientRect().height + parseFloat(panelStyle.borderTopWidth) + parseFloat(panelStyle.borderBottomWidth) +
+        parseFloat(contentStyle.paddingTop) + parseFloat(contentStyle.paddingBottom) +
+        contextHeight + margins(contextDescription) +
+        timeline.getBoundingClientRect().height + margins(view) + viewHeight
+      const availableHeight = panel.parentElement.clientHeight - 2 * parseFloat(panelStyle.top)
+      setOverflowing(naturalHeight > availableHeight)
+      updateScrollIndicators()
+    }
+
+    const observer = new ResizeObserver(updateOverflow)
+    const observedElements = [panel.parentElement, header, timeline, viewHeading, contextText, viewText, ...scrollAreas]
+    observedElements.filter(Boolean).forEach((element) => observer.observe(element))
+    scrollAreas.forEach((element) => element.addEventListener('scroll', updateScrollIndicators))
+    updateOverflow()
+    return () => {
+      observer.disconnect()
+      scrollAreas.forEach((element) => element.removeEventListener('scroll', updateScrollIndicators))
+    }
+  }, [context, selectedViewId, expanded, hidden])
+
   return (
-    <section className="context-panel" aria-label="Context details" hidden={hidden}>
+    <section
+      ref={panelRef}
+      className={`context-panel${overflowing && expanded ? ' context-panel--overflowing' : ''}`}
+      aria-label="Context details"
+      hidden={hidden}
+    >
       <div className="context-panel__header">
         <h2 className="context-panel__heading">
           <button
@@ -38,36 +108,44 @@ function ContextPanel({ context, selectedViewId, onSelectView, hidden }) {
       >
         <div className="context-panel__body-inner">
           <div className="context-panel__content">
-            {context.description_long && <p className="context-panel__description">{context.description_long}</p>}
-            <h3 className="context-panel__timeline-heading">Timeline</h3>
-            {views.length ? (
-              <div className="context-panel__timeline-scroll" role="region" aria-label="View timeline" tabIndex={0}>
-                <ol className="context-panel__timeline">
-                  {views.map((view, index) => (
-                    <li
-                      key={view.id}
-                      className={`context-panel__timeline-item${index % 2 === 0 ? ' context-panel__timeline-item--above' : ' context-panel__timeline-item--below'}`}
-                    >
-                      <button
-                        type="button"
-                        aria-label={view.name}
-                        aria-pressed={view.id === selectedViewId}
-                        onClick={() => onSelectView(view.id)}
-                      >
-                        {view.timeframe && <span className="context-panel__view-timeframe">{view.timeframe}</span>}
-                        <span className="context-panel__timeline-marker" aria-hidden="true" />
-                        <span className="context-panel__timeline-name" aria-hidden="true">{view.name}</span>
-                      </button>
-                    </li>
-                  ))}
-                </ol>
+            {context.description_long && (
+              <div className="context-panel__context-description" role="region" aria-label="Context description" tabIndex={0}>
+                <p className="context-panel__description">{context.description_long}</p>
               </div>
-            ) : <p className="context-panel__empty">No views available.</p>}
+            )}
+            <div className="context-panel__timeline-section">
+              <h3 className="context-panel__timeline-heading">Timeline</h3>
+              {views.length ? (
+                <div className="context-panel__timeline-scroll" role="region" aria-label="View timeline" tabIndex={0}>
+                  <ol className="context-panel__timeline">
+                    {views.map((view, index) => (
+                      <li
+                        key={view.id}
+                        className={`context-panel__timeline-item${index % 2 === 0 ? ' context-panel__timeline-item--above' : ' context-panel__timeline-item--below'}`}
+                      >
+                        <button
+                          type="button"
+                          aria-label={view.name}
+                          aria-pressed={view.id === selectedViewId}
+                          onClick={() => onSelectView(view.id)}
+                        >
+                          {view.timeframe && <span className="context-panel__view-timeframe">{view.timeframe}</span>}
+                          <span className="context-panel__timeline-marker" aria-hidden="true" />
+                          <span className="context-panel__timeline-name" aria-hidden="true">{view.name}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              ) : <p className="context-panel__empty">No views available.</p>}
+            </div>
             {selectedView && (
-              <section className="context-panel__selected-view" aria-label="Selected view">
+              <section key={selectedView.id} className="context-panel__selected-view" aria-label="Selected view">
                 <h3 className="context-panel__view-heading">{selectedView.name}</h3>
                 {selectedView.description_long && (
-                  <p className="context-panel__description">{selectedView.description_long}</p>
+                  <div className="context-panel__view-description" role="region" aria-label="View description" tabIndex={0}>
+                    <p className="context-panel__description">{selectedView.description_long}</p>
+                  </div>
                 )}
               </section>
             )}

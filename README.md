@@ -51,8 +51,9 @@ The map currently supports:
   A collapsible panel shows the context's description, time range, and
   timeline of views and their available timeframes, followed by the selected
   view's name and description. The timeline scrolls horizontally when its
-  labels need more room. Selecting a timeline entry loads that view without
-  moving the map; views without an index appear last.
+  labels need more room; descriptions scroll independently and show a
+  "Scroll for more" cue when there is more text below. Selecting a timeline
+  entry loads that view without moving the map; views without an index appear last.
   Until a context is selected, the map displays the bundled historical
   overlays and cities.
 - A loading overlay appears while server API requests are loading.

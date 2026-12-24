@@ -10,6 +10,7 @@ test('shows the selected view name and description below the timeline', async (t
   const { default: ContextPanel } = await server.ssrLoadModule('/src/components/ContextPanel.jsx')
   const context = {
     name: 'Context',
+    description_long: 'Context description',
     views: [
       { id: 'one', name: 'First view', index: 1, description_long: 'First description' },
       { id: 'two', name: 'Second view', index: 2, description_long: 'Second description' },
@@ -21,13 +22,15 @@ test('shows the selected view name and description below the timeline', async (t
   }))
 
   const first = render('one')
-  assert.match(first, /<\/ol><\/div><section[^>]*><h3[^>]*>First view<\/h3><p[^>]*>First description<\/p><\/section>/)
+  assert.match(first, /aria-label="Context description" tabindex="0"/)
+  assert.match(first, /aria-label="View description" tabindex="0"/)
+  assert.match(first, /<\/ol><\/div><\/div><section[^>]*><h3[^>]*>First view<\/h3><div[^>]*aria-label="View description"[^>]*><p[^>]*>First description<\/p><\/div><\/section>/)
   assert.doesNotMatch(first, /Second description/)
 
   const second = render('two')
-  assert.match(second, /<\/ol><\/div><section[^>]*><h3[^>]*>Second view<\/h3><p[^>]*>Second description<\/p><\/section>/)
+  assert.match(second, /<\/ol><\/div><\/div><section[^>]*><h3[^>]*>Second view<\/h3><div[^>]*aria-label="View description"[^>]*><p[^>]*>Second description<\/p><\/div><\/section>/)
   assert.doesNotMatch(second, /First description/)
 
-  assert.match(render('three'), /<\/ol><\/div><section[^>]*><h3[^>]*>Third view<\/h3><\/section>/)
+  assert.match(render('three'), /<\/ol><\/div><\/div><section[^>]*><h3[^>]*>Third view<\/h3><\/section>/)
   assert.doesNotMatch(render(null), /aria-label="Selected view"/)
 })

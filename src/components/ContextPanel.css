@@ -6,6 +6,8 @@
   box-sizing: border-box;
   width: min(480px, calc(100% - 72px));
   max-height: calc(100% - 32px);
+  display: flex;
+  flex-direction: column;
   overflow-y: auto;
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -13,6 +15,10 @@
   color: var(--text-h);
   box-shadow: 4px 5px 14px rgba(0, 0, 0, 0.25);
   animation: context-panel-slide-in 0.25s ease-out;
+}
+
+.context-panel[hidden] {
+  display: none;
 }
 
 @keyframes context-panel-slide-in {
@@ -27,6 +33,7 @@
 }
 
 .context-panel__header {
+  flex: none;
   position: sticky;
   top: 0;
   z-index: 1;
@@ -77,22 +84,39 @@
 
 .context-panel__body {
   display: grid;
+  flex: 0 1 auto;
+  min-height: 0;
   grid-template-rows: 0fr;
   opacity: 0;
   transition: grid-template-rows 0.25s ease, opacity 0.25s ease;
 }
 
+.context-panel--overflowing {
+  height: calc(100% - 32px);
+}
+
+.context-panel--overflowing .context-panel__body--expanded {
+  flex: 1 1 auto;
+}
+
 .context-panel__body--expanded {
   grid-template-rows: 1fr;
+  min-height: min-content;
   opacity: 1;
 }
 
 .context-panel__body-inner {
+  display: flex;
+  flex-direction: column;
   min-height: 0;
   overflow: hidden;
 }
 
 .context-panel__content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: min-content;
   padding: 0 14px 14px;
   font-size: 12.5px;
   line-height: 1.5;
@@ -106,9 +130,28 @@
 }
 
 .context-panel__description {
-  margin: 0 0 16px;
+  margin: 0;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+.context-panel__context-description {
+  flex: 1 1 auto;
+  min-height: 1.5em;
+  max-height: max-content;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--text) transparent;
+  margin-bottom: 16px;
+}
+
+.context-panel--overflowing .context-panel__context-description {
+  flex: 2 1 0;
+  max-height: min(50%, var(--context-panel-context-max-height));
+}
+
+.context-panel__timeline-section {
+  flex: none;
 }
 
 .context-panel__timeline-heading {
@@ -259,16 +302,53 @@
 }
 
 .context-panel__selected-view {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: var(--context-panel-view-min-height, 0px);
+  max-height: max-content;
   margin-top: 16px;
 }
 
-.context-panel__view-heading {
-  margin: 0 0 8px;
-  font-size: 14.5px;
+.context-panel--overflowing .context-panel__selected-view {
+  flex-basis: 0;
 }
 
-.context-panel__selected-view .context-panel__description {
-  margin-bottom: 0;
+.context-panel__view-heading {
+  flex: none;
+  margin: 0 0 8px;
+  font-size: 14.5px;
+  overflow-wrap: anywhere;
+}
+
+.context-panel__view-description {
+  min-height: 1.5em;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--text) transparent;
+}
+
+.context-panel__context-description[data-scroll-below='true']::after,
+.context-panel__view-description[data-scroll-below='true']::after {
+  position: sticky;
+  bottom: 0;
+  display: block;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 100%;
+  height: 18px;
+  margin: -18px 0 0 auto;
+  padding: 0 4px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 16px;
+  text-align: right;
+  pointer-events: none;
+  content: 'Scroll for more';
 }
 
 .context-panel__empty {
