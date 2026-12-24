@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-24T22:50:31.975Z",
+  "exportedAt": "2026-12-24T23:25:11.044Z",
   "responses": {
     "/": "Anaximander server is running",
     "/health": {
       "status": "ok",
       "data_source": "snapshot",
-      "snapshot_exported_at": "2026-12-24T22:50:31.975Z"
+      "snapshot_exported_at": "2026-12-24T23:25:11.044Z"
     },
     "/api/test": {
       "status": "ok",
       "data_source": "snapshot",
-      "snapshot_exported_at": "2026-12-24T22:50:31.975Z",
+      "snapshot_exported_at": "2026-12-24T23:25:11.044Z",
       "message": "Hello from Anaximander server"
     },
     "/api/contexts": {
@@ -564,12 +564,12 @@
             "layer_type_id": "1baec9bc-11c4-4652-a986-970330af3704"
           },
           "node_instance_ids": [
-            "dd8744f7-8787-49bd-9153-abb563844f14",
             "a9a04289-0b4c-4489-8e4f-984da156316c",
             "753825e9-24a6-41fa-80df-a282333e8726",
             "674f28bb-8403-4016-a947-d1ca232ebcec",
             "f3e0cb71-0470-42b6-a59d-55a40a508d03",
-            "7dca498a-5826-466b-b2e8-b4ae131e1bf5"
+            "7dca498a-5826-466b-b2e8-b4ae131e1bf5",
+            "dd8744f7-8787-49bd-9153-abb563844f14"
           ]
         },
         {
@@ -7943,16 +7943,16 @@
             "layer_type_id": "1baec9bc-11c4-4652-a986-970330af3704"
           },
           "node_instance_ids": [
-            "322adbd4-922a-40a6-8ea4-b0ba9cae453d",
-            "dbadb27b-d4e1-44c7-9ea7-40ade02a8944",
-            "30662a7b-b254-4a13-a163-d21575f0ae27",
-            "fef94b8f-7515-40e6-a7c2-7228a9ac9bcd",
-            "6b381a4d-048f-4969-ab65-a800be5528ef",
-            "e57af790-995d-4d58-b746-d491096353e9",
             "8d3206e3-6ae6-4e45-8e4e-3f3ce95377bf",
             "48d488d0-644c-451b-a4f8-e12237dca431",
             "58d6e296-d3aa-4e89-b08a-3e3c75e774dd",
-            "d5581e62-b61f-4b96-bf88-298a15924209"
+            "fef94b8f-7515-40e6-a7c2-7228a9ac9bcd",
+            "d5581e62-b61f-4b96-bf88-298a15924209",
+            "6b381a4d-048f-4969-ab65-a800be5528ef",
+            "e57af790-995d-4d58-b746-d491096353e9",
+            "322adbd4-922a-40a6-8ea4-b0ba9cae453d",
+            "dbadb27b-d4e1-44c7-9ea7-40ade02a8944",
+            "30662a7b-b254-4a13-a163-d21575f0ae27"
           ]
         },
         {
@@ -16264,12 +16264,12 @@
             "layer_type_id": "1baec9bc-11c4-4652-a986-970330af3704"
           },
           "node_instance_ids": [
+            "36b33a2e-896c-489e-a2d5-28ca2137308c",
+            "f6aecc25-ff62-40b1-9f4a-fe3611c23bc4",
             "e309d8f6-725a-43ee-a4ba-e829ce480572",
             "1c5b8124-cd98-492e-9c1a-10dcffae7ea9",
             "453b5d37-d111-4c1d-b665-28badbf99b6c",
-            "fb9ae48b-1288-436c-8829-8470ceba4b10",
-            "36b33a2e-896c-489e-a2d5-28ca2137308c",
-            "f6aecc25-ff62-40b1-9f4a-fe3611c23bc4"
+            "fb9ae48b-1288-436c-8829-8470ceba4b10"
           ]
         },
         {
@@ -18571,12 +18571,12 @@
             "layer_type_id": "1baec9bc-11c4-4652-a986-970330af3704"
           },
           "node_instance_ids": [
-            "34aced43-828d-4738-8f35-b9a46e206f0f",
             "c3221f2c-1b56-4438-a07e-a54d8cc951c9",
             "f78bdb92-5e3a-4cf8-9f84-f5a3a8e826c6",
             "fac0a4b2-dc6a-4502-b64c-7be256104797",
+            "baf615ef-debd-4ab5-ba9f-ede75cc0e82b",
             "63826a4b-721a-4988-9d06-334d67bdae16",
-            "baf615ef-debd-4ab5-ba9f-ede75cc0e82b"
+            "34aced43-828d-4738-8f35-b9a46e206f0f"
           ]
         },
         {
@@ -25444,10 +25444,10 @@
             "layer_type_id": "1baec9bc-11c4-4652-a986-970330af3704"
           },
           "node_instance_ids": [
-            "2ef16d86-1d31-4050-a89c-4d069020c6b6",
             "7ab27478-831d-449b-a86c-ed16b962fe18",
             "301e4f76-e987-4320-aaab-89800265a73d",
-            "c6c6df7c-1b09-4faa-acb1-b7984c531a43"
+            "c6c6df7c-1b09-4faa-acb1-b7984c531a43",
+            "2ef16d86-1d31-4050-a89c-4d069020c6b6"
           ]
         },
         {
@@ -26629,7 +26629,6 @@
             "layer_type_id": "1baec9bc-11c4-4652-a986-970330af3704"
           },
           "node_instance_ids": [
-            "d3000a7c-ff62-4dc3-8ca9-829015a7ac68",
             "a68335fa-5fd5-45af-a0ac-9451b58a2647",
             "abb66584-c27e-4908-8bd3-db9cd0870ce9",
             "227b2cfa-6497-45c7-861a-5f77a3bf79a7",
@@ -26637,7 +26636,8 @@
             "36eb5269-66d8-426c-af38-69dac4c80ada",
             "dd279f8d-e799-4113-a86f-63880bdf3943",
             "0603744d-5182-4696-9198-4760d550cf51",
-            "10a7b163-c444-4f2a-80fa-65f0709aed29"
+            "10a7b163-c444-4f2a-80fa-65f0709aed29",
+            "d3000a7c-ff62-4dc3-8ca9-829015a7ac68"
           ]
         },
         {
@@ -38072,8 +38072,6 @@
             "layer_type_id": "1baec9bc-11c4-4652-a986-970330af3704"
           },
           "node_instance_ids": [
-            "1b7b2951-62fd-41dc-9fca-e6cf01d4cd05",
-            "1fc9e59f-a48a-4626-9582-3cc88cba09a6",
             "ceb091de-e26f-4301-8eec-f07313e2df19",
             "05b15813-6e22-47e2-8c61-d9674c97acaa",
             "9afb0ce8-5ab7-4846-abfe-561c2a8a161c",
@@ -38081,7 +38079,9 @@
             "40fa8443-9355-4ebc-9cbb-5f326d529c8c",
             "3b98fb97-b488-4dc5-8f47-9e2ecf25a0ee",
             "11d18942-0533-4e5c-9dee-29c02e853e02",
-            "f826b29f-afba-42f3-85d3-ce8cf52c52bf"
+            "f826b29f-afba-42f3-85d3-ce8cf52c52bf",
+            "1b7b2951-62fd-41dc-9fca-e6cf01d4cd05",
+            "1fc9e59f-a48a-4626-9582-3cc88cba09a6"
           ]
         },
         {
@@ -46995,13 +46995,13 @@
             "layer_type_id": "1baec9bc-11c4-4652-a986-970330af3704"
           },
           "node_instance_ids": [
-            "c3a7650f-2fef-4a48-9d8d-ddda7b094be2",
             "27605830-b2e8-45ad-8d11-9172bcad612c",
-            "5de53ce4-680a-4dcd-be60-979172a40ff2",
-            "154f1b37-13ec-4777-9582-fdd24faf6c9a",
             "02fe83bc-df28-4005-9562-8d043d22f7e0",
             "b6de633c-f2ee-46b4-ac4b-7d9a02ba9e69",
-            "c44649c3-313b-4a42-8949-e971bed9776b"
+            "c44649c3-313b-4a42-8949-e971bed9776b",
+            "5de53ce4-680a-4dcd-be60-979172a40ff2",
+            "154f1b37-13ec-4777-9582-fdd24faf6c9a",
+            "c3a7650f-2fef-4a48-9d8d-ddda7b094be2"
           ]
         },
         {
@@ -47547,12 +47547,12 @@
             "layer_type_id": "1baec9bc-11c4-4652-a986-970330af3704"
           },
           "node_instance_ids": [
-            "3d600099-e5bf-44a6-b785-47969ba97f92",
-            "b4a4da3a-b2d6-43c9-b7c1-a984875cadad",
             "e048253a-60a6-4c7a-bb42-0f934290f1de",
             "814ad870-5ee3-4df8-8b14-b93b7b5ca92c",
             "d6ff8dc7-4823-4a53-8d7a-c2cd8ada2034",
-            "eb53fc77-e588-4086-a9c6-3bd9ab40306d"
+            "eb53fc77-e588-4086-a9c6-3bd9ab40306d",
+            "3d600099-e5bf-44a6-b785-47969ba97f92",
+            "b4a4da3a-b2d6-43c9-b7c1-a984875cadad"
           ]
         },
         {
@@ -53595,11 +53595,11 @@
             "layer_type_id": "1baec9bc-11c4-4652-a986-970330af3704"
           },
           "node_instance_ids": [
+            "67194db6-c234-403d-8ae6-e83df4ca45f1",
             "a667c3e9-f1bf-46de-9a93-a53772bf4777",
             "860f68cb-78c3-48c9-8774-85ef7507368d",
             "09353a4c-e1f5-4c3c-82a8-4c86a831d4f0",
-            "3b8f801b-e7ef-4cd9-ae46-8fbb90b10caa",
-            "67194db6-c234-403d-8ae6-e83df4ca45f1"
+            "3b8f801b-e7ef-4cd9-ae46-8fbb90b10caa"
           ]
         },
         {
@@ -55697,9 +55697,9 @@
             "layer_type_id": "1baec9bc-11c4-4652-a986-970330af3704"
           },
           "node_instance_ids": [
+            "a2fbd5b7-cd67-47c1-a338-380f3f36eb38",
             "5083a621-9f54-4b01-8a45-7d4987014dbe",
             "ff2fbf7b-05b1-42ee-9361-804ef53f6a8b",
-            "a2fbd5b7-cd67-47c1-a338-380f3f36eb38",
             "9f857993-dfdf-4718-b598-1d7e4772721f",
             "0f41afd6-b950-47fe-a94e-8d2ddffecb20",
             "f61488e3-464d-4cfa-aea5-c9c76d915209"
@@ -56845,7 +56845,7 @@
           "id": "dd8744f7-8787-49bd-9153-abb563844f14",
           "slug": "kyoto",
           "name": "Kyōto",
-          "description_long": "In 1467 the imperial capital was also the seat of the Ashikaga shogunate. Rival military houses fought there during the Ōnin War.",
+          "description_long": "In 1467 Kyōto was both the imperial capital and the seat of Ashikaga Yoshimasa's shogunate. Rivalries over the shogunal succession and the leadership of powerful warrior families helped draw the Hosokawa and Yamana coalitions into open conflict in the city.\n\nFighting around the shogunal palace and across the capital devastated neighborhoods, temples, and residences. The war that began here continued for a decade and weakened the shogunate's already strained authority.",
           "image_url": null,
           "detail_url": null,
           "alternate_spellings": [
@@ -56853,7 +56853,7 @@
             "Heian-kyō"
           ],
           "createdAt": "2026-12-21T19:42:43.436Z",
-          "updatedAt": "2026-12-21T19:42:43.436Z",
+          "updatedAt": "2026-12-24T23:25:03.697Z",
           "node_id": "3e9f34ed-60ed-4da1-9ff2-bd0e6969275e",
           "node": {
             "id": "3e9f34ed-60ed-4da1-9ff2-bd0e6969275e",
@@ -56861,13 +56861,13 @@
             "name": "Kyōto",
             "lat": 35.0116,
             "long": 135.7681,
-            "description_long": "A historic city in Japan, known for its classical Buddhist temples, gardens, imperial palaces, Shinto shrines, and traditional wooden houses.\n\nAs Heian-kyō, it was Japan's imperial capital for over a thousand years and, in 1467, remained the seat of both the Emperor and the Ashikaga shogunate, making it the administrative and cultural center of the entire country.",
+            "description_long": "Founded as Heian-kyō in 794, Kyōto was the home of Japan's imperial court for more than a millennium. Although military governments at times ruled from other cities, the capital remained an important political and religious center.\n\nThe city was damaged by repeated warfare, including the Ōnin War, and subsequently rebuilt. Its temples, shrines, gardens, craft traditions, and surviving historic streets reflect a long cultural history extending well beyond the medieval period.",
             "founded": "794 CE",
             "size": 3,
             "image_url": null,
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-22T09:00:07.262Z",
+            "updatedAt": "2026-12-24T23:25:00.422Z",
             "node_type_id": "4221f89f-ff53-4358-b55a-f6f721bc78aa",
             "node_type": {
               "id": "4221f89f-ff53-4358-b55a-f6f721bc78aa",
@@ -56884,7 +56884,7 @@
           "id": "a9a04289-0b4c-4489-8e4f-984da156316c",
           "slug": "hana-no-gosho",
           "name": "Hana no Gosho",
-          "description_long": "Ashikaga Yoshimasa's shogunal residence stood in Kyōto's Muromachi district at the outbreak of the Ōnin War.",
+          "description_long": "At the outbreak of the Ōnin War in 1467, the Hana no Gosho was the residence of shogun Ashikaga Yoshimasa. Its position in Kyōto made the palace a political and strategic focus for the rival warrior coalitions; possession of the shogun gave the eastern camp an important claim to legitimacy.",
           "image_url": null,
           "detail_url": null,
           "alternate_spellings": [
@@ -56892,7 +56892,7 @@
             "Flower Palace"
           ],
           "createdAt": "2026-12-21T19:42:43.436Z",
-          "updatedAt": "2026-12-21T19:42:43.436Z",
+          "updatedAt": "2026-12-24T23:25:03.773Z",
           "node_id": "dcd20b2b-e383-4964-aefd-c6841ff56844",
           "node": {
             "id": "dcd20b2b-e383-4964-aefd-c6841ff56844",
@@ -56900,13 +56900,13 @@
             "name": "Hana no Gosho",
             "lat": 35.029,
             "long": 135.758,
-            "description_long": "The Muromachi Palace, the Kyōto residence and governing seat of the Ashikaga shoguns. Its site is approximate; the palace was destroyed during the Ōnin War.",
+            "description_long": "The Hana no Gosho, or Muromachi Palace, was the Kyōto residence and governing seat of the Ashikaga shoguns. Ashikaga Yoshimitsu established the palace in the Muromachi district in the late 14th century; its name, often translated as the Flower Palace, recalls its celebrated gardens.\n\nThe palace stood near important religious and political institutions, including Shōkoku-ji. It suffered destruction during the Ōnin War, and its former location is known only approximately on the modern street plan.",
             "founded": "1378 CE",
             "size": 1,
             "image_url": null,
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-21T19:42:43.328Z",
+            "updatedAt": "2026-12-24T23:25:00.505Z",
             "node_type_id": "3c482d3e-1cd7-4f8f-96af-a7da2944de30",
             "node_type": {
               "id": "3c482d3e-1cd7-4f8f-96af-a7da2944de30",
@@ -57884,12 +57884,12 @@
           "id": "322adbd4-922a-40a6-8ea4-b0ba9cae453d",
           "slug": "wakae-castle",
           "name": "Wakae Castle",
-          "description_long": "Kawachi was a Hatakeyama shugo province; the house's rival succession lines fought on opposite sides in the Ōnin War.",
+          "description_long": "Kawachi was a Hatakeyama shugo province, and rival Hatakeyama succession lines joined opposing sides in the Ōnin War. Wakae Castle later became a major objective in their struggle: Yoshinari failed to take it in 1470 but captured it from Masanaga's forces in 1477.",
           "image_url": null,
           "detail_url": null,
           "alternate_spellings": [],
           "createdAt": "2026-12-21T19:42:43.436Z",
-          "updatedAt": "2026-12-21T19:42:43.436Z",
+          "updatedAt": "2026-12-24T23:25:04.089Z",
           "node_id": "24bec668-26dc-4a4b-ac99-dce78dd097b7",
           "node": {
             "id": "24bec668-26dc-4a4b-ac99-dce78dd097b7",
@@ -57897,13 +57897,13 @@
             "name": "Wakae Castle",
             "lat": 34.6545,
             "long": 135.6039,
-            "description_long": "A lowland castle in Kawachi Province, near the approaches to the Kinai and the routes east from Osaka Bay.",
+            "description_long": "Wakae Castle was a lowland fortification in Kawachi Province, east of Osaka Bay. Its position lay near routes connecting the coastal Kinai with inland Yamato.\n\nThe castle became important in struggles between rival branches of the Hatakeyama family. It changed hands during the Ōnin War and remained part of the contested political landscape of the region.",
             "founded": null,
             "size": 1,
             "image_url": null,
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-21T19:42:43.328Z",
+            "updatedAt": "2026-12-24T23:25:00.997Z",
             "node_type_id": "efe70105-49cf-4987-8655-75d37c00b0bd",
             "node_type": {
               "id": "efe70105-49cf-4987-8655-75d37c00b0bd",
@@ -57920,14 +57920,14 @@
           "id": "dbadb27b-d4e1-44c7-9ea7-40ade02a8944",
           "slug": "hojozu",
           "name": "Hōjōzu",
-          "description_long": "Hōjōzu was an Etchū port and administrative center in a province under Hatakeyama shugo authority.",
+          "description_long": "Hōjōzu was a port and administrative center in Etchū, where the Hatakeyama held shugo authority. Its position on Toyama Bay placed the province's administration near coastal trade routes, though the office alone does not establish direct control of every merchant or neighborhood.",
           "image_url": null,
           "detail_url": null,
           "alternate_spellings": [
             "Hojozu"
           ],
           "createdAt": "2026-12-21T19:42:43.436Z",
-          "updatedAt": "2026-12-21T19:42:43.436Z",
+          "updatedAt": "2026-12-24T23:25:04.160Z",
           "node_id": "3eeff7bf-45b9-4c97-b54f-32df5bd4c0fd",
           "node": {
             "id": "3eeff7bf-45b9-4c97-b54f-32df5bd4c0fd",
@@ -57935,13 +57935,13 @@
             "name": "Hōjōzu",
             "lat": 36.7769,
             "long": 137.09,
-            "description_long": "A port and administrative center on Toyama Bay in Etchū Province. The coordinates mark the site of Hōjōzu Castle in the historic port area.",
+            "description_long": "Hōjōzu was a port and administrative center on Toyama Bay in Etchū Province. Its position on the Sea of Japan coast connected the province with maritime routes and the interior.\n\nThe surrounding historic port area included Hōjōzu Castle. The location shown marks the castle site rather than the full extent of the port or its settlement.",
             "founded": null,
             "size": 2,
             "image_url": null,
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-21T19:42:43.328Z",
+            "updatedAt": "2026-12-24T23:25:01.164Z",
             "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
             "node_type": {
               "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
@@ -57958,12 +57958,12 @@
           "id": "30662a7b-b254-4a13-a163-d21575f0ae27",
           "slug": "nanao-castle",
           "name": "Nanao Castle",
-          "description_long": "A stronghold of the Noto branch of the Hatakeyama.",
+          "description_long": "Nanao Castle was associated with the Noto branch of the Hatakeyama, distinct from the rival Kawachi lines prominent in the Ōnin War. Its mountain position above Nanao Bay made it an important regional stronghold in the family's Noto sphere.",
           "image_url": null,
           "detail_url": null,
           "alternate_spellings": [],
           "createdAt": "2026-12-21T19:42:43.436Z",
-          "updatedAt": "2026-12-21T19:42:43.436Z",
+          "updatedAt": "2026-12-24T23:25:04.228Z",
           "node_id": "43397230-006e-45f9-b569-00a020a543bd",
           "node": {
             "id": "43397230-006e-45f9-b569-00a020a543bd",
@@ -57971,13 +57971,13 @@
             "name": "Nanao Castle",
             "lat": 37.0089,
             "long": 136.9841,
-            "description_long": "A large mountain fortification above Nanao Bay in Noto Province, associated with the Noto Hatakeyama house.",
+            "description_long": "Nanao Castle was a large mountain fortification above Nanao Bay in Noto Province. Its position overlooked the bay and the surrounding routes on the Noto peninsula.\n\nThe castle was a stronghold of the Noto branch of the Hatakeyama. Its surviving ruins are protected as a Japanese national historic site, preserving traces of a mountain fortress rather than an intact medieval keep.",
             "founded": null,
             "size": 2,
             "image_url": null,
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-21T19:42:43.328Z",
+            "updatedAt": "2026-12-24T23:25:01.257Z",
             "node_type_id": "efe70105-49cf-4987-8655-75d37c00b0bd",
             "node_type": {
               "id": "efe70105-49cf-4987-8655-75d37c00b0bd",
@@ -58147,12 +58147,12 @@
           "id": "e309d8f6-725a-43ee-a4ba-e829ce480572",
           "slug": "sakai",
           "name": "Sakai",
-          "description_long": "Sakai lay in Izumi, where the Hosokawa held shugo authority; its merchants and port were important to regional trade.",
+          "description_long": "In 1467 Sakai lay in Izumi, where the Hosokawa held the office of shugo. Its port and merchants connected the province with traffic around Osaka Bay and the Inland Sea, although provincial office did not mean the clan directly controlled every commercial transaction.",
           "image_url": null,
           "detail_url": null,
           "alternate_spellings": [],
           "createdAt": "2026-12-21T19:42:43.436Z",
-          "updatedAt": "2026-12-21T19:42:43.436Z",
+          "updatedAt": "2026-12-24T23:25:03.849Z",
           "node_id": "7471fe4b-544d-4584-8422-bce9711640c7",
           "node": {
             "id": "7471fe4b-544d-4584-8422-bce9711640c7",
@@ -58160,13 +58160,13 @@
             "name": "Sakai",
             "lat": 34.5733,
             "long": 135.4831,
-            "description_long": "A major commercial port in Izumi Province, connected to the Inland Sea trade and increasingly prominent as a merchant town in the late medieval period.",
+            "description_long": "Sakai was a major port in Izumi Province, on the coast south of modern Ōsaka. Its location connected the markets of the Kinai with the Inland Sea and maritime routes to western Japan and overseas.\n\nThe town gained prominence as a center of commerce and crafts in the late medieval period. Its merchant community became especially influential in the 16th century, when Sakai was also known for metalworking and the culture of tea.",
             "founded": null,
             "size": 3,
             "image_url": null,
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-21T19:42:43.328Z",
+            "updatedAt": "2026-12-24T23:25:00.581Z",
             "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
             "node_type": {
               "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
@@ -58183,7 +58183,7 @@
           "id": "1c5b8124-cd98-492e-9c1a-10dcffae7ea9",
           "slug": "hyogo",
           "name": "Hyōgo",
-          "description_long": "The port lay in Settsu, a province associated with Hosokawa shugo authority.",
+          "description_long": "Hyōgo lay in Settsu, a province associated with Hosokawa shugo authority. During the Ōnin War the harbor was an important route into the capital region: Ōuchi Masahiro landed there with western reinforcements before advancing toward Kyōto.",
           "image_url": null,
           "detail_url": null,
           "alternate_spellings": [
@@ -58191,7 +58191,7 @@
             "Hyōgo-no-tsu"
           ],
           "createdAt": "2026-12-21T19:42:43.436Z",
-          "updatedAt": "2026-12-21T19:42:43.436Z",
+          "updatedAt": "2026-12-24T23:25:03.926Z",
           "node_id": "7790e7f1-6cd2-47ab-9408-2fd7a7229ddc",
           "node": {
             "id": "7790e7f1-6cd2-47ab-9408-2fd7a7229ddc",
@@ -58199,13 +58199,13 @@
             "name": "Hyōgo",
             "lat": 34.6758,
             "long": 135.1667,
-            "description_long": "A port in Settsu Province, now part of Kōbe, linking Kyōto and the Kinai to Inland Sea shipping. Coordinates indicate the wider historic port area.",
+            "description_long": "Hyōgo was a port in Settsu Province on the coast of the Inland Sea, now incorporated into Kōbe. Its harbor connected shipping from western Japan with routes toward the Kinai and Kyōto.\n\nThe port's importance extended across several periods of Japanese history as merchants and travelers moved between the sea and the capital region. The location shown represents the wider historic harbor area rather than a single medieval wharf.",
             "founded": null,
             "size": 2,
             "image_url": null,
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-21T19:42:43.328Z",
+            "updatedAt": "2026-12-24T23:25:00.665Z",
             "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
             "node_type": {
               "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
@@ -58222,7 +58222,7 @@
           "id": "453b5d37-d111-4c1d-b665-28badbf99b6c",
           "slug": "bitchu-matsuyama-castle",
           "name": "Bitchū Matsuyama Castle",
-          "description_long": "Bitchū's Hosokawa shugo governed the province through local representatives; later castle holders included the Shō and Mimura.",
+          "description_long": "Bitchū was associated with Hosokawa shugo authority, exercised in the province through local representatives. The mountain castle's later holders included the Shō and Mimura; their later possession should not be assumed to describe its precise occupation in 1467.",
           "image_url": null,
           "detail_url": null,
           "alternate_spellings": [
@@ -58230,7 +58230,7 @@
             "Takahashi Castle"
           ],
           "createdAt": "2026-12-21T19:42:43.436Z",
-          "updatedAt": "2026-12-21T19:42:43.436Z",
+          "updatedAt": "2026-12-24T23:25:04.001Z",
           "node_id": "e75fe4e1-5125-428e-86cb-2fc97bccff47",
           "node": {
             "id": "e75fe4e1-5125-428e-86cb-2fc97bccff47",
@@ -58238,13 +58238,13 @@
             "name": "Bitchū Matsuyama Castle",
             "lat": 34.8091,
             "long": 133.6223,
-            "description_long": "A mountain castle above the Takahashi River in Bitchū Province. The present surviving keep is much later than the medieval fortification.",
+            "description_long": "Bitchū Matsuyama Castle stands on a mountain above the Takahashi River in western Japan. The medieval fortification occupied a commanding position in Bitchū Province and was associated with successive local warrior families.\n\nThe surviving keep belongs to a much later phase of construction than the medieval stronghold. Later castle holders included the Shō and Mimura, whose histories should not be treated as identical to the castle's earliest occupation.",
             "founded": "Medieval period",
             "size": 1,
             "image_url": null,
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-21T19:42:43.328Z",
+            "updatedAt": "2026-12-24T23:25:00.912Z",
             "node_type_id": "efe70105-49cf-4987-8655-75d37c00b0bd",
             "node_type": {
               "id": "efe70105-49cf-4987-8655-75d37c00b0bd",
@@ -58274,13 +58274,13 @@
             "name": "Hiketa",
             "lat": 34.2337,
             "long": 134.4084,
-            "description_long": "A port on the eastern Sanuki coast. The coordinates mark the nearby Hiketa Castle site; the date of the fortification's origin is uncertain.",
+            "description_long": "Hiketa was a port on the eastern coast of Sanuki, facing the waters between Shikoku and Honshū. Coastal routes connected it with settlements around the Inland Sea.\n\nThe location shown marks nearby Hiketa Castle rather than the full historic harbor. The date at which that fortification originated remains uncertain.",
             "founded": null,
             "size": 1,
             "image_url": null,
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-21T19:42:43.328Z",
+            "updatedAt": "2026-12-24T23:25:03.317Z",
             "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
             "node_type": {
               "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
@@ -58568,12 +58568,12 @@
           "id": "34aced43-828d-4738-8f35-b9a46e206f0f",
           "slug": "miyazu",
           "name": "Miyazu",
-          "description_long": "Miyazu lay in Tango, where the Isshiki held shugo authority.",
+          "description_long": "Miyazu lay on the Tango coast, in a province where the Isshiki held the office of shugo. Its location on the bay places it within the family's wider provincial sphere, but the available evidence does not establish direct Isshiki control of every part of the settlement in 1467.",
           "image_url": null,
           "detail_url": null,
           "alternate_spellings": [],
           "createdAt": "2026-12-21T19:42:43.436Z",
-          "updatedAt": "2026-12-21T19:42:43.436Z",
+          "updatedAt": "2026-12-24T23:25:04.517Z",
           "node_id": "0f829620-06ec-439a-a52d-f4a2825efbe9",
           "node": {
             "id": "0f829620-06ec-439a-a52d-f4a2825efbe9",
@@ -58581,13 +58581,13 @@
             "name": "Miyazu",
             "lat": 35.5333,
             "long": 135.2,
-            "description_long": "A coastal settlement on Miyazu Bay in Tango Province. The coordinates indicate the modern town area, not a particular medieval residence.",
+            "description_long": "Miyazu is a coastal settlement on Miyazu Bay in Tango Province, near the entrance to the inlet associated with Amanohashidate. Its setting connected the Tango coast with maritime routes on the Sea of Japan.\n\nThe area developed through changing regional administrations and later castle-town history. The location shown indicates the modern town area, not a particular medieval residence.",
             "founded": null,
             "size": 1,
             "image_url": null,
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-21T19:42:43.328Z",
+            "updatedAt": "2026-12-24T23:25:01.564Z",
             "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
             "node_type": {
               "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
@@ -59003,13 +59003,13 @@
             "name": "Yuzuki Castle",
             "lat": 33.8481,
             "long": 132.7867,
-            "description_long": "A moated residence and fortification near Dōgo in Iyo Province, long associated with the Kōno family.",
+            "description_long": "Yuzuki Castle was a moated residence and fortification near the Dōgo hot springs in Iyo Province. It served as a regional center of the Kōno family, whose interests extended across the Inland Sea.\n\nThe site preserves evidence of a medieval warrior residence rather than a later high stone keep. Its remains are protected as a Japanese national historic site in present-day Matsuyama.",
             "founded": "14th century",
             "size": 1,
             "image_url": null,
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-21T19:42:43.328Z",
+            "updatedAt": "2026-12-24T23:25:03.149Z",
             "node_type_id": "efe70105-49cf-4987-8655-75d37c00b0bd",
             "node_type": {
               "id": "efe70105-49cf-4987-8655-75d37c00b0bd",
@@ -59142,7 +59142,7 @@
           "id": "d3000a7c-ff62-4dc3-8ca9-829015a7ac68",
           "slug": "gassantoda-castle",
           "name": "Gassantoda Castle",
-          "description_long": "In Izumo, the Amago served as deputies to the Kyōgoku before emerging as an independent regional power.",
+          "description_long": "The Kyōgoku held shugo authority in Izumo, where the Amago served as deputies. Gassantoda later became the Amago's principal stronghold as their power grew; the castle's later history should not be treated as evidence of independent Amago rule in 1467.",
           "image_url": null,
           "detail_url": null,
           "alternate_spellings": [
@@ -59150,7 +59150,7 @@
             "Toda Castle"
           ],
           "createdAt": "2026-12-21T19:42:43.436Z",
-          "updatedAt": "2026-12-21T19:42:43.436Z",
+          "updatedAt": "2026-12-24T23:25:04.601Z",
           "node_id": "155c7642-07b0-4036-8970-7b520e20a722",
           "node": {
             "id": "155c7642-07b0-4036-8970-7b520e20a722",
@@ -59158,13 +59158,13 @@
             "name": "Gassantoda Castle",
             "lat": 35.3636,
             "long": 133.1828,
-            "description_long": "A mountain castle in Izumo Province, later the principal stronghold of the Amago family, deputies of the Kyōgoku.",
+            "description_long": "Gassantoda Castle was a mountain stronghold in eastern Izumo Province near present-day Yasugi. Its elevated position overlooked the surrounding valley and approaches to the coast.\n\nThe castle became the principal stronghold of the Amago, who had served as deputies to the Kyōgoku before establishing a more independent regional power. Its best-known history belongs to the conflicts of the 16th century.",
             "founded": null,
             "size": 2,
             "image_url": null,
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-21T19:42:43.328Z",
+            "updatedAt": "2026-12-24T23:25:01.740Z",
             "node_type_id": "efe70105-49cf-4987-8655-75d37c00b0bd",
             "node_type": {
               "id": "efe70105-49cf-4987-8655-75d37c00b0bd",
@@ -60424,13 +60424,13 @@
             "name": "Yamaguchi",
             "lat": 34.1781,
             "long": 131.4739,
-            "description_long": "The principal town of the Ōuchi in Suō Province, noted for its courtly culture, temples, and connections to overseas trade.",
+            "description_long": "Yamaguchi was the principal town of the Ōuchi in Suō Province. Its residences, temples, and cultural life made it an important political center in western Japan.\n\nThe Ōuchi's commercial and diplomatic connections helped bring goods and cultural influences from across East Asia to the town. Archaeological remains preserve evidence of the family's residences and the medieval community around them.",
             "founded": null,
             "size": 3,
             "image_url": null,
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-21T19:42:43.328Z",
+            "updatedAt": "2026-12-24T23:25:02.821Z",
             "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
             "node_type": {
               "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
@@ -60460,13 +60460,13 @@
             "name": "Hakata",
             "lat": 33.5914,
             "long": 130.4147,
-            "description_long": "A major international trading port in Chikuzen Province, now part of Fukuoka, linked to merchants and diplomatic exchange across East Asia.",
+            "description_long": "Hakata was a major port in Chikuzen Province on the northern coast of Kyūshū. Its merchants and harbor connected Japan with trading and diplomatic networks across East Asia.\n\nThe port's history includes periods of intense commercial exchange as well as conflict among regional powers. Historic Hakata now forms part of the city of Fukuoka.",
             "founded": null,
             "size": 3,
             "image_url": null,
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-21T19:42:43.328Z",
+            "updatedAt": "2026-12-24T23:25:03.077Z",
             "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
             "node_type": {
               "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
@@ -60907,14 +60907,14 @@
           "id": "914f3815-3e57-40fd-a8ff-3854f016b53d",
           "slug": "kiyosu-castle",
           "name": "Kiyosu Castle",
-          "description_long": "Owari was nominally governed by the Shiba shugo, with substantial authority exercised by deputy houses.",
+          "description_long": "In 1467 Owari was nominally governed by the Shiba shugo, while deputy families exercised substantial local authority. Kiyosu's later prominence under the Oda should not be read as proof that the province's political arrangements were already the same at the outbreak of the Ōnin War.",
           "image_url": null,
           "detail_url": null,
           "alternate_spellings": [
             "Kiyosu-jō"
           ],
           "createdAt": "2026-12-21T19:42:43.436Z",
-          "updatedAt": "2026-12-21T19:42:43.436Z",
+          "updatedAt": "2026-12-24T23:25:04.305Z",
           "node_id": "008b1e0e-7dd3-48d1-ac2e-f7e9bc1a891c",
           "node": {
             "id": "008b1e0e-7dd3-48d1-ac2e-f7e9bc1a891c",
@@ -60922,13 +60922,13 @@
             "name": "Kiyosu Castle",
             "lat": 35.217,
             "long": 136.844,
-            "description_long": "A castle in Owari Province, later a major center of the Oda. The modern reconstructed tower does not represent its 15th-century form.",
+            "description_long": "Kiyosu Castle was a fortified center in Owari Province, west of modern Nagoya. It was associated with the province's Shiba administration and later became an important base of the Oda.\n\nThe castle's role changed as the political landscape of Owari shifted during the Sengoku period. The modern reconstructed tower is a later interpretation and does not represent the castle's 15th-century appearance.",
             "founded": "Early 15th century",
             "size": 1,
             "image_url": null,
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-21T19:42:43.328Z",
+            "updatedAt": "2026-12-24T23:25:01.337Z",
             "node_type_id": "efe70105-49cf-4987-8655-75d37c00b0bd",
             "node_type": {
               "id": "efe70105-49cf-4987-8655-75d37c00b0bd",
@@ -60945,12 +60945,12 @@
           "id": "f3af8496-8da1-4338-a05b-62940cde104e",
           "slug": "mitsuke-totomi",
           "name": "Mitsuke",
-          "description_long": "Mitsuke was a historic Tōtōmi provincial center; the province was associated with Shiba shugo authority.",
+          "description_long": "Mitsuke was a historic center of Tōtōmi, a province associated with Shiba shugo authority. Its provincial role placed it within the wider territory claimed by the Shiba, without establishing how much direct control the family exercised over the settlement in 1467.",
           "image_url": null,
           "detail_url": null,
           "alternate_spellings": [],
           "createdAt": "2026-12-21T19:42:43.436Z",
-          "updatedAt": "2026-12-21T19:42:43.436Z",
+          "updatedAt": "2026-12-24T23:25:04.373Z",
           "node_id": "d48e7a8c-f968-4afb-8e59-2578b17c3638",
           "node": {
             "id": "d48e7a8c-f968-4afb-8e59-2578b17c3638",
@@ -60958,13 +60958,13 @@
             "name": "Mitsuke",
             "lat": 34.72,
             "long": 137.85,
-            "description_long": "An old provincial center and settlement in Tōtōmi, now part of Iwata. Coordinates indicate the approximate historic Mitsuke area.",
+            "description_long": "Mitsuke was an old provincial center and settlement in Tōtōmi, in the area of present-day Iwata. It lay along the corridor connecting eastern and western Japan.\n\nThe settlement's history spans changes in provincial government and later travel along the Tōkaidō. The location shown indicates the approximate historic Mitsuke area rather than a surveyed medieval town boundary.",
             "founded": null,
             "size": 1,
             "image_url": null,
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-21T19:42:43.328Z",
+            "updatedAt": "2026-12-24T23:25:01.420Z",
             "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
             "node_type": {
               "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
@@ -60981,14 +60981,14 @@
           "id": "53de52ca-05d6-40b5-804d-93eb334a21f4",
           "slug": "ichijodani",
           "name": "Ichijōdani",
-          "description_long": "The Asakura, originally connected with the Shiba's administration of Echizen, made Ichijōdani their regional center during the later 15th century.",
+          "description_long": "The Asakura were connected with the Shiba's administration of Echizen before building an independent power base. Ichijōdani became their regional center later in the 15th century; its subsequent growth should not be assumed to have been complete in 1467.",
           "image_url": null,
           "detail_url": null,
           "alternate_spellings": [
             "Ichijodani"
           ],
           "createdAt": "2026-12-21T19:42:43.436Z",
-          "updatedAt": "2026-12-21T19:42:43.436Z",
+          "updatedAt": "2026-12-24T23:25:04.445Z",
           "node_id": "6c154b09-d224-4d8e-931e-e78708045046",
           "node": {
             "id": "6c154b09-d224-4d8e-931e-e78708045046",
@@ -60996,13 +60996,13 @@
             "name": "Ichijōdani",
             "lat": 35.9995,
             "long": 136.2956,
-            "description_long": "A valley settlement in Echizen Province that developed into the fortified residence town of the Asakura family. Its later prosperity should not be projected unchanged back to 1467.",
+            "description_long": "Ichijōdani was a valley settlement in Echizen Province that developed around the fortified residence of the Asakura family. Its protected setting and residential complex made it a regional political and cultural center.\n\nThe settlement's best-known period of prosperity belongs to the later 15th and 16th centuries. Its subsequent history and archaeological remains should not be projected unchanged onto every earlier stage of occupation.",
             "founded": null,
             "size": 2,
             "image_url": null,
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-21T19:42:43.328Z",
+            "updatedAt": "2026-12-24T23:25:01.492Z",
             "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
             "node_type": {
               "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
@@ -61412,13 +61412,13 @@
             "name": "Isawa",
             "lat": 35.66,
             "long": 138.63,
-            "description_long": "An old settlement in Kai Province associated with the Takeda before their move to Tsutsujigasaki. Coordinates indicate the approximate Isawa area.",
+            "description_long": "Isawa was an old settlement in Kai Province, east of the later center of Kōfu. The area was associated with the Takeda before their move to Tsutsujigasaki.\n\nIts political history included residences and local strongholds whose exact locations and dates need to be distinguished. The location shown represents the wider Isawa area rather than a verified individual residence.",
             "founded": null,
             "size": 1,
             "image_url": null,
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-21T19:42:43.328Z",
+            "updatedAt": "2026-12-24T23:25:03.537Z",
             "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
             "node_type": {
               "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
@@ -61666,14 +61666,14 @@
           "id": "3d600099-e5bf-44a6-b785-47969ba97f92",
           "slug": "kawarade-castle",
           "name": "Kawarade Castle",
-          "description_long": "A seat associated with the Toki shugo of Mino.",
+          "description_long": "Kawarade was associated with the Toki shugo of Mino and their provincial government. In 1467 the Toki's formal authority coexisted with the power of local retainers and deputies, making the residence part of a broader and contested regional hierarchy.",
           "image_url": null,
           "detail_url": null,
           "alternate_spellings": [
             "Kawate Castle"
           ],
           "createdAt": "2026-12-21T19:42:43.436Z",
-          "updatedAt": "2026-12-21T19:42:43.436Z",
+          "updatedAt": "2026-12-24T23:25:04.685Z",
           "node_id": "06384a8e-abeb-4dec-bfed-a827eb3dc616",
           "node": {
             "id": "06384a8e-abeb-4dec-bfed-a827eb3dc616",
@@ -61681,13 +61681,13 @@
             "name": "Kawarade Castle",
             "lat": 35.3958,
             "long": 136.7627,
-            "description_long": "A castle and shugo residence in Mino Province associated with the Toki family, near the Nagara River in present-day Gifu.",
+            "description_long": "Kawarade Castle was a fortified residence in Mino Province near the Nagara River, in the area of present-day Gifu. It was associated with the Toki, who held the office of shugo, or military governor, of Mino.\n\nThe residence formed part of a changing regional political landscape in which the Toki and their deputies competed for influence. The site should be distinguished from other Mino castles that became prominent later.",
             "founded": null,
             "size": 1,
             "image_url": null,
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-21T19:42:43.328Z",
+            "updatedAt": "2026-12-24T23:25:01.991Z",
             "node_type_id": "efe70105-49cf-4987-8655-75d37c00b0bd",
             "node_type": {
               "id": "efe70105-49cf-4987-8655-75d37c00b0bd",
@@ -61719,13 +61719,13 @@
             "name": "Sagiyama Castle",
             "lat": 35.4497,
             "long": 136.7509,
-            "description_long": "A hilltop castle in Mino Province associated with the Toki and, later, the Saitō.",
+            "description_long": "Sagiyama Castle was a hilltop fortification in Mino Province, in the area of present-day Gifu. Its elevated site was one of several castles associated with the province's medieval warrior families.\n\nThe castle is connected with the Toki and later the Saitō, whose rise changed the balance of power in Mino. Those later associations should not be assumed to describe every phase of its earlier history.",
             "founded": null,
             "size": 1,
             "image_url": null,
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-21T19:42:43.328Z",
+            "updatedAt": "2026-12-24T23:25:02.068Z",
             "node_type_id": "efe70105-49cf-4987-8655-75d37c00b0bd",
             "node_type": {
               "id": "efe70105-49cf-4987-8655-75d37c00b0bd",
@@ -62319,13 +62319,13 @@
             "name": "Konosumiyama Castle",
             "lat": 35.4877,
             "long": 134.8728,
-            "description_long": "A mountain castle in Tajima Province associated with the Yamana family and their regional government.",
+            "description_long": "Konosumiyama Castle was a mountain fortification in Tajima Province, on the Sea of Japan side of western Honshū. Its site formed part of the region's network of castles and routes.\n\nThe castle is associated with the Yamana family and their administration of Tajima. Its role belonged to a network of regional power rather than the family's residences in the capital.",
             "founded": null,
             "size": 1,
             "image_url": null,
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-21T19:42:43.328Z",
+            "updatedAt": "2026-12-24T23:25:02.245Z",
             "node_type_id": "efe70105-49cf-4987-8655-75d37c00b0bd",
             "node_type": {
               "id": "efe70105-49cf-4987-8655-75d37c00b0bd",
@@ -62355,13 +62355,13 @@
             "name": "Takeda Castle",
             "lat": 35.3,
             "long": 134.8289,
-            "description_long": "A mountain castle in Tajima Province. Its prominent surviving stone walls date from later rebuilding and should not be taken as its 1467 appearance.",
+            "description_long": "Takeda Castle stands on a mountain in Tajima Province, commanding views across the surrounding valleys. It is associated with the regional authority of the Yamana, not the unrelated Takeda house of Kai.\n\nThe dramatic stone walls visible today belong to later rebuilding of the fortification. They should not be assumed to reproduce the appearance of the earlier medieval castle.",
             "founded": "15th century",
             "size": 1,
             "image_url": null,
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-21T19:42:43.328Z",
+            "updatedAt": "2026-12-24T23:25:02.328Z",
             "node_type_id": "efe70105-49cf-4987-8655-75d37c00b0bd",
             "node_type": {
               "id": "efe70105-49cf-4987-8655-75d37c00b0bd",
@@ -62393,13 +62393,13 @@
             "name": "Fuse Tenjinyama Castle",
             "lat": 35.5097,
             "long": 134.1765,
-            "description_long": "A castle site near Lake Koyama in Inaba Province, associated with the Yamana of Inaba.",
+            "description_long": "Fuse Tenjinyama Castle was a fortification near Lake Koyama in Inaba Province. Its location lay in the coastal region of present-day Tottori.\n\nThe site is associated with the Yamana of Inaba, one of the family's regional lines. Its detailed phases of construction and occupation require further verification.",
             "founded": null,
             "size": 1,
             "image_url": null,
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-21T19:42:43.328Z",
+            "updatedAt": "2026-12-24T23:25:02.397Z",
             "node_type_id": "efe70105-49cf-4987-8655-75d37c00b0bd",
             "node_type": {
               "id": "efe70105-49cf-4987-8655-75d37c00b0bd",
@@ -62431,13 +62431,13 @@
             "name": "Ueshi Castle",
             "lat": 35.4373,
             "long": 133.8985,
-            "description_long": "A mountain castle in Hōki Province, also written Ueshi or Ueishi and known in Japanese as Ueshi-jō.",
+            "description_long": "Ueshi Castle was a mountain fortification in Hōki Province, in western Honshū. Its name is also rendered Ueishi or Ueshi-jō.\n\nThe castle is associated with regional Yamana authority in Hōki. The precise chronology of its early occupation requires further verification.",
             "founded": null,
             "size": 1,
             "image_url": null,
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-21T19:42:43.328Z",
+            "updatedAt": "2026-12-24T23:25:02.469Z",
             "node_type_id": "efe70105-49cf-4987-8655-75d37c00b0bd",
             "node_type": {
               "id": "efe70105-49cf-4987-8655-75d37c00b0bd",
