@@ -50,8 +50,9 @@ The map currently supports:
   selection; selecting a context centers the map and loads its initial view.
   A collapsible panel shows the context's description, time range, and
   timeline of views and their available timeframes, followed by the selected
-  view's name and description. Selecting a timeline entry loads that view
-  without moving the map; views without an index appear last.
+  view's name and description. The timeline scrolls horizontally when its
+  labels need more room. Selecting a timeline entry loads that view without
+  moving the map; views without an index appear last.
   Until a context is selected, the map displays the bundled historical
   overlays and cities.
 - A loading overlay appears while server API requests are loading.

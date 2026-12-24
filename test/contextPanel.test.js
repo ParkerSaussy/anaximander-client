@@ -21,13 +21,13 @@ test('shows the selected view name and description below the timeline', async (t
   }))
 
   const first = render('one')
-  assert.match(first, /<\/ol><section[^>]*><h3[^>]*>First view<\/h3><p[^>]*>First description<\/p><\/section>/)
+  assert.match(first, /<\/ol><\/div><section[^>]*><h3[^>]*>First view<\/h3><p[^>]*>First description<\/p><\/section>/)
   assert.doesNotMatch(first, /Second description/)
 
   const second = render('two')
-  assert.match(second, /<\/ol><section[^>]*><h3[^>]*>Second view<\/h3><p[^>]*>Second description<\/p><\/section>/)
+  assert.match(second, /<\/ol><\/div><section[^>]*><h3[^>]*>Second view<\/h3><p[^>]*>Second description<\/p><\/section>/)
   assert.doesNotMatch(second, /First description/)
 
-  assert.match(render('three'), /<\/ol><section[^>]*><h3[^>]*>Third view<\/h3><\/section>/)
+  assert.match(render('three'), /<\/ol><\/div><section[^>]*><h3[^>]*>Third view<\/h3><\/section>/)
   assert.doesNotMatch(render(null), /aria-label="Selected view"/)
 })

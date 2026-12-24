@@ -41,25 +41,27 @@ function ContextPanel({ context, selectedViewId, onSelectView, hidden }) {
             {context.description_long && <p className="context-panel__description">{context.description_long}</p>}
             <h3 className="context-panel__timeline-heading">Timeline</h3>
             {views.length ? (
-              <ol className="context-panel__timeline">
-                {views.map((view, index) => (
-                  <li
-                    key={view.id}
-                    className={`context-panel__timeline-item${index % 2 === 0 ? ' context-panel__timeline-item--above' : ' context-panel__timeline-item--below'}`}
-                  >
-                    <button
-                      type="button"
-                      aria-label={view.name}
-                      aria-pressed={view.id === selectedViewId}
-                      onClick={() => onSelectView(view.id)}
+              <div className="context-panel__timeline-scroll" role="region" aria-label="View timeline" tabIndex={0}>
+                <ol className="context-panel__timeline">
+                  {views.map((view, index) => (
+                    <li
+                      key={view.id}
+                      className={`context-panel__timeline-item${index % 2 === 0 ? ' context-panel__timeline-item--above' : ' context-panel__timeline-item--below'}`}
                     >
-                      {view.timeframe && <span className="context-panel__view-timeframe">{view.timeframe}</span>}
-                      <span className="context-panel__timeline-marker" aria-hidden="true" />
-                      <span className="context-panel__timeline-name" aria-hidden="true">{view.name}</span>
-                    </button>
-                  </li>
-                ))}
-              </ol>
+                      <button
+                        type="button"
+                        aria-label={view.name}
+                        aria-pressed={view.id === selectedViewId}
+                        onClick={() => onSelectView(view.id)}
+                      >
+                        {view.timeframe && <span className="context-panel__view-timeframe">{view.timeframe}</span>}
+                        <span className="context-panel__timeline-marker" aria-hidden="true" />
+                        <span className="context-panel__timeline-name" aria-hidden="true">{view.name}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              </div>
             ) : <p className="context-panel__empty">No views available.</p>}
             {selectedView && (
               <section className="context-panel__selected-view" aria-label="Selected view">
