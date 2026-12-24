@@ -103,7 +103,7 @@ test('rejects invalid layer data and reports missing linked nodes', () => {
   assert.deepEqual(missing.withoutGeometry, ['X'])
 })
 
-test('preserves layer instance details and falls back to base layer details only when absent', () => {
+test('preserves base and instance descriptions separately and falls back to the base image when absent', () => {
   const base = { description_long: 'Base description', image_url: 'https://example.com/base.svg' }
   const { entities } = buildViewData({
     layer_instances: [
@@ -114,11 +114,11 @@ test('preserves layer instance details and falls back to base layer details only
     ],
     node_instances: [],
   })
-  assert.deepEqual(entities.map(({ description_long, image_url }) => ({ description_long, image_url })), [
-    { description_long: 'Instance description', image_url: 'https://example.com/instance.svg' },
-    { description_long: 'Base description', image_url: 'https://example.com/base.svg' },
-    { description_long: '', image_url: '' },
-    { description_long: '', image_url: null },
+  assert.deepEqual(entities.map(({ layerDescriptionLong, description_long, image_url }) => ({ layerDescriptionLong, description_long, image_url })), [
+    { layerDescriptionLong: 'Base description', description_long: 'Instance description', image_url: 'https://example.com/instance.svg' },
+    { layerDescriptionLong: 'Base description', description_long: '', image_url: 'https://example.com/base.svg' },
+    { layerDescriptionLong: 'Base description', description_long: '', image_url: '' },
+    { layerDescriptionLong: '', description_long: '', image_url: null },
   ])
 })
 

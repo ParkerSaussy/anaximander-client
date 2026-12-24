@@ -65,8 +65,10 @@ The map currently supports:
   "Scroll for more" cue when there is more text below. Selecting a timeline
   entry loads that view without moving the map; views without an index appear last.
   Selecting a layer replaces the panel content with its name, image centered
-  in a black frame, and independently scrolling long description. Instance
-  details override base layer details when provided. "Back to context" clears
+  in a black frame, and scrolling descriptions: the base layer's general
+  description first, then a thin grey divider and the instance's view-specific
+  description. If only one description is available, it appears without a
+  divider. Instance images override base layer images when provided. "Back to context" clears
   the layer selection and restores the context and timeline, smoothly returning
   to the camera saved before entering layer details, including its zoom and
   orientation. Switching between layers keeps that original return camera;

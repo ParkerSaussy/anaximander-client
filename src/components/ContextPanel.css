@@ -385,6 +385,12 @@
   scrollbar-color: var(--text) transparent;
 }
 
+.context-panel__description-divider {
+  margin: 16px 0;
+  border: 0;
+  border-top: 1px solid #aaa;
+}
+
 .context-panel__context-description[data-scroll-below='true']::after,
 .context-panel__view-description[data-scroll-below='true']::after,
 .context-panel__layer-description[data-scroll-below='true']::after {

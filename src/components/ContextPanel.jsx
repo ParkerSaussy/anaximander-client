@@ -41,7 +41,7 @@ function ContextPanel({ context, selectedViewId, selectedLayer, onClearLayer, on
     const viewDescription = view?.querySelector('.context-panel__view-description')
     const viewText = view?.querySelector('.context-panel__description')
     const layerDescription = content.querySelector('.context-panel__layer-description')
-    const layerText = layerDescription?.querySelector('.context-panel__description')
+    const layerText = layerDescription?.querySelector('.context-panel__layer-text')
     const layerImage = content.querySelector('.context-panel__layer-image')
     const scrollAreas = [contextDescription, viewDescription, layerDescription].filter(Boolean)
 
@@ -142,9 +142,19 @@ function ContextPanel({ context, selectedViewId, selectedLayer, onClearLayer, on
             {selectedLayer ? (
               <>
                 <LayerImage key={`${selectedLayer.id}:${selectedLayer.image_url}`} layer={selectedLayer} />
-                {selectedLayer.description_long && (
+                {(selectedLayer.layerDescriptionLong || selectedLayer.description_long) && (
                   <div key={selectedLayer.id} className="context-panel__layer-description" role="region" aria-label="Layer description" tabIndex={0}>
-                    <p className="context-panel__description">{selectedLayer.description_long}</p>
+                    <div className="context-panel__layer-text">
+                      {selectedLayer.layerDescriptionLong && (
+                        <p className="context-panel__description">{selectedLayer.layerDescriptionLong}</p>
+                      )}
+                      {selectedLayer.layerDescriptionLong && selectedLayer.description_long && (
+                        <hr className="context-panel__description-divider" />
+                      )}
+                      {selectedLayer.description_long && (
+                        <p className="context-panel__description">{selectedLayer.description_long}</p>
+                      )}
+                    </div>
                   </div>
                 )}
               </>

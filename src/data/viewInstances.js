@@ -90,7 +90,8 @@ export function buildViewData({ layer_instances: layers, node_instances: nodes }
     return {
       id: instance.id,
       name: instance.name,
-      description_long: instance.description_long ?? instance.layer?.description_long ?? '',
+      layerDescriptionLong: instance.layer?.description_long ?? '',
+      description_long: instance.description_long ?? '',
       image_url: instance.image_url ?? instance.layer?.image_url ?? null,
       nodeIds: instance.node_instance_ids,
       geojson,

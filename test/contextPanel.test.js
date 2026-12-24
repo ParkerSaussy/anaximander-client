@@ -34,22 +34,37 @@ test('shows the selected view name and description below the timeline', async (t
   assert.match(render('three'), /<\/ol><\/div><\/div><section[^>]*><h3[^>]*>Third view<\/h3><\/section>/)
   assert.doesNotMatch(render(null), /aria-label="Selected view"/)
 
-  const layer = { id: 'layer', name: 'Selected clan', image_url: 'https://example.com/clan.svg', description_long: 'Layer history\n\nMore history' }
+  const layer = {
+    id: 'layer', name: 'Selected clan', image_url: 'https://example.com/clan.svg',
+    layerDescriptionLong: 'General layer history', description_long: 'Instance history\n\nMore history',
+  }
   const details = renderToStaticMarkup(createElement(ContextPanel, {
     context, selectedViewId: 'one', selectedLayer: layer, onClearLayer() {},
   }))
   assert.match(details, /aria-label="Layer details"/)
   assert.match(details, /<span>Selected clan<\/span>/)
   assert.match(details, /class="context-panel__layer-image"><img[^>]*src="https:\/\/example.com\/clan.svg"[^>]*alt="Selected clan"/)
-  assert.match(details, /aria-label="Layer description" tabindex="0"><p class="context-panel__description">Layer history\n\nMore history<\/p>/)
+  assert.match(details, /aria-label="Layer description" tabindex="0"><div class="context-panel__layer-text"><p class="context-panel__description">General layer history<\/p><hr class="context-panel__description-divider"\/><p class="context-panel__description">Instance history\n\nMore history<\/p>/)
   assert.match(details, /Back to context/)
   assert.match(details, /class="context-panel__back"><svg[^>]*aria-hidden="true"[^>]*>.*<\/svg>Back to context<\/button>/)
   assert.doesNotMatch(details, /View timeline|Context description|First description|Selected view/)
   assert.ok(details.indexOf('context-panel__layer-image') < details.indexOf('aria-label="Layer description"'))
 
   const missingImage = renderToStaticMarkup(createElement(ContextPanel, {
-    context, selectedLayer: { ...layer, image_url: null, description_long: '' },
+    context, selectedLayer: { ...layer, image_url: null, layerDescriptionLong: '', description_long: '' },
   }))
   assert.match(missingImage, /No image available\./)
   assert.doesNotMatch(missingImage, /aria-label="Layer description"/)
+
+  for (const descriptions of [
+    { layerDescriptionLong: 'General only', description_long: null },
+    { layerDescriptionLong: null, description_long: 'Instance only' },
+  ]) {
+    const singleDescription = renderToStaticMarkup(createElement(ContextPanel, {
+      context, selectedLayer: { ...layer, ...descriptions },
+    }))
+    assert.match(singleDescription, /aria-label="Layer description"/)
+    assert.match(singleDescription, /General only|Instance only/)
+    assert.doesNotMatch(singleDescription, /context-panel__description-divider/)
+  }
 })
