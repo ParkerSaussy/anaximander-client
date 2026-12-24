@@ -1,9 +1,10 @@
 import { API } from './api.js'
+import { apiClient } from './apiClient.js'
 import { withLoading } from './loading.js'
 
 export function getContexts(signal) {
   return withLoading(async () => {
-    const response = await fetch(API.contextsUrl, { signal })
+    const response = await apiClient.request(API.contextsUrl, { signal })
     if (!response.ok) {
       throw new Error(`Contexts request failed: HTTP ${response.status}`)
     }

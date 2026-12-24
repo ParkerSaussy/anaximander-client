@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { isLoading, subscribeToLoading } from '../src/data/loading.js'
 import { getContexts } from '../src/data/contexts.js'
 import { getViewInstances } from '../src/data/viewInstances.js'
+import { apiClient } from '../src/data/apiClient.js'
 
 test('keeps loading until overlapping API requests and response bodies finish, including failures', async (t) => {
   const changes = []
@@ -13,7 +14,7 @@ test('keeps loading until overlapping API requests and response bodies finish, i
   const contextResponse = new Promise((resolve) => { resolveContexts = resolve })
   const viewResponse = new Promise((resolve, reject) => { rejectView = reject })
   const body = new Promise((resolve) => { resolveBody = resolve })
-  t.mock.method(globalThis, 'fetch', (url) => url.includes('/views/') ? viewResponse : contextResponse)
+  t.mock.method(apiClient, 'request', (url) => url.includes('/views/') ? viewResponse : contextResponse)
 
   const contexts = getContexts()
   const view = getViewInstances('context', 'view')

@@ -1,10 +1,11 @@
 import { API } from './api.js'
+import { apiClient } from './apiClient.js'
 import { withLoading } from './loading.js'
 import { isSettlementType } from './nodeTypes.js'
 
 export function getViewInstances(contextId, viewId, signal) {
   return withLoading(async () => {
-    const response = await fetch(API.viewInstances(contextId, viewId), { signal })
+    const response = await apiClient.request(API.viewInstances(contextId, viewId), { signal })
     if (!response.ok) {
       throw new Error(`View instances request failed: HTTP ${response.status}`)
     }

@@ -15,6 +15,14 @@
   background: #0a1f44;
 }
 
+.offline-status {
+  flex-shrink: 0;
+  padding: 6px 16px;
+  background: #fff3cd;
+  color: #664d03;
+  font-size: 12px;
+}
+
 .site-logo {
   display: inline-flex;
   align-items: center;

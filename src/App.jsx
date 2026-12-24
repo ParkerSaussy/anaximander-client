@@ -6,6 +6,7 @@ import ContextPanel from './components/ContextPanel'
 import LoadingSpinner from './components/LoadingSpinner'
 import { isLoading, subscribeToLoading } from './data/loading'
 import { prepareContext } from './data/viewInstances'
+import { apiClient } from './data/apiClient'
 import './App.css'
 
 // Computed once at module load (not during render) so oxlint's react
@@ -16,6 +17,7 @@ function App() {
   const [selection, setSelection] = useState({ context: null, viewId: null })
   const { context, viewId } = selection
   const loading = useSyncExternalStore(subscribeToLoading, isLoading)
+  const apiStatus = useSyncExternalStore(apiClient.subscribe, apiClient.getStatus)
 
   function selectContext(selected) {
     setSelection({ context: { ...selected }, viewId: prepareContext(selected).view?.id ?? null })
@@ -34,6 +36,11 @@ function App() {
         </a>
         <ContextSelector value={context?.id ?? ''} onChange={selectContext} />
       </header>
+      {apiStatus.snapshotExportedAt && (
+        <div className="offline-status" role="status" title={apiStatus.reason}>
+          Offline data snapshot: {apiStatus.snapshotExportedAt}. Reload to retry the live server.
+        </div>
+      )}
       <MapView context={context} viewId={viewId}>
         {(map, { isDrawMode, closeDrawMode }) => (
           <>

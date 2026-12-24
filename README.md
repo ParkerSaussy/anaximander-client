@@ -61,8 +61,10 @@ The map currently supports:
 [src/data/api.js](./src/data/api.js) exports an `API` registry containing the
 implemented server route URLs, including `nodeTypesUrl`, and a
 `viewInstances(contextId, viewId)` builder.
-Wrap new API requests with `withLoading` from `src/data/loading.js` so they
-participate in the shared loading overlay.
+Send API reads through `apiClient.request` from
+[src/data/apiClient.js](./src/data/apiClient.js), rather than calling `fetch`
+directly, to participate in offline routing. Wrap them with `withLoading` from
+`src/data/loading.js` so they participate in the shared loading overlay.
 The context selector fetches `API.contextsUrl` on startup. When a context is
 selected, the map jumps to its `center_lng`, `center_lat`, and optional `zoom`
 and fetches `API.viewInstances` for its unique view with index 1. Timeline
@@ -82,6 +84,36 @@ VITE_API_BASE_URL=https://example.com npm run build
 
 The server currently allows credential-free cross-origin requests from any
 origin. Use an HTTPS backend URL for a deployed HTTPS frontend.
+
+### Offline API data
+
+The app bundles a snapshot of every current backend route, including every
+context's views, layers, linked nodes, and node types. A local backend is **not**
+required: run `npm run dev` normally, even without internet.
+
+On launch, one shared `/health` check waits at most 1.5 seconds, then selects the
+live API or the bundled snapshot. If the browser already reports offline, it
+skips the network entirely. Live API reads have a three-second deadline, including
+response bodies. A network failure, timeout, or HTTP 5xx switches all subsequent
+reads to the snapshot for the rest of the page session; it does not retry the live
+server for each timeline selection. Canceled requests and HTTP 4xx responses do
+not trigger fallback. Missing views in the snapshot still return errors.
+
+A banner displays the snapshot's export timestamp, including when a local server
+is itself serving offline data. Reload the page to retry the live server.
+The snapshot can be older than live data; UUIDs are preserved rather than
+replaced with seed IDs.
+
+To refresh while online, run `npm run snapshot` from the adjacent
+`anaximander-server` checkout with its database configured. That read-only export
+updates the complete table snapshot in the server and
+[src/data/offline-snapshot.json](./src/data/offline-snapshot.json) here in the
+same run. Review both repositories' changes together. New backend endpoints must
+be added to the server's exporter before their reads can work offline.
+
+This supports offline **API data**, not a fully cached website or basemap.
+You still need the local Vite server (or a locally served build) to load the app,
+and externally hosted terrain tiles, fonts, and borders may be unavailable.
 
 ## Historical data
 

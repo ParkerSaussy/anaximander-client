@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { API } from '../src/data/api.js'
+import { apiClient } from '../src/data/apiClient.js'
 import { prepareNodeIcons } from '../src/data/nodeIconNames.js'
 import { buildViewData, getInitialView, getOrderedViews, getViewInstances, prepareContext, visibleViewNodes } from '../src/data/viewInstances.js'
 import { viewLayerStyle } from '../src/components/viewLayerStyle.js'
@@ -42,7 +43,7 @@ test('prepares context camera in longitude-latitude order and reports invalid fi
 test('fetches view instances for the selected context and view', async (t) => {
   const signal = new AbortController().signal
   const response = { layer_instances: [], node_instances: [] }
-  const fetchMock = t.mock.method(globalThis, 'fetch', async () => new Response(JSON.stringify(response)))
+  const fetchMock = t.mock.method(apiClient, 'request', async () => new Response(JSON.stringify(response)))
   assert.deepEqual(await getViewInstances('context', 'view', signal), response)
   assert.deepEqual(fetchMock.mock.calls[0].arguments, [API.viewInstances('context', 'view'), { signal }])
   fetchMock.mock.mockImplementation(async () => new Response(null, { status: 500 }))

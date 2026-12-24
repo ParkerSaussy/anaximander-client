@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { API } from '../src/data/api.js'
+import { apiClient } from '../src/data/apiClient.js'
 import { BUNDLED_SETTLEMENT_TYPE, getNodeTypes, nodeTypeFilter, UNCATEGORIZED_NODE_TYPE } from '../src/data/nodeTypes.js'
 
 const types = [
@@ -10,7 +11,7 @@ const types = [
 
 test('loads and validates node types from the API', async (t) => {
   const signal = new AbortController().signal
-  const fetchMock = t.mock.method(globalThis, 'fetch', async () => new Response(JSON.stringify({ node_types: types })))
+  const fetchMock = t.mock.method(apiClient, 'request', async () => new Response(JSON.stringify({ node_types: types })))
   assert.deepEqual(await getNodeTypes(signal), types)
   assert.deepEqual(fetchMock.mock.calls[0].arguments, [API.nodeTypesUrl, { signal }])
   fetchMock.mock.mockImplementation(async () => new Response(JSON.stringify({ node_types: [] })))

@@ -42,15 +42,20 @@ function ContextPanel({ context, selectedViewId, onSelectView, hidden }) {
             <h3 className="context-panel__timeline-heading">Timeline</h3>
             {views.length ? (
               <ol className="context-panel__timeline">
-                {views.map((view) => (
-                  <li key={view.id}>
+                {views.map((view, index) => (
+                  <li
+                    key={view.id}
+                    className={`context-panel__timeline-item${index % 2 === 0 ? ' context-panel__timeline-item--above' : ' context-panel__timeline-item--below'}`}
+                  >
                     <button
                       type="button"
+                      aria-label={view.name}
                       aria-pressed={view.id === selectedViewId}
                       onClick={() => onSelectView(view.id)}
                     >
-                      <span>{view.name}</span>
-                      {view.timeframe && <> <span className="context-panel__view-timeframe">{view.timeframe}</span></>}
+                      {view.timeframe && <span className="context-panel__view-timeframe">{view.timeframe}</span>}
+                      <span className="context-panel__timeline-marker" aria-hidden="true" />
+                      <span className="context-panel__timeline-name" aria-hidden="true">{view.name}</span>
                     </button>
                   </li>
                 ))}

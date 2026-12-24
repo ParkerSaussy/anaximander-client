@@ -1,4 +1,5 @@
 import { API } from './api.js'
+import { apiClient } from './apiClient.js'
 import { withLoading } from './loading.js'
 
 export const UNCATEGORIZED_NODE_TYPE = '__uncategorized__'
@@ -10,7 +11,7 @@ export function isSettlementType(type) {
 
 export function getNodeTypes(signal) {
   return withLoading(async () => {
-    const response = await fetch(API.nodeTypesUrl, { signal })
+    const response = await apiClient.request(API.nodeTypesUrl, { signal })
     if (!response.ok) throw new Error(`Node types request failed: HTTP ${response.status}`)
     const data = await response.json()
     const ids = new Set()

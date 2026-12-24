@@ -117,81 +117,152 @@
 }
 
 .context-panel__timeline {
-  margin: 0 0 0 6px;
-  padding: 0 0 0 16px;
-  border-left: 2px solid var(--border);
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  min-height: 52px;
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
 
-.context-panel__timeline li {
-  position: relative;
-  padding: 0 0 8px;
-}
-
-.context-panel__timeline li:last-child {
-  padding-bottom: 0;
-}
-
-.context-panel__timeline li::before {
+.context-panel__timeline::before {
   position: absolute;
-  top: 11px;
-  left: -22px;
+  top: 25px;
+  right: 8px;
+  left: 8px;
+  z-index: 0;
+  height: 2px;
+  background: var(--border);
+  content: '';
+}
+
+.context-panel__timeline-item {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+}
+
+.context-panel__timeline button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-h);
+  font: inherit;
+  cursor: pointer;
+}
+
+.context-panel__timeline-marker {
+  position: relative;
+  z-index: 1;
+  flex: none;
   box-sizing: border-box;
   width: 10px;
   height: 10px;
   border: 1.5px solid var(--text-h);
   border-radius: 50%;
   background: var(--bg);
-  content: '';
 }
 
-.context-panel__timeline li:has(> button[aria-pressed='true'])::before {
+.context-panel__timeline-item:has(button[aria-pressed='true']) .context-panel__timeline-marker {
   background: #0a1f44;
 }
 
-.context-panel__timeline li:hover::before,
-.context-panel__timeline li:focus-within::before {
+.context-panel__timeline-item:is(:hover, :focus-within) .context-panel__timeline-marker {
   box-shadow: 0 0 0 3px rgba(10, 31, 68, 0.25);
 }
 
-.context-panel__timeline button {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 2px 12px;
-  box-sizing: border-box;
-  width: 100%;
-  padding: 5px 10px;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  background: var(--bg);
-  color: var(--text-h);
-  font: inherit;
-  text-align: left;
-  overflow-wrap: anywhere;
-  cursor: pointer;
-}
-
 .context-panel__view-timeframe {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: max-content;
+  max-width: calc(200% - 8px);
+  transform: translateX(-50%);
+  overflow: hidden;
+  color: var(--text);
   font-size: 11px;
-  opacity: 0.75;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.context-panel__timeline button:not([aria-pressed='true']):is(:hover, :focus-visible) {
-  border-color: #0a1f44;
-  background: #e7eef9;
-  color: #0a1f44;
+.context-panel__timeline-item--below .context-panel__view-timeframe {
+  top: auto;
+  bottom: 0;
 }
 
-.context-panel__timeline button[aria-pressed='true'] {
-  border-color: #fff;
+.context-panel__timeline-item:first-child .context-panel__view-timeframe {
+  left: 0;
+  transform: none;
+}
+
+.context-panel__timeline-item:last-child .context-panel__view-timeframe {
+  right: 0;
+  left: auto;
+  transform: none;
+}
+
+.context-panel__timeline-name {
+  position: absolute;
+  bottom: calc(50% + 8px);
+  left: 50%;
+  z-index: 2;
+  width: max-content;
+  max-width: min(220px, 70vw);
+  padding: 4px 7px;
+  transform: translate(-50%, 3px);
+  border-radius: 3px;
   background: #0a1f44;
   color: #fff;
+  font-size: 11px;
+  line-height: 1.3;
+  text-align: center;
+  overflow-wrap: anywhere;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease, transform 0.12s ease;
 }
 
-.context-panel__timeline button[aria-pressed='true']:is(:hover, :focus-visible) {
-  background: #16396c;
+.context-panel__timeline button:is(:hover, :focus-visible) .context-panel__timeline-name {
+  transform: translate(-50%, 0);
+  visibility: visible;
+  opacity: 1;
+}
+
+.context-panel__timeline-item:first-child .context-panel__timeline-name {
+  left: 0;
+  transform: translateY(3px);
+}
+
+.context-panel__timeline-item:last-child .context-panel__timeline-name {
+  right: 0;
+  left: auto;
+  transform: translateY(3px);
+}
+
+.context-panel__timeline-item:first-child button:is(:hover, :focus-visible) .context-panel__timeline-name,
+.context-panel__timeline-item:last-child button:is(:hover, :focus-visible) .context-panel__timeline-name {
+  transform: translateY(0);
+}
+
+.context-panel__timeline button:focus-visible {
+  outline: 2px solid #0a1f44;
+  outline-offset: 2px;
+}
+
+.context-panel__timeline button:not([aria-pressed='true']):is(:hover, :focus-visible) .context-panel__timeline-marker {
+  background: #e7eef9;
 }
 
 .context-panel__empty {
@@ -205,7 +276,8 @@
   }
 
   .context-panel__toggle svg,
-  .context-panel__body {
+  .context-panel__body,
+  .context-panel__timeline-name {
     transition: none;
   }
 }

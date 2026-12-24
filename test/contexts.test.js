@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { API } from '../src/data/api.js'
+import { apiClient } from '../src/data/apiClient.js'
 import { getContexts } from '../src/data/contexts.js'
 
 test('loads contexts from the API and forwards the abort signal', async (t) => {
@@ -12,7 +13,7 @@ test('loads contexts from the API and forwards the abort signal', async (t) => {
     ] },
     { id: 'two', name: 'Second', description_long: null, views: [] },
   ]
-  const fetchMock = t.mock.method(globalThis, 'fetch', async () =>
+  const fetchMock = t.mock.method(apiClient, 'request', async () =>
     new Response(JSON.stringify({ contexts }), { status: 200 }),
   )
 
@@ -21,7 +22,7 @@ test('loads contexts from the API and forwards the abort signal', async (t) => {
 })
 
 test('accepts an empty context list and rejects unsuccessful or malformed responses', async (t) => {
-  const fetchMock = t.mock.method(globalThis, 'fetch', async () =>
+  const fetchMock = t.mock.method(apiClient, 'request', async () =>
     new Response(JSON.stringify({ contexts: [] }), { status: 200 }),
   )
   assert.deepEqual(await getContexts(), [])
