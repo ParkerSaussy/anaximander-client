@@ -84,7 +84,8 @@ test('renders only linked nodes and keeps shared nodes visible until all their l
   assert.deepEqual(data.features.map((feature) => feature.id), [0, 1])
   assert.deepEqual(data.features.map((feature) => feature.properties.node_instance_id), ['shared', 'other'])
   assert.deepEqual(data.features[0].geometry.coordinates, [135, 35])
-  assert.equal(data.features[1].properties.description, 'Base')
+  assert.equal(data.features[1].properties.nodeDescriptionLong, 'Base')
+  assert.equal(data.features[1].properties.description, '')
   assert.equal(data.features[0].properties.icon, 'castle')
   assert.equal(data.features[0].properties.node_type_slug, 'capital')
   assert.equal(data.features[1].properties.icon, '')
@@ -119,6 +120,30 @@ test('preserves base and instance descriptions separately and falls back to the 
     { layerDescriptionLong: 'Base description', description_long: '', image_url: 'https://example.com/base.svg' },
     { layerDescriptionLong: 'Base description', description_long: '', image_url: '' },
     { layerDescriptionLong: '', description_long: '', image_url: null },
+  ])
+})
+
+test('preserves node and instance descriptions separately, including absent descriptions', () => {
+  const descriptions = [
+    ['General history', 'View-specific history'],
+    ['General history', null],
+    [null, 'View-specific history'],
+    [undefined, undefined],
+    ['General history', ''],
+  ]
+  const { features } = buildViewData({
+    layer_instances: [{ id: 'layer', name: 'Layer', node_instance_ids: descriptions.map((_, i) => `node-${i}`) }],
+    node_instances: descriptions.map(([base, instance], i) => ({
+      id: `node-${i}`, name: `Node ${i}`, description_long: instance,
+      node: { lat: 1, long: 1, size: 2, description_long: base },
+    })),
+  })
+  assert.deepEqual(features.map(({ properties }) => [properties.nodeDescriptionLong, properties.description]), [
+    ['General history', 'View-specific history'],
+    ['General history', ''],
+    ['', 'View-specific history'],
+    ['', ''],
+    ['General history', ''],
   ])
 })
 

@@ -124,7 +124,8 @@ export function buildViewData({ layer_instances: layers, node_instances: nodes }
       properties: {
         node_instance_id: instance.id,
         name: instance.name,
-        description: instance.description_long ?? node.description_long ?? '',
+        nodeDescriptionLong: node.description_long ?? '',
+        description: instance.description_long ?? '',
         founded: node.founded ?? null,
         size: node.size,
         ...(isSettlementType(node.node_type)

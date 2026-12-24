@@ -48,7 +48,10 @@ The map currently supports:
   types independently, including uncategorized nodes; bundled cities count as
   settlements. All types start selected. Hovering a node shows its name and brightens its outline,
   widening the white highlight on non-capital nodes,
-  and clicking one opens its details. Settlement nodes use filled circle
+  and clicking one opens its details. Node details show the base node's
+  `description_long` first, followed by a thin grey divider and the instance's
+  `description_long`. If only one description is available, it appears without
+  a divider. Settlement nodes use filled circle
   markers in both the map and node menu;
   other context nodes use their type's Lucide icon, scaled nonlinearly from 24
   to 36 pixels for node sizes 1 to 5. Nodes have a minimum 24-pixel-wide

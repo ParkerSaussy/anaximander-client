@@ -106,10 +106,19 @@ export function enableCityInteractions(map, popup, hoverPopup, initiallyEnabled 
       founded.textContent = `Founded ${feature.properties.founded}`
       content.append(founded)
     }
-    const description = document.createElement('p')
-    description.className = 'city-popup__description'
-    description.textContent = feature.properties.description
-    content.append(description)
+    const { nodeDescriptionLong, description } = feature.properties
+    for (const [index, text] of [nodeDescriptionLong, description].entries()) {
+      if (!text) continue
+      if (index === 1 && nodeDescriptionLong) {
+        const divider = document.createElement('hr')
+        divider.className = 'city-popup__description-divider'
+        content.append(divider)
+      }
+      const paragraph = document.createElement('p')
+      paragraph.className = 'city-popup__description'
+      paragraph.textContent = text
+      content.append(paragraph)
+    }
     popup.setLngLat(coordinates).setDOMContent(content).addTo(map)
   }
 

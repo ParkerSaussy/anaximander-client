@@ -188,6 +188,47 @@ test('city interactions show a pointer and a closable popup, and stop when disab
   assert.deepEqual(handlers, {})
 })
 
+test('node details show base history before instance history with a divider only when both exist', () => {
+  const handlers = {}
+  const map = {
+    getCanvas: () => ({ style: {}, ownerDocument: document }),
+    on: (event, layer, handler) => { handlers[handler ? `${event}:${layer}` : event] = handler ?? layer },
+  }
+  const popup = {
+    isOpen: () => false,
+    setLngLat() { return this },
+    setDOMContent(content) { this.content = content; return this },
+    addTo() { return this },
+  }
+  enableCityInteractions(map, popup, createHoverPopup())
+  const base = 'General <history>.\n\nAnother paragraph.'
+  const instance = 'View-specific history.'
+  for (const [nodeDescriptionLong, description, expected] of [
+    [base, instance, [base, 'divider', instance]],
+    [base, '', [base]],
+    [null, instance, [instance]],
+    [undefined, undefined, []],
+    [base, base, [base, 'divider', base]],
+  ]) {
+    handlers['click:city-hit-targets']({
+      features: [{
+        id: 0, geometry: { coordinates: [0, 0] },
+        properties: { name: 'Node', nodeDescriptionLong, description },
+      }],
+      lngLat: { lng: 0 },
+    })
+    assert.deepEqual(popup.content.children.slice(1).map((element) => {
+      if (element.tag === 'hr') {
+        assert.equal(element.className, 'city-popup__description-divider')
+        return 'divider'
+      }
+      assert.equal(element.tag, 'p')
+      assert.equal(element.className, 'city-popup__description')
+      return element.textContent
+    }), expected)
+  }
+})
+
 test('overlapping hit targets select the closest node in the visible world copy', () => {
   const handlers = {}
   const map = {

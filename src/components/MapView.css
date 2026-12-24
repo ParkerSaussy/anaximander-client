@@ -42,6 +42,12 @@
   white-space: pre-line;
 }
 
+.city-popup__description-divider {
+  margin: 12px 0;
+  border: 0;
+  border-top: 1px solid #ccc;
+}
+
 .node-hover-popup {
   pointer-events: none;
   animation: node-hover-fade-in 0.15s ease-out;
