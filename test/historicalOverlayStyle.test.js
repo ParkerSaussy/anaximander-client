@@ -111,3 +111,37 @@ test('suppresses and restores layer hover when entering and leaving a visible no
   assert.deepEqual(changes[16], ['historical-one-fill', 'fill-opacity', 0.62])
   hover.remove()
 })
+
+test('focuses the topmost clicked layer unless a node or draw mode takes precedence', () => {
+  const handlers = {}
+  const calls = []
+  let features = []
+  const map = {
+    on: (event, handler) => { handlers[event] = handler },
+    off: (event) => { delete handlers[event] },
+    getCanvas: () => ({ style: {}, addEventListener() {}, removeEventListener() {} }),
+    getLayer: () => true,
+    queryRenderedFeatures: (_point, { layers }) => features.filter((feature) => layers.includes(feature.layer.id)),
+    setPaintProperty() {},
+  }
+  const one = { id: 'one', style: {} }
+  const two = { id: 'two', style: {} }
+  const hover = enableHistoricalHover(map, [one, two], true, (...args) => calls.push(args))
+  const event = { point: [10, 20], lngLat: { lng: 135, lat: 35 } }
+  features = [{ layer: { id: 'historical-two-line' } }, { layer: { id: 'historical-one-fill' } }]
+  handlers.click(event)
+  assert.deepEqual(calls, [[two, event]])
+  features.push({ layer: { id: CITY_INTERACTION_LAYER_ID } })
+  handlers.click(event)
+  assert.equal(calls.length, 1)
+  features.pop()
+  hover.setEnabled(false)
+  handlers.click(event)
+  assert.equal(calls.length, 1)
+  hover.setEnabled(true)
+  features = []
+  handlers.click(event)
+  assert.equal(calls.length, 1)
+  hover.remove()
+  assert.equal(handlers.click, undefined)
+})

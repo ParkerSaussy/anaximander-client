@@ -15,6 +15,7 @@ import { NodeTypeMenuControl } from './nodeTypeMenuControl'
 import { DrawModeControl } from './DrawModeControl'
 import { CITY_INTERACTION_LAYER_ID, enableCityInteractions } from './cityInteractions'
 import { enableHistoricalHover, historicalLayerIds } from './historicalOverlayStyle'
+import { focusLayer } from './layerFocus'
 import { installBundledMapData } from './bundledMapData'
 import { registerNodeIcons } from './nodeIcons'
 import { viewLayerStyle } from './viewLayerStyle'
@@ -285,6 +286,8 @@ function MapView({
   const drawControlRef = useRef(null)
   const cityInteractionsRef = useRef(null)
   const historicalHoverRef = useRef(null)
+  const previousLayerCameraRef = useRef(null)
+  const overlayRef = useRef(null)
   const isDrawingRef = useRef(false)
   const [map, setMap] = useState(null)
   const [isDrawMode, setIsDrawMode] = useState(false)
@@ -432,6 +435,7 @@ function MapView({
   }, [map, setup])
 
   useEffect(() => {
+    previousLayerCameraRef.current = null
     if (!map || !context) return
 
     const controller = new AbortController()
@@ -490,7 +494,18 @@ function MapView({
               updateNodes,
             )
             map.addControl(control, 'top-right')
-            hover = enableHistoricalHover(map, data.entities.filter((entity) => entity.geojson), !isDrawingRef.current)
+            hover = enableHistoricalHover(map, data.entities.filter((entity) => entity.geojson), !isDrawingRef.current,
+              (entity, event) => {
+                try {
+                  const panel = overlayRef.current?.querySelector('.context-panel')
+                  const camera = focusLayer(map, entity, panel, event.lngLat.lng)
+                  previousLayerCameraRef.current = { ...camera, contextId: context.id, viewId, layerId: entity.id }
+                  setViewStatus({ context, viewId, message: warnings.join(' ') })
+                } catch (error) {
+                  console.error(`Unable to focus layer ${entity.name}:`, error)
+                  setViewStatus({ context, viewId, message: [...warnings, `Unable to focus ${entity.name}: ${error.message}`].join(' ') })
+                }
+              })
             historicalHoverRef.current = hover
           }
           if (data.unavailable.length) {
@@ -531,7 +546,7 @@ function MapView({
   return (
     <div className="map-view">
       <div ref={containerRef} className="map-view__canvas" />
-      <div className="map-view__overlay">
+      <div ref={overlayRef} className="map-view__overlay">
         {statusMessage && (
           <div className="map-view__status" role="status">{statusMessage}</div>
         )}

@@ -33,7 +33,12 @@ The map currently supports:
   The "Historical Layers" menu toggles each layer and its
   associated nodes; nodes shared with another visible layer remain visible.
   Hovering a layer highlights its fill and boundary, except while hovering a
-  node, when only the node is highlighted. The node menu filters
+  node, when only the node is highlighted. Clicking a layer in a selected view
+  smoothly fits its full boundary into the unobstructed map area and remembers
+  the previous camera for a future return action. The focused map is top-down;
+  its previous pitch and roll are saved along with its center, zoom, and bearing.
+  On narrow screens, the context panel may need to be collapsed to leave enough
+  room. The node menu filters
   types independently, including uncategorized nodes; bundled cities count as
   settlements. All types start selected. Hovering a node shows its name and brightens its outline,
   widening the white highlight on non-capital nodes,

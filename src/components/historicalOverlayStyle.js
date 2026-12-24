@@ -117,12 +117,14 @@ const HOVER_LINE_COLOR = '#000000'
  * the cursor to a pointer to signal it's clickable. Nodes take precedence
  * over layers when their interaction targets overlap.
  */
-export function enableHistoricalHover(map, entities, initiallyEnabled = true) {
+export function enableHistoricalHover(map, entities, initiallyEnabled = true, onLayerClick) {
   const canvas = map.getCanvas()
   const overlays = new Map(entities.map((entity) => {
     const [fill, line] = historicalLayerIds(entity.id)
-    return [fill, { fill, line, style: entity.style }]
+    return [fill, { fill, line, style: entity.style, entity }]
   }))
+  const clickTargets = new Map([...overlays.values()].flatMap((overlay) =>
+    [[overlay.fill, overlay.entity], [overlay.line, overlay.entity]]))
   let hovered = null
   let enabled = initiallyEnabled
 
@@ -159,9 +161,20 @@ export function enableHistoricalHover(map, entities, initiallyEnabled = true) {
     if (overNode) canvas.style.cursor = 'pointer'
   }
 
+  function onClick(event) {
+    if (!enabled) return
+    const layers = [...clickTargets.keys()].filter((id) => map.getLayer(id))
+    if (map.getLayer(CITY_INTERACTION_LAYER_ID)) layers.push(CITY_INTERACTION_LAYER_ID)
+    const features = layers.length ? map.queryRenderedFeatures(event.point, { layers }) : []
+    if (features.some((feature) => feature.layer.id === CITY_INTERACTION_LAYER_ID)) return
+    const entity = features[0] && clickTargets.get(features[0].layer.id)
+    if (entity) onLayerClick(entity, event)
+  }
+
   const clear = () => setHovered(null)
   map.on('mousemove', onMouseMove)
   map.on('movestart', clear)
+  if (onLayerClick) map.on('click', onClick)
   canvas.addEventListener('mouseleave', clear)
 
   return {
@@ -173,6 +186,7 @@ export function enableHistoricalHover(map, entities, initiallyEnabled = true) {
       clear()
       map.off('mousemove', onMouseMove)
       map.off('movestart', clear)
+      if (onLayerClick) map.off('click', onClick)
       canvas.removeEventListener('mouseleave', clear)
     },
   }
