@@ -73,6 +73,7 @@ test('renders only linked nodes and keeps shared nodes visible until all their l
   assert.equal(layerStyle.source.data, geometry)
   assert.deepEqual(layerStyle.layers.map((layer) => layer.id), ['historical-a-fill', 'historical-a-line', 'historical-a-label'])
   assert.equal(layerStyle.layers[0].paint['fill-color'], '#123456')
+  assert.equal(layerStyle.layers[1].paint['line-opacity'], 0.8)
   assert.equal(layerStyle.layers[2].layout['text-field'], 'A')
   for (const [entity, color] of [[data.entities[0], '#123456'], [data.entities[1], '#abcdef']]) {
     const [fill, line, label] = viewLayerStyle(entity).layers

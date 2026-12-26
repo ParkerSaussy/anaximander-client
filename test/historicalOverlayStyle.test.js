@@ -33,7 +33,7 @@ test('highlights only the topmost hovered entity without changing labels and res
     [`historical-${id}-fill`, 'fill-opacity', 0.5],
     [`historical-${id}-line`, 'line-width', 2],
     [`historical-${id}-line`, 'line-color', lineColor],
-    [`historical-${id}-line`, 'line-opacity', 0.6],
+    [`historical-${id}-line`, 'line-opacity', 0.8],
   ]
   const hover = enableHistoricalHover(map, [entity('one', '#111111'), entity('two', '#222222')])
 
@@ -172,13 +172,13 @@ test('keeps selection highlighted through hover, nodes, movement, and disabled i
     assert.equal(paint.get(`historical-${id}-fill:fill-opacity`), highlighted ? 0.62 : 0.5)
     assert.equal(paint.get(`historical-${id}-line:line-width`), highlighted ? 2.6 : 2)
     assert.equal(paint.get(`historical-${id}-line:line-color`), highlighted ? '#000000' : '#123456')
-    assert.equal(paint.get(`historical-${id}-line:line-opacity`), highlighted ? 1 : 0.6)
+    assert.equal(paint.get(`historical-${id}-line:line-opacity`), highlighted ? 1 : 0.8)
   }
   const assertMuted = (id) => {
     assert.equal(paint.get(`historical-${id}-fill:fill-opacity`), 0.15)
     assert.equal(paint.get(`historical-${id}-line:line-width`), 2)
     assert.equal(paint.get(`historical-${id}-line:line-color`), '#123456')
-    assert.equal(paint.get(`historical-${id}-line:line-opacity`), 0.18)
+    assert.equal(paint.get(`historical-${id}-line:line-opacity`), 0.24)
     assert.equal(paint.get(`historical-${id}-label:text-opacity`), 0.45)
   }
   const move = (...ids) => {

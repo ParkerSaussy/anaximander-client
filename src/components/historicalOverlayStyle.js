@@ -16,7 +16,7 @@ export function historicalLayerIds(entityId) {
 // Borders are dimmed at rest and brought to full opacity on hover (see
 // enableHistoricalHover below), so the currently-hovered entity's outline
 // reads clearly against the others.
-const BASE_LINE_OPACITY = 0.6
+export const BASE_LINE_OPACITY = 0.8
 const HOVERED_LINE_OPACITY = 1
 
 /**

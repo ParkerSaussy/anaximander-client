@@ -31,6 +31,7 @@ test('installs and removes bundled overlays and independently identifiable citie
   assert.equal(sources.get('historical-legacy').data, '/legacy.geojson')
   assert.match(sources.get('historical-legacy').attribution, /Source/)
   assert.equal(layers.get('historical-legacy-fill').layout.visibility, 'none')
+  assert.equal(layers.get('historical-legacy-line').paint['line-opacity'], 0.8)
   assert.deepEqual(cityData.features.map((feature) => feature.id), [0, 1])
   assert.equal(cityData.features[0].properties.node_type_id, BUNDLED_SETTLEMENT_TYPE)
   assert.deepEqual(cityData.features[0].geometry.coordinates, [2, 1])

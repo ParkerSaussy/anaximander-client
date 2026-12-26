@@ -1,4 +1,4 @@
-import { historicalLayerIds } from './historicalOverlayStyle.js'
+import { BASE_LINE_OPACITY, historicalLayerIds } from './historicalOverlayStyle.js'
 
 export function viewLayerStyle(entity) {
   const [fillId, lineId, labelId] = historicalLayerIds(entity.id)
@@ -25,7 +25,7 @@ export function viewLayerStyle(entity) {
       },
       {
         id: lineId, type: 'line', source: sourceId,
-        paint: { 'line-color': entity.style.lineColor, 'line-width': entity.style.lineWidth, 'line-opacity': 0.6 },
+        paint: { 'line-color': entity.style.lineColor, 'line-width': entity.style.lineWidth, 'line-opacity': BASE_LINE_OPACITY },
       },
       {
         id: labelId, type: 'symbol', source: sourceId,
