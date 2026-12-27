@@ -372,7 +372,7 @@ function MapView({
           closeOnClick: false,
           offset: 12,
           className: 'city-popup',
-          maxWidth: 'min(300px, calc(100vw - 32px))',
+          maxWidth: 'min(360px, calc(100vw - 32px))',
         })
         const hoverPopup = new Popup({
           closeButton: false,
