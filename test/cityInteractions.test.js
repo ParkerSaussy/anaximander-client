@@ -141,6 +141,11 @@ test('city interactions show a pointer and a closable popup, and stop when disab
   assert.equal(popup.content.children[2].textContent, 'A <historic> city.\n\nA second paragraph.')
   assert.equal(popup.map, map)
 
+  interactions.closeDetails()
+  assert.equal(popup.isOpen(), false)
+  handlers['click:city-hit-targets'](romeClick)
+  assert.equal(popup.isOpen(), true)
+
   handlers['click:city-hit-targets'](romeClick)
   assert.equal(popup.isOpen(), false)
   handlers['click:city-hit-targets'](romeClick)
@@ -175,7 +180,7 @@ test('city interactions show a pointer and a closable popup, and stop when disab
   assert.equal(canvas.style.cursor, '')
   assert.equal(hoverPopup.open, false)
   assert.deepEqual(states.at(-1), [0, false])
-  assert.equal(popup.removed, 4)
+  assert.equal(popup.removed, 5)
   handlers['mousemove:city-hit-targets'](hoverRome)
   handlers['click:city-hit-targets']({ features: [] })
   assert.equal(canvas.style.cursor, '')
@@ -190,7 +195,7 @@ test('city interactions show a pointer and a closable popup, and stop when disab
   assert.equal(canvas.style.cursor, '')
   assert.equal(hoverPopup.open, false)
   assert.deepEqual(states.at(-1), [0, false])
-  assert.equal(popup.removed, 5)
+  assert.equal(popup.removed, 6)
   assert.deepEqual(handlers, {})
 })
 

@@ -210,6 +210,10 @@ export function enableCityInteractions(map, popup, hoverPopup, initiallyEnabled 
   map.on('movestart', clearPointer)
 
   return {
+    closeDetails() {
+      popup.remove()
+      selectedCityId = null
+    },
     setEnabled(value) {
       enabled = value
       if (!enabled) {

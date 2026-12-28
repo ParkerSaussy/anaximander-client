@@ -514,6 +514,7 @@ function MapView({
                 try {
                   const panel = overlayRef.current?.querySelector('.context-panel')
                   const camera = focusLayer(map, entity, panel, event.lngLat.lng)
+                  cityInteractionsRef.current?.closeDetails()
                   previousLayerCameraRef.current = {
                     ...(previousLayerCameraRef.current ?? camera),
                     contextId: context.id,

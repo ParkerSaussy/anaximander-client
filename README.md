@@ -36,7 +36,8 @@ The map currently supports:
   Hovering a layer highlights its fill and boundary, except while hovering a
   node, when only the node is highlighted. Clicking a layer in a selected view
   smoothly fits its full boundary into the unobstructed map area and remembers
-  the original camera for returning to context. The selected layer keeps its
+  the original camera for returning to context. Entering layer details closes
+  any open node detail popup. The selected layer keeps its
   highlighted fill and black outline even when the pointer moves elsewhere.
   Other historical layers have their fills and borders muted to 30% of normal
   opacity and their labels dimmed, including while hovered. Clearing selection
