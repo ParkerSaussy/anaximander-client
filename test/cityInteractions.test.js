@@ -11,6 +11,8 @@ const document = {
       addEventListener(event, handler) { this.listeners[event] = handler },
       setAttribute(name, value) { this[name] = value },
       replaceWith(element) { this.replacement = element },
+      replaceChildren(...nodes) { this.children = nodes },
+      remove() { this.removed = true },
     }
   },
 }
@@ -240,7 +242,7 @@ test('node details show base history before instance history with a divider only
   }
 })
 
-test('node popup images appear before details and report loading failures', (t) => {
+test('node popup reserves an image frame below the title and handles loading and failure', (t) => {
   const handlers = {}
   const map = {
     getCanvas: () => ({ style: {}, ownerDocument: document }),
@@ -258,18 +260,37 @@ test('node popup images appear before details and report loading failures', (t) 
     lngLat: { lng: 0 },
   })
   activate('/node.jpg')
-  const [image, title, description] = popup.content.children
+  const [title, frame, description] = popup.content.children
+  const [loading, image] = frame.children
+  assert.equal(title.tag, 'strong')
+  assert.equal(frame.className, 'city-popup__image-frame')
+  assert.equal(frame['aria-busy'], 'true')
+  assert.equal(loading.role, 'status')
+  assert.equal(loading['aria-label'], 'Loading node image')
+  assert.equal(loading.children[0].className, 'loading-spinner__ring')
   assert.equal(image.tag, 'img')
   assert.equal(image.src, '/node.jpg')
   assert.equal(image.alt, 'Node')
   assert.equal(image.className, 'city-popup__image')
   assert.equal(title.textContent, 'Node')
   assert.equal(description.textContent, 'History')
+  assert.equal(image.hidden, true)
+  image.listeners.load()
+  assert.equal(image.hidden, false)
+  assert.equal(loading.removed, true)
+  assert.equal(frame['aria-busy'], 'false')
+  assert.equal(popup.content.children[1], frame)
+
+  activate('/broken.jpg')
+  const failedFrame = popup.content.children[1]
+  const failedImage = failedFrame.children[1]
   const error = t.mock.method(console, 'error', () => {})
-  image.listeners.error()
+  failedImage.listeners.error()
   assert.equal(error.mock.calls.length, 1)
-  assert.equal(image.replacement.textContent, 'Unable to load node image.')
-  assert.equal(image.replacement.role, 'status')
+  assert.equal(failedFrame.children.length, 1)
+  assert.equal(failedFrame.children[0].textContent, 'Unable to load node image.')
+  assert.equal(failedFrame.children[0].role, 'status')
+  assert.equal(failedFrame['aria-busy'], 'false')
   activate(null)
   assert.deepEqual(popup.content.children.map(({ tag }) => tag), ['strong', 'p'])
 })

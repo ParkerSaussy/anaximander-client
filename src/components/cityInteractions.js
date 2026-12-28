@@ -96,24 +96,43 @@ export function enableCityInteractions(map, popup, hoverPopup, initiallyEnabled 
     const coordinates = coordinatesForLongitude(feature, lng)
     const document = canvas.ownerDocument
     const content = document.createElement('div')
+    const title = document.createElement('strong')
+    title.className = 'city-popup__title'
+    title.textContent = feature.properties.name
+    content.append(title)
     if (feature.properties.image_url) {
+      const frame = document.createElement('div')
+      frame.className = 'city-popup__image-frame'
+      frame.setAttribute('aria-busy', 'true')
+      const loading = document.createElement('span')
+      loading.className = 'city-popup__image-loading'
+      loading.setAttribute('role', 'status')
+      loading.setAttribute('aria-label', 'Loading node image')
+      const spinner = document.createElement('span')
+      spinner.className = 'loading-spinner__ring'
+      spinner.setAttribute('aria-hidden', 'true')
+      loading.append(spinner)
       const image = document.createElement('img')
       image.className = 'city-popup__image'
       image.alt = feature.properties.name
+      image.hidden = true
+      image.addEventListener('load', () => {
+        loading.remove()
+        image.hidden = false
+        frame.setAttribute('aria-busy', 'false')
+      }, { once: true })
       image.addEventListener('error', () => {
         console.error(`Unable to load image for ${feature.properties.name}:`, feature.properties.image_url)
         const message = document.createElement('p')
         message.textContent = 'Unable to load node image.'
         message.setAttribute('role', 'status')
-        image.replaceWith(message)
+        frame.replaceChildren(message)
+        frame.setAttribute('aria-busy', 'false')
       }, { once: true })
+      frame.append(loading, image)
       image.src = feature.properties.image_url
-      content.append(image)
+      content.append(frame)
     }
-    const title = document.createElement('strong')
-    title.className = 'city-popup__title'
-    title.textContent = feature.properties.name
-    content.append(title)
     if (feature.properties.founded != null) {
       const founded = document.createElement('p')
       founded.className = 'city-popup__founded'
