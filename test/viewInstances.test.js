@@ -148,6 +148,18 @@ test('preserves node and instance descriptions separately, including absent desc
   ])
 })
 
+test('node images prefer the instance and fall back to the base node', () => {
+  const { features } = buildViewData({
+    layer_instances: [{ id: 'layer', name: 'Layer', node_instance_ids: ['override', 'base', 'missing'] }],
+    node_instances: [
+      { id: 'override', name: 'Override', image_url: '/instance.jpg', node: { lat: 1, long: 1, size: 2, image_url: '/base.jpg' } },
+      { id: 'base', name: 'Base', image_url: null, node: { lat: 1, long: 1, size: 2, image_url: '/base.jpg' } },
+      { id: 'missing', name: 'Missing', node: { lat: 1, long: 1, size: 2 } },
+    ],
+  })
+  assert.deepEqual(features.map(({ properties }) => properties.image_url), ['/instance.jpg', '/base.jpg', null])
+})
+
 test('uses circles for settlements and preserves icons for other node types', () => {
   const data = buildViewData({
     layer_instances: [{ id: 'layer', name: 'Layer', node_instance_ids: ['capital', 'town', 'fort', 'battle'] }],

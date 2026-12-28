@@ -96,6 +96,20 @@ export function enableCityInteractions(map, popup, hoverPopup, initiallyEnabled 
     const coordinates = coordinatesForLongitude(feature, lng)
     const document = canvas.ownerDocument
     const content = document.createElement('div')
+    if (feature.properties.image_url) {
+      const image = document.createElement('img')
+      image.className = 'city-popup__image'
+      image.alt = feature.properties.name
+      image.addEventListener('error', () => {
+        console.error(`Unable to load image for ${feature.properties.name}:`, feature.properties.image_url)
+        const message = document.createElement('p')
+        message.textContent = 'Unable to load node image.'
+        message.setAttribute('role', 'status')
+        image.replaceWith(message)
+      }, { once: true })
+      image.src = feature.properties.image_url
+      content.append(image)
+    }
     const title = document.createElement('strong')
     title.className = 'city-popup__title'
     title.textContent = feature.properties.name

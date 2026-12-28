@@ -48,7 +48,10 @@ The map currently supports:
   types independently, including uncategorized nodes; bundled cities count as
   settlements. All types start selected. Hovering a node shows its name and brightens its outline,
   widening the white highlight on non-capital nodes,
-  and clicking one opens its details. Node details show the base node's
+  and clicking one opens its details. When available, an image appears above
+  the details at the popup's content width with its aspect ratio preserved.
+  Instance images override base node images; failed images show an error message.
+  Node details show the base node's
   `description_long` first, followed by a thin grey divider and the instance's
   `description_long`. If only one description is available, it appears without
   a divider. Settlement nodes use filled circle

@@ -27,6 +27,13 @@
   overflow-wrap: anywhere;
 }
 
+.city-popup__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto 8px;
+}
+
 .city-popup__title {
   display: block;
   margin-bottom: 4px;

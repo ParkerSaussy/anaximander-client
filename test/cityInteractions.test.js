@@ -5,7 +5,13 @@ import { enableCityInteractions } from '../src/components/cityInteractions.js'
 const document = {
   defaultView: { matchMedia: () => ({ matches: true }) },
   createElement(tag) {
-    return { tag, children: [], append(...nodes) { this.children.push(...nodes) } }
+    return {
+      tag, children: [], listeners: {},
+      append(...nodes) { this.children.push(...nodes) },
+      addEventListener(event, handler) { this.listeners[event] = handler },
+      setAttribute(name, value) { this[name] = value },
+      replaceWith(element) { this.replacement = element },
+    }
   },
 }
 
@@ -227,6 +233,40 @@ test('node details show base history before instance history with a divider only
       return element.textContent
     }), expected)
   }
+})
+
+test('node popup images appear before details and report loading failures', (t) => {
+  const handlers = {}
+  const map = {
+    getCanvas: () => ({ style: {}, ownerDocument: document }),
+    on: (event, layer, handler) => { handlers[handler ? `${event}:${layer}` : event] = handler ?? layer },
+  }
+  const popup = {
+    isOpen: () => false,
+    setLngLat() { return this },
+    setDOMContent(content) { this.content = content; return this },
+    addTo() { return this },
+  }
+  enableCityInteractions(map, popup, createHoverPopup())
+  const activate = (image_url) => handlers['click:city-hit-targets']({
+    features: [{ id: 0, geometry: { coordinates: [0, 0] }, properties: { name: 'Node', image_url, description: 'History' } }],
+    lngLat: { lng: 0 },
+  })
+  activate('/node.jpg')
+  const [image, title, description] = popup.content.children
+  assert.equal(image.tag, 'img')
+  assert.equal(image.src, '/node.jpg')
+  assert.equal(image.alt, 'Node')
+  assert.equal(image.className, 'city-popup__image')
+  assert.equal(title.textContent, 'Node')
+  assert.equal(description.textContent, 'History')
+  const error = t.mock.method(console, 'error', () => {})
+  image.listeners.error()
+  assert.equal(error.mock.calls.length, 1)
+  assert.equal(image.replacement.textContent, 'Unable to load node image.')
+  assert.equal(image.replacement.role, 'status')
+  activate(null)
+  assert.deepEqual(popup.content.children.map(({ tag }) => tag), ['strong', 'p'])
 })
 
 test('overlapping hit targets select the closest node in the visible world copy', () => {
