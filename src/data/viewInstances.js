@@ -95,7 +95,7 @@ export function buildViewData({ layer_instances: layers, node_instances: nodes }
       image_url: instance.image_url ?? instance.layer?.image_url ?? null,
       nodeIds: instance.node_instance_ids,
       geojson,
-      style: { fillColor: color, fillOpacity: 0.5, lineColor: color, lineWidth: 2 },
+      style: { fillColor: color, fillOpacity: 0.6, lineColor: color, lineWidth: 2 },
     }
   })
 

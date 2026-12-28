@@ -32,6 +32,7 @@ The map currently supports:
 - **Historical layers and nodes** loaded from the selected context's view.
   The "Historical Layers" menu toggles each layer and its
   associated nodes; nodes shared with another visible layer remain visible.
+  Layer fills use 60% opacity, increasing to 72% on hover or selection.
   Hovering a layer highlights its fill and boundary, except while hovering a
   node, when only the node is highlighted. Clicking a layer in a selected view
   smoothly fits its full boundary into the unobstructed map area and remembers

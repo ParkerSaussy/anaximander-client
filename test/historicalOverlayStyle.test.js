@@ -2,6 +2,36 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { enableHistoricalHover } from '../src/components/historicalOverlayStyle.js'
 import { CITY_INTERACTION_LAYER_ID } from '../src/components/cityInteractions.js'
+import { HISTORICAL_ENTITIES } from '../src/data/historicalEntities.js'
+import { buildViewData } from '../src/data/viewInstances.js'
+
+test('bundled and context layers use stronger fills at rest, when selected, and when muted', () => {
+  const { entities } = buildViewData({
+    layer_instances: [{ id: 'context', name: 'Context layer', node_instance_ids: [] }],
+    node_instances: [],
+  })
+  const all = [...HISTORICAL_ENTITIES, ...entities]
+  const paint = new Map()
+  const map = {
+    getCanvas: () => ({ style: {}, addEventListener() {}, removeEventListener() {} }),
+    getLayer: () => true,
+    setPaintProperty: (id, property, value) => paint.set(`${id}:${property}`, value),
+    on() {},
+    off() {},
+  }
+  const hover = enableHistoricalHover(map, all)
+  for (const entity of all) {
+    hover.setSelected(entity.id)
+    assert.equal(paint.get(`historical-${entity.id}-fill:fill-opacity`), 0.72)
+    hover.setSelected(null)
+    assert.equal(paint.get(`historical-${entity.id}-fill:fill-opacity`), 0.6)
+  }
+  hover.setSelected(entities[0].id)
+  for (const entity of HISTORICAL_ENTITIES) {
+    assert.equal(paint.get(`historical-${entity.id}-fill:fill-opacity`), 0.18)
+  }
+  hover.remove()
+})
 
 test('highlights only the topmost hovered entity without changing labels and restores it on exit or while drawing', () => {
   const handlers = {}
