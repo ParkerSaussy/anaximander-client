@@ -50,6 +50,27 @@ test('fetches view instances for the selected context and view', async (t) => {
   await assert.rejects(getViewInstances('context', 'view'), /HTTP 500/)
   fetchMock.mock.mockImplementation(async () => new Response('{}'))
   await assert.rejects(getViewInstances('context', 'view'), /unexpected response/)
+  fetchMock.mock.mockImplementation(async () => new Response(JSON.stringify({ ...response, direct_node_instance_ids: null })))
+  await assert.rejects(getViewInstances('context', 'view'), /unexpected response/)
+})
+
+test('direct nodes remain visible without layers and when their shared layer is hidden', () => {
+  const data = buildViewData({
+    layer_instances: [{ id: 'layer', name: 'Layer', node_instance_ids: ['shared', 'layer-only'] }],
+    direct_node_instance_ids: ['direct', 'shared', 'missing'],
+    node_instances: ['direct', 'shared', 'layer-only'].map((id) => ({
+      id, name: id, node: { lat: 1, long: 1, size: 2 },
+    })),
+  })
+  assert.deepEqual(data.unavailable, ['missing'])
+  assert.deepEqual(visibleViewNodes(data, new Set()).features.map((feature) => feature.properties.node_instance_id), ['direct', 'shared'])
+  assert.deepEqual(visibleViewNodes(data, new Set(['layer'])).features.map((feature) => feature.properties.node_instance_id), ['direct', 'shared', 'layer-only'])
+  const noLayers = buildViewData({
+    layer_instances: [], direct_node_instance_ids: ['direct'],
+    node_instances: [{ id: 'direct', name: 'Direct', node: { lat: 1, long: 1, size: 2 } }],
+  })
+  assert.equal(visibleViewNodes(noLayers, new Set()).features.length, 1)
+  assert.throws(() => buildViewData({ layer_instances: [], node_instances: [], direct_node_instance_ids: [null] }), /Invalid direct/)
 })
 
 test('renders only linked nodes and keeps shared nodes visible until all their layers are hidden', () => {

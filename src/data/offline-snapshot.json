@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-28T07:24:59.098Z",
+  "exportedAt": "2026-12-28T21:28:44.342Z",
   "responses": {
     "/": "Anaximander server is running",
     "/health": {
       "status": "ok",
       "data_source": "snapshot",
-      "snapshot_exported_at": "2026-12-28T07:24:59.098Z"
+      "snapshot_exported_at": "2026-12-28T21:28:44.342Z"
     },
     "/api/test": {
       "status": "ok",
       "data_source": "snapshot",
-      "snapshot_exported_at": "2026-12-28T07:24:59.098Z",
+      "snapshot_exported_at": "2026-12-28T21:28:44.342Z",
       "message": "Hello from Anaximander server"
     },
     "/api/contexts": {
@@ -16270,7 +16270,16 @@
             "e309d8f6-725a-43ee-a4ba-e829ce480572",
             "1c5b8124-cd98-492e-9c1a-10dcffae7ea9",
             "453b5d37-d111-4c1d-b665-28badbf99b6c",
-            "fb9ae48b-1288-436c-8829-8470ceba4b10"
+            "fb9ae48b-1288-436c-8829-8470ceba4b10",
+            "dd8744f7-8787-49bd-9153-abb563844f14",
+            "a9a04289-0b4c-4489-8e4f-984da156316c",
+            "7222d1dd-1028-4d48-8635-f266a95e8904",
+            "6f0bb3b8-4993-4dc5-bf6c-8ac7058616c1",
+            "3038389f-504a-460f-bd43-643d404838bb",
+            "d1eddf90-7178-41bb-90ff-15f98c6745c2",
+            "9f483d0f-244d-4100-961c-88709316ceaf",
+            "d97875b6-b9c5-438b-878f-516f780e57d2",
+            "ce366cd0-6d90-48bd-99ed-8b9e8782f977"
           ]
         },
         {
@@ -56892,7 +56901,7 @@
           "id": "a9a04289-0b4c-4489-8e4f-984da156316c",
           "slug": "hana-no-gosho",
           "name": "Hana no Gosho",
-          "description_long": "At the outbreak of the Ōnin War in 1467, the Hana no Gosho was the residence of shogun Ashikaga Yoshimasa. Its position in Kyōto made the palace a political and strategic focus for the rival warrior coalitions; possession of the shogun gave the eastern camp an important claim to legitimacy.",
+          "description_long": "At the outbreak of the Ōnin War in 1467, the Hana no Gosho was the residence of shogun Ashikaga Yoshimasa. Hosokawa Katsumoto's eastern coalition held the shogun and palace, giving its camp an important claim to legitimacy as rival forces fought across Kyōto.",
           "image_url": null,
           "detail_url": null,
           "alternate_spellings": [
@@ -56900,7 +56909,7 @@
             "Flower Palace"
           ],
           "createdAt": "2026-12-21T19:42:43.436Z",
-          "updatedAt": "2026-12-24T23:25:03.773Z",
+          "updatedAt": "2026-12-28T21:28:26.692Z",
           "node_id": "dcd20b2b-e383-4964-aefd-c6841ff56844",
           "node": {
             "id": "dcd20b2b-e383-4964-aefd-c6841ff56844",
@@ -58155,12 +58164,12 @@
           "id": "e309d8f6-725a-43ee-a4ba-e829ce480572",
           "slug": "sakai",
           "name": "Sakai",
-          "description_long": "In 1467 Sakai lay in Izumi, where the Hosokawa held the office of shugo. Its port and merchants connected the province with traffic around Osaka Bay and the Inland Sea, although provincial office did not mean the clan directly controlled every commercial transaction.",
+          "description_long": "In 1467 Sakai lay in Izumi, where a Hosokawa branch held shugo authority. Its merchants and port connected the capital region with Osaka Bay, the Inland Sea, and overseas trade; the town's commercial importance provides context for the Hosokawa network without implying that the clan directly managed every transaction.",
           "image_url": null,
           "detail_url": null,
           "alternate_spellings": [],
           "createdAt": "2026-12-21T19:42:43.436Z",
-          "updatedAt": "2026-12-24T23:25:03.849Z",
+          "updatedAt": "2026-12-28T21:28:26.717Z",
           "node_id": "7471fe4b-544d-4584-8422-bce9711640c7",
           "node": {
             "id": "7471fe4b-544d-4584-8422-bce9711640c7",
@@ -58191,7 +58200,7 @@
           "id": "1c5b8124-cd98-492e-9c1a-10dcffae7ea9",
           "slug": "hyogo",
           "name": "Hyōgo",
-          "description_long": "Hyōgo lay in Settsu, a province associated with Hosokawa shugo authority. During the Ōnin War the harbor was an important route into the capital region: Ōuchi Masahiro landed there with western reinforcements before advancing toward Kyōto.",
+          "description_long": "Hyōgo lay in Settsu, a province associated with Hosokawa shugo authority. The harbor connected the capital region with western shipping routes and was contested in the Ōnin War: Ōuchi Masahiro used it to bring western reinforcements toward Kyōto, so it should not be treated as an exclusively Hosokawa-controlled landing place.",
           "image_url": null,
           "detail_url": null,
           "alternate_spellings": [
@@ -58199,7 +58208,7 @@
             "Hyōgo-no-tsu"
           ],
           "createdAt": "2026-12-21T19:42:43.436Z",
-          "updatedAt": "2026-12-24T23:25:03.926Z",
+          "updatedAt": "2026-12-28T21:28:26.744Z",
           "node_id": "7790e7f1-6cd2-47ab-9408-2fd7a7229ddc",
           "node": {
             "id": "7790e7f1-6cd2-47ab-9408-2fd7a7229ddc",
@@ -58230,7 +58239,7 @@
           "id": "453b5d37-d111-4c1d-b665-28badbf99b6c",
           "slug": "bitchu-matsuyama-castle",
           "name": "Bitchū Matsuyama Castle",
-          "description_long": "Bitchū was associated with Hosokawa shugo authority, exercised in the province through local representatives. The mountain castle's later holders included the Shō and Mimura; their later possession should not be assumed to describe its precise occupation in 1467.",
+          "description_long": "Bitchū was associated with Hosokawa shugo authority, exercised through local representatives rather than necessarily by direct occupation of every fortification. The castle overlooked the Takahashi valley, but its precise holder in 1467 needs verification; the later Shō and Mimura occupations do not establish its status at the outbreak of the Ōnin War.",
           "image_url": null,
           "detail_url": null,
           "alternate_spellings": [
@@ -58238,7 +58247,7 @@
             "Takahashi Castle"
           ],
           "createdAt": "2026-12-21T19:42:43.436Z",
-          "updatedAt": "2026-12-24T23:25:04.001Z",
+          "updatedAt": "2026-12-28T21:28:26.796Z",
           "node_id": "e75fe4e1-5125-428e-86cb-2fc97bccff47",
           "node": {
             "id": "e75fe4e1-5125-428e-86cb-2fc97bccff47",
@@ -58269,12 +58278,12 @@
           "id": "fb9ae48b-1288-436c-8829-8470ceba4b10",
           "slug": "hiketa",
           "name": "Hiketa",
-          "description_long": "A port in Sanuki, a province under Hosokawa shugo authority. The founding date of the nearby castle is uncertain.",
+          "description_long": "Hiketa lay in Sanuki, a province under Hosokawa shugo authority, along the sea route linking eastern Shikoku and the Kinai. The marker is at the later castle site above the harbor; because the fortification's founding date is uncertain, it should not be assumed to have been a Hosokawa garrison in 1467.",
           "image_url": null,
           "detail_url": null,
           "alternate_spellings": [],
           "createdAt": "2026-12-21T19:42:43.436Z",
-          "updatedAt": "2026-12-21T19:42:43.436Z",
+          "updatedAt": "2026-12-28T21:28:26.954Z",
           "node_id": "c8ecbd76-f770-485d-bb2b-a3ce9309099b",
           "node": {
             "id": "c8ecbd76-f770-485d-bb2b-a3ce9309099b",
@@ -58282,13 +58291,13 @@
             "name": "Hiketa",
             "lat": 34.2337,
             "long": 134.4084,
-            "description_long": "Hiketa was a port on the eastern coast of Sanuki, facing the waters between Shikoku and Honshū. Coastal routes connected it with settlements around the Inland Sea.\n\nThe location shown marks nearby Hiketa Castle rather than the full historic harbor. The date at which that fortification originated remains uncertain.",
+            "description_long": "Hiketa was a port on the eastern coast of Sanuki, facing the waters between Shikoku and Honshū. Coastal routes connected it with settlements around the Inland Sea and the Kinai.\n\nHiketa Castle later occupied the hill overlooking the harbor, although its original construction date is uncertain. The marker uses the castle site rather than the full extent of the historic port.",
             "founded": null,
             "size": 1,
             "image_url": null,
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-24T23:25:03.317Z",
+            "updatedAt": "2026-12-28T21:28:26.586Z",
             "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
             "node_type": {
               "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
@@ -60419,12 +60428,12 @@
           "id": "1b7b2951-62fd-41dc-9fca-e6cf01d4cd05",
           "slug": "yamaguchi",
           "name": "Yamaguchi",
-          "description_long": "The Ōuchi governed from Yamaguchi in Suō and supported the Western Army during the Ōnin War.",
+          "description_long": "In 1467 Yamaguchi was the Ōuchi's principal political center in Suō while Ōuchi Masahiro committed forces to the Western Army in Kyōto. The town's residences, temples, and commercial connections formed the western base behind that intervention. Its later role in attracting displaced cultural figures should not be assumed to have developed fully at the moment war began.",
           "image_url": null,
           "detail_url": null,
           "alternate_spellings": [],
           "createdAt": "2026-12-21T19:42:43.436Z",
-          "updatedAt": "2026-12-21T19:42:43.436Z",
+          "updatedAt": "2026-12-28T21:28:26.822Z",
           "node_id": "4c276f91-59e3-49cd-85b2-7a8b9d89c527",
           "node": {
             "id": "4c276f91-59e3-49cd-85b2-7a8b9d89c527",
@@ -60432,13 +60441,13 @@
             "name": "Yamaguchi",
             "lat": 34.1781,
             "long": 131.4739,
-            "description_long": "Yamaguchi was the principal town of the Ōuchi in Suō Province. Its residences, temples, and cultural life made it an important political center in western Japan.\n\nThe Ōuchi's commercial and diplomatic connections helped bring goods and cultural influences from across East Asia to the town. Archaeological remains preserve evidence of the family's residences and the medieval community around them.",
+            "description_long": "Yamaguchi was a major political and cultural center in Suō Province, developed around the residences of the Ōuchi family. Its temples, shrines, and streets drew comparisons with Kyōto, giving rise to its reputation as a western capital.\n\nThe family's commercial and diplomatic connections brought goods and cultural influences from across East Asia. The town attracted religious figures and artists, including Sesshū, and archaeological remains preserve evidence of its medieval residences and community.",
             "founded": null,
             "size": 3,
             "image_url": null,
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-24T23:25:02.821Z",
+            "updatedAt": "2026-12-28T21:28:26.500Z",
             "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
             "node_type": {
               "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
@@ -60455,12 +60464,12 @@
           "id": "1fc9e59f-a48a-4626-9582-3cc88cba09a6",
           "slug": "hakata",
           "name": "Hakata",
-          "description_long": "Hakata was a major trading port on the northern Kyūshū coast, frequented by merchants engaged in exchange with the Asian mainland. In 1467 the Ōuchi held the shugo office in Chikuzen, but their provincial authority should not be mistaken for exclusive control of the contested port.",
+          "description_long": "In 1467 the Ōuchi held shugo office in Chikuzen, and Hakata's merchants connected northern Kyūshū with exchange across East Asia. The port's wealth was relevant to the wider Ōuchi maritime network, but the Shōni and other powers contested the region; provincial office does not establish exclusive control of the port or a precise revenue source for Masahiro's campaign.",
           "image_url": null,
           "detail_url": null,
           "alternate_spellings": [],
           "createdAt": "2026-12-21T19:42:43.436Z",
-          "updatedAt": "2026-12-24T22:50:20.841Z",
+          "updatedAt": "2026-12-28T21:28:26.898Z",
           "node_id": "ce656cf5-f799-4d06-aaad-bcff2d1323d3",
           "node": {
             "id": "ce656cf5-f799-4d06-aaad-bcff2d1323d3",
@@ -60468,13 +60477,13 @@
             "name": "Hakata",
             "lat": 33.5914,
             "long": 130.4147,
-            "description_long": "Hakata was a major port in Chikuzen Province on the northern coast of Kyūshū. Its merchants and harbor connected Japan with trading and diplomatic networks across East Asia.\n\nThe port's history includes periods of intense commercial exchange as well as conflict among regional powers. Historic Hakata now forms part of the city of Fukuoka.",
+            "description_long": "Hakata was a major port in Chikuzen Province on the northern coast of Kyūshū. Its merchants connected Japan with maritime exchange and diplomacy involving China, Korea, and other parts of East Asia.\n\nThe port's wealth made it a focus of rivalry among regional warrior families, while its merchant community remained important to local affairs. Historic Hakata now forms part of Fukuoka.",
             "founded": null,
             "size": 3,
             "image_url": null,
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-24T23:25:03.077Z",
+            "updatedAt": "2026-12-28T21:28:26.528Z",
             "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
             "node_type": {
               "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
@@ -60491,7 +60500,7 @@
           "id": "ceb091de-e26f-4301-8eec-f07313e2df19",
           "slug": "ouchi-shi-yakata",
           "name": "Ōuchi-shi Yakata",
-          "description_long": "An Ōuchi residence in their western capital at the time of the Ōnin War.",
+          "description_long": "This residence was the Ōuchi's administrative center in Yamaguchi when Masahiro joined the Western Army in the Ōnin War. The moated complex represents the family's political base in Suō, distinct from later mountain defenses; its precise buildings and day-to-day administration in 1467 are not fully reconstructed.",
           "image_url": null,
           "detail_url": null,
           "alternate_spellings": [
@@ -60499,7 +60508,7 @@
             "Ouchi-shi Yakata"
           ],
           "createdAt": "2026-12-21T19:42:43.436Z",
-          "updatedAt": "2026-12-21T19:42:43.436Z",
+          "updatedAt": "2026-12-28T21:28:27.006Z",
           "node_id": "86663d27-706a-4faa-85a3-a5b882e74e2e",
           "node": {
             "id": "86663d27-706a-4faa-85a3-a5b882e74e2e",
@@ -60507,13 +60516,13 @@
             "name": "Ōuchi-shi Yakata",
             "lat": 34.18411,
             "long": 131.48044,
-            "description_long": "The Ōuchi family residence and governmental center in Yamaguchi, Suō. Archaeological evidence indicates substantial development by the mid-15th century.",
+            "description_long": "The Ōuchi-shi Yakata was the principal residence and governmental center of the Ōuchi family in Yamaguchi, Suō. Moats and earthen defenses enclosed a complex of buildings rather than a later stone castle keep.\n\nArchaeological remains reveal the development of the residence and surrounding town, including substantial activity by the mid-15th century. The nearby Tsukiyama residence is represented separately.",
             "founded": "14th–15th century",
             "size": 1,
             "image_url": null,
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-21T19:42:43.328Z",
+            "updatedAt": "2026-12-28T21:28:26.612Z",
             "node_type_id": "3c482d3e-1cd7-4f8f-96af-a7da2944de30",
             "node_type": {
               "id": "3c482d3e-1cd7-4f8f-96af-a7da2944de30",
@@ -60569,7 +60578,7 @@
           "id": "9afb0ce8-5ab7-4846-abfe-561c2a8a161c",
           "slug": "akamagaseki",
           "name": "Akamagaseki",
-          "description_long": "Akamagaseki stood beside the strait connecting the Inland Sea with waters off northern Kyūshū. It lay in Nagato, within the Ōuchi's regional sphere, although their authority did not give them exclusive control of maritime commerce.",
+          "description_long": "Akamagaseki lay in Nagato within the Ōuchi's regional sphere at the outbreak of the Ōnin War. Its position at the strait was relevant to movement between the family's western Honshū territories, northern Kyūshū, and the Inland Sea, although provincial authority did not give the Ōuchi exclusive control of all shipping or tolls.",
           "image_url": null,
           "detail_url": null,
           "alternate_spellings": [
@@ -60577,7 +60586,7 @@
             "Shimonoseki"
           ],
           "createdAt": "2026-12-21T19:42:43.436Z",
-          "updatedAt": "2026-12-24T22:50:20.841Z",
+          "updatedAt": "2026-12-28T21:28:27.032Z",
           "node_id": "52c74d68-be44-499d-8437-452ac666049b",
           "node": {
             "id": "52c74d68-be44-499d-8437-452ac666049b",
@@ -60585,13 +60594,13 @@
             "name": "Akamagaseki",
             "lat": 33.95778,
             "long": 130.94139,
-            "description_long": "A strait-side port in Nagato, now part of Shimonoseki, linking Inland Sea and northern Kyūshū trade. Coordinates indicate the wider modern urban area.",
+            "description_long": "Akamagaseki was a port in Nagato at the narrow strait between western Honshū and northern Kyūshū. Its position connected the Inland Sea with routes toward the Sea of Japan and the Asian mainland.\n\nThe settlement developed into part of modern Shimonoseki, a long-standing crossing and shipping center. The marker indicates the wider urban area rather than a surveyed medieval harbor.",
             "founded": null,
             "size": 2,
             "image_url": null,
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-21T19:42:43.328Z",
+            "updatedAt": "2026-12-28T21:28:26.637Z",
             "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
             "node_type": {
               "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
@@ -60646,7 +60655,7 @@
           "id": "40fa8443-9355-4ebc-9cbb-5f326d529c8c",
           "slug": "hofu-suo",
           "name": "Hōfu",
-          "description_long": "A settlement area in Suō associated with the ancient provincial capital and Hōfu Tenmangū. Coordinates use the shrine as a landmark, not the exact ancient government site.\n\nHōfu Tenmangū honors the scholar Sugawara no Michizane. The Ōuchi were major rulers in Suō during the late medieval period.",
+          "description_long": "Hōfu and the shrine settlement of Miyaichi lay in Suō, the Ōuchi's home province, south of their Yamaguchi center. In the 1467 context they illustrate the religious and administrative landscape of the family's regional base; the form and importance of individual coastal facilities at that exact date need further verification.",
           "image_url": null,
           "detail_url": null,
           "alternate_spellings": [
@@ -60654,7 +60663,7 @@
             "Suō-Fuchū"
           ],
           "createdAt": "2026-12-22T08:39:08.546Z",
-          "updatedAt": "2026-12-22T09:00:08.420Z",
+          "updatedAt": "2026-12-28T21:28:27.057Z",
           "node_id": "43e1b1e6-acf4-41e9-a1d6-5c88e8c5ecc3",
           "node": {
             "id": "43e1b1e6-acf4-41e9-a1d6-5c88e8c5ecc3",
@@ -60662,13 +60671,13 @@
             "name": "Hōfu",
             "lat": 34.06327778,
             "long": 131.57411111,
-            "description_long": "A settlement area in Suō associated with the ancient provincial capital and Hōfu Tenmangū. Coordinates use the shrine as a landmark, not the exact ancient government site.",
+            "description_long": "Hōfu developed in Suō Province around the ancient provincial government and the shrine of Hōfu Tenmangū, dedicated to Sugawara no Michizane. The Miyaichi district grew in association with the shrine.\n\nThe settlement also had access to the Inland Sea through the coast to its south; the later Mitajiri port is represented separately. The marker uses the shrine as a landmark rather than the exact site of the ancient provincial government.",
             "founded": null,
             "size": 1,
             "image_url": null,
             "detail_url": "https://ja.wikipedia.org/wiki/%E9%98%B2%E5%BA%9C%E5%A4%A9%E6%BA%80%E5%AE%AE",
             "createdAt": "2026-12-22T08:39:08.448Z",
-            "updatedAt": "2026-12-22T08:39:08.448Z",
+            "updatedAt": "2026-12-28T21:28:26.665Z",
             "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
             "node_type": {
               "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
@@ -63175,28 +63184,296 @@
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
           }
+        },
+        {
+          "id": "7222d1dd-1028-4d48-8635-f266a95e8904",
+          "slug": "yagi-castle-tanba",
+          "name": "Yagi Castle",
+          "description_long": "Tanba was a Hosokawa shugo province, administered in part through Naitō deputies. Yagi is associated with that deputy-governor family, placing the site in the Hosokawa's regional network at the time of the Ōnin War, although its exact occupation and defenses in 1467 require further verification.",
+          "image_url": null,
+          "detail_url": null,
+          "alternate_spellings": [],
+          "createdAt": "2026-12-21T19:42:43.436Z",
+          "updatedAt": "2026-12-28T21:28:26.770Z",
+          "node_id": "5644caa3-ec27-482c-9006-9ef00a4fcfd7",
+          "node": {
+            "id": "5644caa3-ec27-482c-9006-9ef00a4fcfd7",
+            "slug": "yagi-castle-tanba",
+            "name": "Yagi Castle",
+            "lat": 35.0613,
+            "long": 135.5238,
+            "description_long": "Yagi Castle was a mountain fortification in Tanba Province, near present-day Nantan. Its ridges overlook routes between the Kyōto region and the interior of Tanba.\n\nThe castle was associated with the Naitō, deputy governors for the Hosokawa, and later figures in the conflicts of the 16th century. Its early development and the succession of its occupants are not fully established.",
+            "founded": null,
+            "size": 1,
+            "image_url": null,
+            "detail_url": null,
+            "createdAt": "2026-12-21T19:42:43.328Z",
+            "updatedAt": "2026-12-28T21:28:26.465Z",
+            "node_type_id": "efe70105-49cf-4987-8655-75d37c00b0bd",
+            "node_type": {
+              "id": "efe70105-49cf-4987-8655-75d37c00b0bd",
+              "slug": "fortification",
+              "name": "Fortification",
+              "description": "A defensive structure built to protect a place from attack.",
+              "icon_name": "castle",
+              "createdAt": "2026-12-21T19:42:43.246Z",
+              "updatedAt": "2026-12-21T19:42:43.246Z"
+            }
+          }
+        },
+        {
+          "id": "6f0bb3b8-4993-4dc5-bf6c-8ac7058616c1",
+          "slug": "shozui-castle",
+          "name": "Shōzui Castle",
+          "description_long": "Awa was a Hosokawa shugo province at the outbreak of the Ōnin War, and Shōzui is associated with the Awa Hosokawa's regional administration. Its position near the Yoshino waterway illustrates the connection between their Shikoku base and routes toward the Kinai; the precise size of any contingent supplied from the residence in 1467 is not established here.",
+          "image_url": null,
+          "detail_url": null,
+          "alternate_spellings": [
+            "Shozuijo",
+            "Shōzui-jō"
+          ],
+          "createdAt": "2026-12-21T19:42:43.436Z",
+          "updatedAt": "2026-12-28T21:28:26.923Z",
+          "node_id": "9d53a326-e1c8-4ec6-b4df-537a87febaab",
+          "node": {
+            "id": "9d53a326-e1c8-4ec6-b4df-537a87febaab",
+            "slug": "shozui-castle",
+            "name": "Shōzui Castle",
+            "lat": 34.1326,
+            "long": 134.5229,
+            "description_long": "Shōzui was a fortified residence and political center in Awa Province on Shikoku, near a former course of the Yoshino River. Waterways and marshes helped protect the site and connected it to routes across the Inland Sea.\n\nThe residence was associated with the Awa Hosokawa and later the Miyoshi. Its remains in present-day Aizumi are protected as a historic site; the river's course has changed since the medieval period.",
+            "founded": null,
+            "size": 1,
+            "image_url": null,
+            "detail_url": null,
+            "createdAt": "2026-12-21T19:42:43.328Z",
+            "updatedAt": "2026-12-28T21:28:26.556Z",
+            "node_type_id": "efe70105-49cf-4987-8655-75d37c00b0bd",
+            "node_type": {
+              "id": "efe70105-49cf-4987-8655-75d37c00b0bd",
+              "slug": "fortification",
+              "name": "Fortification",
+              "description": "A defensive structure built to protect a place from attack.",
+              "icon_name": "castle",
+              "createdAt": "2026-12-21T19:42:43.246Z",
+              "updatedAt": "2026-12-21T19:42:43.246Z"
+            }
+          }
+        },
+        {
+          "id": "3038389f-504a-460f-bd43-643d404838bb",
+          "slug": "itami-castle-settsu",
+          "name": "Itami Castle",
+          "description_long": "In 1467 Itami Castle stood in Settsu, where the Hosokawa held shugo authority and depended on regional warrior families. It represents the Itami family's fortified position within that wider political landscape; the much larger Arioka complex belongs to a later rebuilding and should not be projected onto the outbreak of the Ōnin War.",
+          "image_url": null,
+          "detail_url": null,
+          "alternate_spellings": [
+            "Arioka Castle",
+            "Itami-jō"
+          ],
+          "createdAt": "2026-12-28T21:28:27.376Z",
+          "updatedAt": "2026-12-28T21:28:27.376Z",
+          "node_id": "fac45ced-4002-42dc-b918-bd3abf4fb9d4",
+          "node": {
+            "id": "fac45ced-4002-42dc-b918-bd3abf4fb9d4",
+            "slug": "itami-castle-settsu",
+            "name": "Itami Castle",
+            "lat": 34.781294,
+            "long": 135.420892,
+            "description_long": "Itami Castle was a lowland fortification in northern Settsu, built by the local Itami family in the medieval period. It stood near routes between the Osaka Bay region and inland settlements.\n\nThe site was rebuilt and enlarged by Araki Murashige in the 16th century, when it became known as Arioka Castle. Remains of the fortified complex survive near present-day Itami Station.",
+            "founded": "14th century",
+            "size": 1,
+            "image_url": null,
+            "detail_url": "https://en.wikipedia.org/wiki/Itami_Castle",
+            "createdAt": "2026-12-28T21:28:27.084Z",
+            "updatedAt": "2026-12-28T21:28:27.084Z",
+            "node_type_id": "efe70105-49cf-4987-8655-75d37c00b0bd",
+            "node_type": {
+              "id": "efe70105-49cf-4987-8655-75d37c00b0bd",
+              "slug": "fortification",
+              "name": "Fortification",
+              "description": "A defensive structure built to protect a place from attack.",
+              "icon_name": "castle",
+              "createdAt": "2026-12-21T19:42:43.246Z",
+              "updatedAt": "2026-12-21T19:42:43.246Z"
+            }
+          }
+        },
+        {
+          "id": "d1eddf90-7178-41bb-90ff-15f98c6745c2",
+          "slug": "amagasaki-settsu",
+          "name": "Amagasaki",
+          "description_long": "Amagasaki's harbor lay in Settsu, a province associated with Hosokawa shugo authority, near waterways leading into the Kinai. In the 1467 view it illustrates a maritime and riverine route toward the capital; the extent of direct Hosokawa control over the port and its individual merchants is not established here.",
+          "image_url": null,
+          "detail_url": null,
+          "alternate_spellings": [],
+          "createdAt": "2026-12-28T21:28:27.510Z",
+          "updatedAt": "2026-12-28T21:28:27.510Z",
+          "node_id": "1e614317-bf64-43ea-8e34-90de5128467b",
+          "node": {
+            "id": "1e614317-bf64-43ea-8e34-90de5128467b",
+            "slug": "amagasaki-settsu",
+            "name": "Amagasaki",
+            "lat": 34.7167,
+            "long": 135.4167,
+            "description_long": "Amagasaki was a harbor settlement in Settsu on the northern side of Osaka Bay. Its waterways connected coastal shipping with routes toward the interior of the Kinai.\n\nThe settlement later developed as a castle town and, in modern times, became part of the industrial urban region between Ōsaka and Kōbe. The marker is an approximate reference for the historic waterfront, not a surveyed medieval harbor.",
+            "founded": null,
+            "size": 2,
+            "image_url": null,
+            "detail_url": "https://en.wikipedia.org/wiki/Amagasaki",
+            "createdAt": "2026-12-28T21:28:27.218Z",
+            "updatedAt": "2026-12-28T21:28:27.218Z",
+            "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
+            "node_type": {
+              "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
+              "slug": "town-city-settlement",
+              "name": "Town/City/Settlement",
+              "description": "A populated area such as a town, city, or settlement.",
+              "icon_name": "building-2",
+              "createdAt": "2026-12-21T19:42:43.246Z",
+              "updatedAt": "2026-12-21T19:42:43.246Z"
+            }
+          }
+        },
+        {
+          "id": "9f483d0f-244d-4100-961c-88709316ceaf",
+          "slug": "kameoka-tanba",
+          "name": "Kameoka",
+          "description_long": "The Kameoka basin lay on routes between Kyōto and Tanba, where the Hosokawa held shugo authority and relied on regional deputies. The later Kameyama castle town and a specific 1467 supply depot cannot be assumed from that geographic relationship.",
+          "image_url": null,
+          "detail_url": null,
+          "alternate_spellings": [
+            "Kameyama (Tanba)"
+          ],
+          "createdAt": "2026-12-28T21:28:27.544Z",
+          "updatedAt": "2026-12-28T21:28:27.544Z",
+          "node_id": "2cfa0383-bdd4-4cb9-9b99-98388f9ac47a",
+          "node": {
+            "id": "2cfa0383-bdd4-4cb9-9b99-98388f9ac47a",
+            "slug": "kameoka-tanba",
+            "name": "Kameoka",
+            "lat": 35.0167,
+            "long": 135.5667,
+            "description_long": "Kameoka lies in a basin in the former Tanba Province, west of Kyōto, along routes connecting the capital region with the interior. The area has a history of settlement and agriculture extending well before the modern city.\n\nThe later town of Kameyama grew around a castle established in the 16th century, and the city was renamed Kameoka in modern times. The marker uses the modern city center, not a surveyed 15th-century town boundary.",
+            "founded": null,
+            "size": 1,
+            "image_url": null,
+            "detail_url": "https://en.wikipedia.org/wiki/Kameoka",
+            "createdAt": "2026-12-28T21:28:27.244Z",
+            "updatedAt": "2026-12-28T21:28:27.244Z",
+            "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
+            "node_type": {
+              "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
+              "slug": "town-city-settlement",
+              "name": "Town/City/Settlement",
+              "description": "A populated area such as a town, city, or settlement.",
+              "icon_name": "building-2",
+              "createdAt": "2026-12-21T19:42:43.246Z",
+              "updatedAt": "2026-12-21T19:42:43.246Z"
+            }
+          }
+        },
+        {
+          "id": "d97875b6-b9c5-438b-878f-516f780e57d2",
+          "slug": "utazu-sanuki",
+          "name": "Utazu",
+          "description_long": "Utazu lay on the Sanuki coast, within a province associated with Hosokawa shugo authority at the outbreak of the Ōnin War. Its position on the Inland Sea provides context for connections between Shikoku and Honshū; the precise location and status of a 1467 castle at Utazu are not established.",
+          "image_url": null,
+          "detail_url": null,
+          "alternate_spellings": [],
+          "createdAt": "2026-12-28T21:28:27.570Z",
+          "updatedAt": "2026-12-28T21:28:27.570Z",
+          "node_id": "3350a74a-cac8-407c-81af-68d11679207c",
+          "node": {
+            "id": "3350a74a-cac8-407c-81af-68d11679207c",
+            "slug": "utazu-sanuki",
+            "name": "Utazu",
+            "lat": 34.317,
+            "long": 133.833,
+            "description_long": "Utazu is a coastal settlement in Sanuki on the Seto Inland Sea. Its location connected the interior of Shikoku with sea routes to Honshū and neighboring ports.\n\nThe town has a history of maritime activity and religious institutions extending beyond a single period. The marker uses an approximate modern town-center coordinate rather than a surveyed medieval waterfront or castle site.",
+            "founded": null,
+            "size": 1,
+            "image_url": null,
+            "detail_url": "https://en.wikipedia.org/wiki/Utazu",
+            "createdAt": "2026-12-28T21:28:27.270Z",
+            "updatedAt": "2026-12-28T21:28:27.270Z",
+            "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
+            "node_type": {
+              "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
+              "slug": "town-city-settlement",
+              "name": "Town/City/Settlement",
+              "description": "A populated area such as a town, city, or settlement.",
+              "icon_name": "building-2",
+              "createdAt": "2026-12-21T19:42:43.246Z",
+              "updatedAt": "2026-12-21T19:42:43.246Z"
+            }
+          }
+        },
+        {
+          "id": "ce366cd0-6d90-48bd-99ed-8b9e8782f977",
+          "slug": "muya-awa",
+          "name": "Muya",
+          "description_long": "The Muya area lay on the coast of Awa, where a Hosokawa branch held provincial authority in 1467. It illustrates the waterways connecting northeastern Shikoku with the Inland Sea, but the character and scale of a port at this exact location during the Ōnin War need further verification.",
+          "image_url": null,
+          "detail_url": null,
+          "alternate_spellings": [
+            "Muya (Naruto)"
+          ],
+          "createdAt": "2026-12-28T21:28:27.596Z",
+          "updatedAt": "2026-12-28T21:28:27.596Z",
+          "node_id": "4f7f920c-b003-49c1-8394-8925c360d59f",
+          "node": {
+            "id": "4f7f920c-b003-49c1-8394-8925c360d59f",
+            "slug": "muya-awa",
+            "name": "Muya",
+            "lat": 34.173,
+            "long": 134.609,
+            "description_long": "Muya is a coastal district of present-day Naruto in Awa Province, north of the Yoshino River mouth. Its waterways and nearby straits connect the northeastern coast of Shikoku with the Inland Sea.\n\nThe district is distinct from Tokushima farther south. The marker uses an approximate modern Muya-area location; the precise extent and organization of its medieval settlement require further study.",
+            "founded": null,
+            "size": 1,
+            "image_url": null,
+            "detail_url": "https://en.wikipedia.org/wiki/Naruto,_Tokushima",
+            "createdAt": "2026-12-28T21:28:27.296Z",
+            "updatedAt": "2026-12-28T21:28:27.296Z",
+            "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
+            "node_type": {
+              "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
+              "slug": "town-city-settlement",
+              "name": "Town/City/Settlement",
+              "description": "A populated area such as a town, city, or settlement.",
+              "icon_name": "building-2",
+              "createdAt": "2026-12-21T19:42:43.246Z",
+              "updatedAt": "2026-12-21T19:42:43.246Z"
+            }
+          }
         }
-      ]
+      ],
+      "direct_node_instance_ids": []
     },
     "/api/contexts/e267b462-6b6b-4558-8a8d-fa1584889c9a/views/5e8f8dc1-2bea-46d0-ba15-f1a324473586/instances": {
       "layer_instances": [],
-      "node_instances": []
+      "node_instances": [],
+      "direct_node_instance_ids": []
     },
     "/api/contexts/e267b462-6b6b-4558-8a8d-fa1584889c9a/views/5fbaab78-c0a2-481d-8793-f9367d002617/instances": {
       "layer_instances": [],
-      "node_instances": []
+      "node_instances": [],
+      "direct_node_instance_ids": []
     },
     "/api/contexts/e267b462-6b6b-4558-8a8d-fa1584889c9a/views/6cea2fd2-91a0-497f-89ac-940c401de7ae/instances": {
       "layer_instances": [],
-      "node_instances": []
+      "node_instances": [],
+      "direct_node_instance_ids": []
     },
     "/api/contexts/e267b462-6b6b-4558-8a8d-fa1584889c9a/views/32c4c5a5-9d7b-46af-a34f-e39048f7a124/instances": {
       "layer_instances": [],
-      "node_instances": []
+      "node_instances": [],
+      "direct_node_instance_ids": []
     },
     "/api/contexts/e267b462-6b6b-4558-8a8d-fa1584889c9a/views/56e10b9e-7816-472d-903f-dbdc219a0da2/instances": {
       "layer_instances": [],
-      "node_instances": []
+      "node_instances": [],
+      "direct_node_instance_ids": []
     }
   }
 }

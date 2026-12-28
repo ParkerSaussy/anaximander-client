@@ -10,7 +10,10 @@ export function getViewInstances(contextId, viewId, signal) {
       throw new Error(`View instances request failed: HTTP ${response.status}`)
     }
     const data = await response.json()
-    if (!Array.isArray(data?.layer_instances) || !Array.isArray(data?.node_instances)) {
+    if (!Array.isArray(data?.layer_instances) || !Array.isArray(data?.node_instances) ||
+        (data.direct_node_instance_ids !== undefined &&
+          (!Array.isArray(data.direct_node_instance_ids) ||
+            data.direct_node_instance_ids.some((id) => typeof id !== 'string' || !id)))) {
       throw new Error('View instances request returned an unexpected response')
     }
     return data
@@ -68,8 +71,11 @@ function isGeoJSON(value) {
     Array.isArray(value.coordinates)
 }
 
-export function buildViewData({ layer_instances: layers, node_instances: nodes }) {
-  const nodeIds = new Set()
+export function buildViewData({ layer_instances: layers, node_instances: nodes, direct_node_instance_ids: directNodeIds = [] }) {
+  if (!Array.isArray(directNodeIds) || directNodeIds.some((id) => typeof id !== 'string' || !id)) {
+    throw new Error('Invalid direct node instance IDs in view response')
+  }
+  const nodeIds = new Set(directNodeIds)
   const layerIds = new Set()
   const entities = layers.map((instance) => {
     if (typeof instance?.id !== 'string' || !instance.id ||
@@ -141,12 +147,13 @@ export function buildViewData({ layer_instances: layers, node_instances: nodes }
   for (const id of nodeIds) {
     if (!seen.has(id)) unavailable.push(id)
   }
-  return { entities, features, unavailable, withoutGeometry: entities.filter((entity) => entity.geojson === null).map((entity) => entity.name) }
+  return { entities, features, unavailable, directNodeIds, withoutGeometry: entities.filter((entity) => entity.geojson === null).map((entity) => entity.name) }
 }
 
 export function visibleViewNodes(viewData, visibleLayerIds) {
-  const ids = new Set(viewData.entities
-    .filter((entity) => visibleLayerIds.has(entity.id))
-    .flatMap((entity) => entity.nodeIds))
+  const ids = new Set([
+    ...(viewData.directNodeIds ?? []),
+    ...viewData.entities.filter((entity) => visibleLayerIds.has(entity.id)).flatMap((entity) => entity.nodeIds),
+  ])
   return { type: 'FeatureCollection', features: viewData.features.filter((feature) => ids.has(feature.properties.node_instance_id)) }
 }
