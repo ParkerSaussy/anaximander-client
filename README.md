@@ -52,7 +52,8 @@ The map currently supports:
   widening the white highlight on non-capital nodes,
   and clicking one opens its details with a larger title opposite the close
   button. If the popup would extend beyond the visible map, the map smoothly
-  pans to bring it into view with about 16px of padding. Oversized popups scroll
+  pans to bring it into view with about 16px of padding, also avoiding the
+  ContextPanel's current footprint. Oversized popups scroll
   internally; reduced-motion preferences disable the pan animation.
   When available, an image appears below the title in a responsive
   3:2 frame reserved from the start to prevent loading-related resizing.

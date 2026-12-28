@@ -376,7 +376,7 @@ function MapView({
           className: 'city-popup',
           maxWidth: 'min(360px, calc(100vw - 32px))',
         })
-        popup.on('open', () => fitNodePopupInView(instance, popup))
+        popup.on('open', () => fitNodePopupInView(instance, popup, overlayRef.current?.querySelector('.context-panel')))
         const hoverPopup = new Popup({
           closeButton: false,
           closeOnClick: false,

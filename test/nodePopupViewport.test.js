@@ -14,6 +14,7 @@ function setup(rect, { mapRect = { left: 0, top: 60, right: 1000, bottom: 700 },
       ownerDocument: { defaultView: {
         innerWidth: 1000, innerHeight: 700,
         matchMedia: () => ({ matches: reducedMotion }),
+        requestAnimationFrame: (callback) => callback(),
       } },
       getBoundingClientRect: () => mapRect,
     }),
@@ -21,6 +22,7 @@ function setup(rect, { mapRect = { left: 0, top: 60, right: 1000, bottom: 700 },
   }
   const location = [135, 35]
   const popup = {
+    isOpen: () => true,
     getElement: () => element,
     getLngLat: () => location,
     setLngLat(value) {
@@ -60,4 +62,33 @@ test('constrains popup size to the visible portion of a small map and respects r
   assert.equal(element.style.width, '266px')
   assert.equal(properties['--city-popup-max-height'], '596px')
   assert.deepEqual(pans, [[[-27, -77], { duration: 0 }]])
+})
+
+test('avoids an expanded panel beside the popup and a collapsed panel above it', () => {
+  for (const [panelRect, expected] of [
+    [{ left: 16, top: 76, right: 400, bottom: 684 }, [-317, 0]],
+    [{ left: 16, top: 76, right: 496, bottom: 150 }, [0, -67]],
+  ]) {
+    const { map, popup, pans } = setup({ left: 100, right: 460, top: 100, bottom: 400 })
+    fitNodePopupInView(map, popup, { getBoundingClientRect: () => panelRect })
+    assert.deepEqual(pans, [[expected, { duration: 500 }]])
+  }
+})
+
+test('leaves popups already clear of the panel in place and ignores hidden panels', () => {
+  const { map, popup, pans } = setup({ left: 450, right: 810, top: 100, bottom: 400 })
+  const panel = { getBoundingClientRect: () => ({ left: 16, top: 76, right: 400, bottom: 684 }) }
+  fitNodePopupInView(map, popup, panel)
+  assert.deepEqual(pans, [])
+
+  const hidden = setup({ left: 100, right: 460, top: 100, bottom: 400 })
+  fitNodePopupInView(hidden.map, hidden.popup, { ...panel, hidden: true })
+  assert.deepEqual(hidden.pans, [])
+})
+
+test('does not pan after the popup closes before layout completes', () => {
+  const { map, popup, pans } = setup({ left: -20, right: 340, top: 20, bottom: 300 })
+  popup.isOpen = () => false
+  fitNodePopupInView(map, popup)
+  assert.deepEqual(pans, [])
 })

@@ -74,9 +74,8 @@ export function layerBounds(geojson, clickLongitude) {
   return [[west + offset, south], [east + offset, north]]
 }
 
-export function layerFocusPadding(mapRect, panelRect) {
+export function layerFocusPadding(mapRect, panelRect, margin = MAP_MARGIN) {
   const { width, height } = mapRect
-  const margin = MAP_MARGIN
   const candidates = []
   function add(left, top, right, bottom) {
     const padding = { left: left + margin, top: top + margin, right: right + margin, bottom: bottom + margin }
