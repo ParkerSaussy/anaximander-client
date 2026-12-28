@@ -23,6 +23,10 @@
 }
 
 .city-popup .maplibregl-popup-content {
+  box-sizing: border-box;
+  max-height: var(--city-popup-max-height);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 10px;
   color: #1a1a1a;
   font-size: 13px;

@@ -19,6 +19,7 @@ import { enableHistoricalHover, historicalLayerIds } from './historicalOverlaySt
 import { focusLayer } from './layerFocus'
 import { installBundledMapData } from './bundledMapData'
 import { registerNodeIcons } from './nodeIcons'
+import { fitNodePopupInView } from './nodePopupViewport'
 import { viewLayerStyle } from './viewLayerStyle'
 import { HISTORICAL_ENTITIES } from '../data/historicalEntities'
 import cities from '../data/cities.json'
@@ -371,9 +372,11 @@ function MapView({
         const popup = new Popup({
           closeOnClick: false,
           offset: 12,
+          anchor: 'bottom',
           className: 'city-popup',
           maxWidth: 'min(360px, calc(100vw - 32px))',
         })
+        popup.on('open', () => fitNodePopupInView(instance, popup))
         const hoverPopup = new Popup({
           closeButton: false,
           closeOnClick: false,

@@ -51,7 +51,10 @@ The map currently supports:
   settlements. All types start selected. Hovering a node shows its name and brightens its outline,
   widening the white highlight on non-capital nodes,
   and clicking one opens its details with a larger title opposite the close
-  button. When available, an image appears below the title in a responsive
+  button. If the popup would extend beyond the visible map, the map smoothly
+  pans to bring it into view with about 16px of padding. Oversized popups scroll
+  internally; reduced-motion preferences disable the pan animation.
+  When available, an image appears below the title in a responsive
   3:2 frame reserved from the start to prevent loading-related resizing.
   A spinner appears while loading; images fit without cropping or distortion.
   Instance images override base node images; failed images show an error message.
