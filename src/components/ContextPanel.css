@@ -375,7 +375,7 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  height: min(200px, 25vh);
+  height: min(170px, 21vh);
   margin-bottom: 16px;
   box-sizing: border-box;
   overflow: hidden;
