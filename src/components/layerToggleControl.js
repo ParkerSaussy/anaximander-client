@@ -15,6 +15,8 @@ export class LayerToggleControl {
     {
       initiallyVisible = true,
       label,
+      onLabel = label,
+      offLabel = label,
       iconSvg,
       iconClassName,
       onAriaLabel,
@@ -24,7 +26,8 @@ export class LayerToggleControl {
   ) {
     this._layerIds = layerIds
     this._visible = initiallyVisible
-    this._label = label
+    this._onLabel = onLabel
+    this._offLabel = offLabel
     this._iconSvg = iconSvg
     this._iconClassName = iconClassName
     this._onAriaLabel = onAriaLabel
@@ -49,13 +52,12 @@ export class LayerToggleControl {
     // out the icon's color while hovered.
     this._button.innerHTML = this._iconSvg
     this._button.addEventListener('click', this._onClick)
-    this._updateButton()
     this._container.appendChild(this._button)
 
     this._labelEl = document.createElement('span')
     this._labelEl.className = 'layer-toggle-ctrl-label'
-    this._labelEl.textContent = this._label
     this._container.appendChild(this._labelEl)
+    this._updateButton()
 
     if (map.isStyleLoaded()) {
       this._applyVisibility()
@@ -96,5 +98,6 @@ export class LayerToggleControl {
     const ariaLabel = this._visible ? this._onAriaLabel : this._offAriaLabel
     this._button.setAttribute('aria-label', ariaLabel)
     this._button.setAttribute('aria-pressed', String(this._visible))
+    this._labelEl.textContent = this._visible ? this._onLabel : this._offLabel
   }
 }

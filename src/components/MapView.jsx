@@ -357,7 +357,8 @@ function MapView({
     instance.addControl(
       new LayerToggleControl([], {
         initiallyVisible: false,
-        label: 'Layer Label Mode: Text / Icon',
+        onLabel: 'Layer Label Mode: Icon',
+        offLabel: 'Layer Label Mode: Text',
         iconClassName: 'layer-label-mode-ctrl',
         onAriaLabel: 'Layer Label Mode: Icon (switch to Text)',
         offAriaLabel: 'Layer Label Mode: Text (switch to Icon)',

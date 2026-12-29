@@ -35,6 +35,7 @@ The map currently supports:
   The right-side **Layer Label Mode** toggle switches between **Text** (the
   default layer names) and **Icon** (`label_icon_url`, instance first, then
   base layer). Icon mode shows neither name nor icon when no icon URL exists.
+  The toggle's hover tooltip shows the currently selected mode.
   Map icons retain their aspect ratio and grow smoothly with zoom: 65% of
   their baseline size at zoom 2, baseline at zoom 5, and 150% at zoom 12.
   Layer icons are about 43px at baseline (28px zoomed out, 65px zoomed in).

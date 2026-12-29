@@ -88,6 +88,8 @@ test('the label mode toggle reports Text and Icon through the existing control',
   const modes = []
   const control = new LayerToggleControl([], {
     initiallyVisible: false,
+    onLabel: 'Layer Label Mode: Icon',
+    offLabel: 'Layer Label Mode: Text',
     onAriaLabel: 'Layer Label Mode: Icon (switch to Text)',
     offAriaLabel: 'Layer Label Mode: Text (switch to Icon)',
     onVisibilityChange: (visible) => modes.push(visible ? 'icon' : 'text'),
@@ -95,10 +97,25 @@ test('the label mode toggle reports Text and Icon through the existing control',
   const attributes = {}
   control._map = { getLayer: () => true }
   control._button = { setAttribute: (key, value) => { attributes[key] = value } }
+  control._labelEl = { textContent: '' }
   control._updateButton()
   assert.equal(attributes['aria-label'], 'Layer Label Mode: Text (switch to Icon)')
+  assert.equal(control._labelEl.textContent, 'Layer Label Mode: Text')
   control._onClick()
   assert.equal(attributes['aria-label'], 'Layer Label Mode: Icon (switch to Text)')
+  assert.equal(control._labelEl.textContent, 'Layer Label Mode: Icon')
   control._onClick()
+  assert.equal(control._labelEl.textContent, 'Layer Label Mode: Text')
   assert.deepEqual(modes, ['icon', 'text'])
+})
+
+test('controls without mode-specific labels retain their static tooltip', () => {
+  const control = new LayerToggleControl([], { label: 'Toggle Modern Borders' })
+  control._map = { getLayer: () => true }
+  control._button = { setAttribute: () => {} }
+  control._labelEl = { textContent: '' }
+  control._updateButton()
+  assert.equal(control._labelEl.textContent, 'Toggle Modern Borders')
+  control._onClick()
+  assert.equal(control._labelEl.textContent, 'Toggle Modern Borders')
 })
