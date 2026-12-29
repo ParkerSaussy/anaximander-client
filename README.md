@@ -92,11 +92,14 @@ The map currently supports:
   in a black frame, and scrolling descriptions: the base layer's general
   description first, then a thin grey divider and the instance's view-specific
   description. If only one description is available, it appears without a
-  divider. Instance images override base layer images when provided. "Back to context" clears
-  the layer selection and restores the context and timeline, smoothly returning
+  divider. Instance images override base layer images when provided.
+  A clickable Context/View > Layer breadcrumb reflects the current detail
+  hierarchy. Clicking Context/View from layer details clears the layer
+  selection, keeps the selected View, and restores the context and timeline, smoothly returning
   to the camera saved before entering layer details, including its zoom and
   orientation. Switching between layers keeps that original return camera;
   returning to context starts a fresh selection session.
+  Clicking the current breadcrumb expands the panel without changing selection.
   A prominent "Zoom Out" button beside the right-side controls performs the
   same return action while layer details are selected (except in draw mode).
   On narrow screens, the details panel sits below it to avoid overlap.

@@ -145,14 +145,28 @@ function ContextPanel({ context, selectedViewId, selectedLayer, onClearLayer, on
             </svg>
           </button>
         </h2>
-        {selectedLayer && (
-          <button type="button" className="context-panel__back" onClick={onClearLayer}>
-            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-              <path d="m7 3-5 5 5 5M2 8h12" fill="none" stroke="currentColor" strokeWidth="1.5" />
-            </svg>
-            Back to context
-          </button>
-        )}
+        <nav className="context-panel__breadcrumbs" aria-label="Detail breadcrumb">
+          <ol>
+            {[
+              { name: selectedView ? `${context.name} / ${selectedView.name}` : context.name, ancestor: Boolean(selectedLayer) },
+              ...(selectedLayer ? [{ name: selectedLayer.name, ancestor: false }] : []),
+            ].map((step, index, steps) => (
+              <li key={index}>
+                {index > 0 && <span className="context-panel__breadcrumb-separator" aria-hidden="true">/</span>}
+                <button
+                  type="button"
+                  aria-current={index === steps.length - 1 ? 'page' : undefined}
+                  onClick={() => {
+                    if (step.ancestor) onClearLayer()
+                    setExpanded(true)
+                  }}
+                >
+                  {step.name}
+                </button>
+              </li>
+            ))}
+          </ol>
+        </nav>
       </div>
       <div
         id={contentId}

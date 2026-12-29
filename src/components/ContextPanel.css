@@ -328,25 +328,46 @@
   scrollbar-color: var(--text) transparent;
 }
 
-.context-panel__back {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
+.context-panel__breadcrumbs {
   margin: 0 14px 12px;
+  font-size: 12px;
+}
+
+.context-panel__breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.context-panel__breadcrumbs li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.context-panel__breadcrumbs button {
   padding: 0;
   border: 0;
   background: none;
   color: var(--text-h);
   font: inherit;
-  font-size: 12px;
+  text-align: left;
+  overflow-wrap: anywhere;
   text-decoration: underline;
   cursor: pointer;
 }
 
-.context-panel__back svg {
-  width: 12px;
-  height: 12px;
-  flex: none;
+.context-panel__breadcrumbs button[aria-current='page'] {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.context-panel__breadcrumb-separator {
+  color: var(--text);
 }
 
 .context-panel__layer-image {
