@@ -32,6 +32,25 @@ The map currently supports:
 - **Historical layers and nodes** loaded from the selected context's view.
   The "Historical Layers" menu toggles each layer and its
   associated nodes; nodes shared with another visible layer remain visible.
+  The right-side **Layer Label Mode** toggle switches between **Text** (the
+  default layer names) and **Icon** (`label_icon_url`, instance first, then
+  base layer). Icon mode shows neither name nor icon when no icon URL exists.
+  Icons retain their aspect ratio within 48px and follow layer visibility and
+  selection dimming. The mode stays selected when changing context or view.
+  SVG images are rasterized for MapLibre; external image hosts must allow
+  cross-origin GET requests. Failed icon loads are reported on the map.
+  For the public image bucket, merge this read-only rule into its S3 CORS
+  configuration (it does not change object permissions):
+
+  ```json
+  {
+    "AllowedOrigins": ["*"],
+    "AllowedMethods": ["GET", "HEAD"],
+    "AllowedHeaders": ["*"],
+    "MaxAgeSeconds": 3600
+  }
+  ```
+
   Nodes linked directly to the view remain visible regardless of layer toggles,
   even if they are also linked to a hidden layer.
   Layer fills use 60% opacity, increasing to 72% on hover or selection.

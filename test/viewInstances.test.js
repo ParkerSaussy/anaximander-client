@@ -205,6 +205,19 @@ test('node detail URLs prefer the instance and fall back to the base node', () =
   assert.deepEqual(features.map(({ properties }) => properties.detail_url), ['https://example.com/instance', 'https://example.com/base', null])
 })
 
+test('layer label icons prefer instance URLs and preserve an explicit empty override', () => {
+  const { entities } = buildViewData({
+    layer_instances: [
+      { id: 'override', name: 'Override', node_instance_ids: [], label_icon_url: '/instance.svg', layer: { label_icon_url: '/base.svg' } },
+      { id: 'base', name: 'Base', node_instance_ids: [], label_icon_url: null, layer: { label_icon_url: '/base.svg' } },
+      { id: 'empty', name: 'Empty', node_instance_ids: [], label_icon_url: '', layer: { label_icon_url: '/base.svg' } },
+      { id: 'missing', name: 'Missing', node_instance_ids: [] },
+    ],
+    node_instances: [],
+  })
+  assert.deepEqual(entities.map((entity) => entity.label_icon_url), ['/instance.svg', '/base.svg', '', null])
+})
+
 test('uses circles for settlements and preserves icons for other node types', () => {
   const data = buildViewData({
     layer_instances: [{ id: 'layer', name: 'Layer', node_instance_ids: ['capital', 'town', 'fort', 'battle'] }],

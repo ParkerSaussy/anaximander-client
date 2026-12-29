@@ -210,6 +210,7 @@ test('keeps selection highlighted through hover, nodes, movement, and disabled i
     assert.equal(paint.get(`historical-${id}-line:line-color`), '#123456')
     assert.equal(paint.get(`historical-${id}-line:line-opacity`), 0.24)
     assert.equal(paint.get(`historical-${id}-label:text-opacity`), 0.45)
+    assert.equal(paint.get(`historical-${id}-label:icon-opacity`), 0.45)
   }
   const move = (...ids) => {
     features = ids.map((id) => ({ layer: { id } }))
@@ -245,6 +246,8 @@ test('keeps selection highlighted through hover, nodes, movement, and disabled i
   assertHighlight('two', false)
   assert.equal(paint.get('historical-one-label:text-opacity'), 1)
   assert.equal(paint.get('historical-two-label:text-opacity'), 1)
+  assert.equal(paint.get('historical-one-label:icon-opacity'), 1)
+  assert.equal(paint.get('historical-two-label:icon-opacity'), 1)
   move('historical-one-fill')
   assertHighlight('one', true)
   move()

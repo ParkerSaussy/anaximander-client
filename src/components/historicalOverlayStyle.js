@@ -164,6 +164,8 @@ export function enableHistoricalHover(map, entities, initiallyEnabled = true, on
       if (map.getLayer(overlay.label)) {
         map.setPaintProperty(overlay.label, 'text-opacity',
           selected && overlay !== selected ? MUTED_LABEL_OPACITY : 1)
+        map.setPaintProperty(overlay.label, 'icon-opacity',
+          selected && overlay !== selected ? MUTED_LABEL_OPACITY : 1)
       }
     }
   }

@@ -21,6 +21,7 @@ import { installBundledMapData } from './bundledMapData'
 import { registerNodeIcons } from './nodeIcons'
 import { fitNodePopupInView } from './nodePopupViewport'
 import { viewLayerStyle } from './viewLayerStyle'
+import { applyLayerLabelMode } from './layerLabelMode'
 import { HISTORICAL_ENTITIES } from '../data/historicalEntities'
 import cities from '../data/cities.json'
 import { buildViewData, getViewInstances, prepareContext, visibleViewNodes } from '../data/viewInstances'
@@ -44,6 +45,7 @@ const COUNTRY_BORDER_LAYER_IDS = ['country-boundaries', 'country-labels']
 const CITY_LAYER_IDS = ['city-circles', 'city-icons', 'city-battle-backgrounds', 'city-icon-hover-halos', 'city-icon-halos', 'city-labels', CITY_INTERACTION_LAYER_ID]
 
 const EMPTY_NODES = { type: 'FeatureCollection', features: [] }
+const EMPTY_LABEL_ENTITIES = []
 const NODE_ICON_PIXELS = ['interpolate', ['linear'], ['get', 'size'], 1, 24, 2, 28, 3, 31, 4, 34, 5, 36]
 const NODE_ICON_SIZE = ['/', NODE_ICON_PIXELS, 24]
 const NODE_HOVER_PROGRESS = ['number', ['feature-state', 'hoverProgress'], 0]
@@ -297,6 +299,12 @@ function MapView({
   const [map, setMap] = useState(null)
   const [isDrawMode, setIsDrawMode] = useState(false)
   const [viewStatus, setViewStatus] = useState(null)
+  const [layerLabelMode, setLayerLabelMode] = useState('text')
+  const [viewLabelData, setViewLabelData] = useState(null)
+  const [labelStatus, setLabelStatus] = useState('')
+  const labelEntities = !context ? HISTORICAL_ENTITIES
+    : viewLabelData?.context === context && viewLabelData.viewId === viewId
+      ? viewLabelData.entities : EMPTY_LABEL_ENTITIES
   const setup = useMemo(() => context ? prepareContext(context) : null, [context])
   const statusMessage = !setup ? '' : viewStatus?.context === context && viewStatus.viewId === viewId
     ? viewStatus.message
@@ -344,6 +352,23 @@ function MapView({
           '<svg viewBox="0 0 20 20" width="16" height="16" focusable="false" aria-hidden="true">' +
           '<rect x="3" y="3" width="14" height="14" rx="1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 2" />' +
           '</svg>',
+      }),
+      'top-right',
+    )
+    instance.addControl(
+      new LayerToggleControl([], {
+        initiallyVisible: false,
+        label: 'Layer Label Mode: Text / Icon',
+        iconClassName: 'layer-label-mode-ctrl',
+        onAriaLabel: 'Layer Label Mode: Icon (switch to Text)',
+        offAriaLabel: 'Layer Label Mode: Text (switch to Icon)',
+        iconSvg:
+          '<svg viewBox="0 0 20 20" width="16" height="16" focusable="false" aria-hidden="true">' +
+          '<rect x="2.5" y="3" width="15" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5" />' +
+          '<circle cx="7" cy="7.5" r="1.5" fill="currentColor" />' +
+          '<path d="m3 15 4-4 3 2 3-5 4 7" fill="none" stroke="currentColor" stroke-width="1.5" />' +
+          '</svg>',
+        onVisibilityChange: (iconMode) => setLayerLabelMode(iconMode ? 'icon' : 'text'),
       }),
       'top-right',
     )
@@ -453,6 +478,24 @@ function MapView({
   }, [map, selectedLayerId])
 
   useEffect(() => {
+    if (!map) return
+    const controller = new AbortController()
+    applyLayerLabelMode(map, labelEntities, layerLabelMode, controller.signal)
+      .then((failed) => {
+        if (!controller.signal.aborted) {
+          setLabelStatus(failed.length ? `${failed.length} layer label icon(s) could not be loaded. Check the image URLs and S3 CORS settings.` : '')
+        }
+      })
+      .catch((error) => {
+        if (!controller.signal.aborted) {
+          console.error('Unable to change layer label mode:', error)
+          setLabelStatus(`Unable to change layer label mode: ${error.message}`)
+        }
+      })
+    return () => controller.abort()
+  }, [map, labelEntities, layerLabelMode])
+
+  useEffect(() => {
     previousLayerCameraRef.current = null
     if (!map || !context) return
 
@@ -463,6 +506,7 @@ function MapView({
     let hover = null
     const warnings = [...setup.warnings]
     const clearView = () => {
+      setViewLabelData(null)
       hover?.remove()
       if (historicalHoverRef.current === hover) historicalHoverRef.current = null
       hover = null
@@ -496,6 +540,7 @@ function MapView({
               addedLayers.push(layer.id)
             }
           }
+          setViewLabelData({ context, viewId, entities: data.entities.filter((entity) => entity.geojson) })
           const updateNodes = (ids) => {
             cityInteractionsRef.current?.setEnabled(false)
             map.getSource('cities').setData(visibleViewNodes(data, new Set(ids)))
@@ -601,8 +646,8 @@ function MapView({
             Zoom Out
           </button>
         )}
-        {statusMessage && (
-          <div className="map-view__status" role="status">{statusMessage}</div>
+        {(statusMessage || labelStatus) && (
+          <div className="map-view__status" role="status">{[statusMessage, labelStatus].filter(Boolean).join(' ')}</div>
         )}
         {/* `closeDrawMode` only dereferences `drawControlRef.current` when
             the callback actually *runs* (from DrawPanel's close button),
