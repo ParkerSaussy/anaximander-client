@@ -31,6 +31,7 @@ test('icon mode hides all text, uses available icons, and text mode restores nam
   assert.equal(layout.get('historical-one-label:text-field'), '')
   assert.equal(layout.get('historical-two-label:text-field'), '')
   assert.equal(layout.get('historical-one-label:icon-image'), 'layer-label-icon:/one.svg')
+  assert.deepEqual(layout.get('historical-one-label:icon-size'), ['interpolate', ['linear'], ['zoom'], 2, 0.75, 5, 0.9, 9, 1])
   assert.equal(layout.get('historical-two-label:icon-image'), '')
   assert.deepEqual(images.get('layer-label-icon:/one.svg'), { image, options: { pixelRatio: 2 } })
   await applyLayerLabelMode(map, entities, 'text', signal, () => { throw new Error('Unexpected image request') })

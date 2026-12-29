@@ -35,7 +35,9 @@ The map currently supports:
   The right-side **Layer Label Mode** toggle switches between **Text** (the
   default layer names) and **Icon** (`label_icon_url`, instance first, then
   base layer). Icon mode shows neither name nor icon when no icon URL exists.
-  Icons retain their aspect ratio within 48px and follow layer visibility and
+  Icons retain their aspect ratio and grow smoothly with zoom, from 36px at
+  zoom 2 to 43px at zoom 5 and a maximum of 48px at zoom 9.
+  They follow layer visibility and
   selection dimming. The mode stays selected when changing context or view.
   SVG images are rasterized for MapLibre; external image hosts must allow
   cross-origin GET requests. Failed icon loads are reported on the map.

@@ -46,6 +46,7 @@ export async function applyLayerLabelMode(map, entities, mode, signal, loadIcon 
       }
       if (!signal.aborted && map.getLayer(id)) {
         map.setLayoutProperty(id, 'icon-image', imageId)
+        map.setLayoutProperty(id, 'icon-size', ['interpolate', ['linear'], ['zoom'], 2, 0.75, 5, 0.9, 9, 1])
         map.setLayoutProperty(id, 'icon-padding', 4)
       }
       return null
