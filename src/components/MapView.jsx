@@ -647,7 +647,22 @@ function MapView({
           </button>
         )}
         {(statusMessage || labelStatus) && (
-          <div className="map-view__status" role="status">{[statusMessage, labelStatus].filter(Boolean).join(' ')}</div>
+          <div className="map-view__status" role="status">
+            <span>{[statusMessage, labelStatus].filter(Boolean).join(' ')}</span>
+            <button
+              type="button"
+              className="map-view__status-close"
+              aria-label="Dismiss map message"
+              onClick={() => {
+                setLabelStatus('')
+                setViewStatus({ context, viewId, message: '' })
+              }}
+            >
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path d="m4 4 8 8M12 4l-8 8" fill="none" stroke="currentColor" strokeWidth="1.5" />
+              </svg>
+            </button>
+          </div>
         )}
         {/* `closeDrawMode` only dereferences `drawControlRef.current` when
             the callback actually *runs* (from DrawPanel's close button),

@@ -202,6 +202,9 @@
 
 .map-view__status {
   position: absolute;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
   z-index: 3;
   bottom: 40px;
   left: 50%;
@@ -212,7 +215,30 @@
   background: #fff;
   border-radius: 4px;
   font-size: 13px;
-  pointer-events: none;
+  pointer-events: auto;
+}
+
+.map-view__status-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 3px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.map-view__status-close:hover {
+  background: #e7eef9;
+}
+
+.map-view__status-close svg {
+  width: 16px;
+  height: 16px;
 }
 
 .layer-toggle-ctrl {

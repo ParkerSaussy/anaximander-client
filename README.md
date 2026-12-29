@@ -39,6 +39,7 @@ The map currently supports:
   selection dimming. The mode stays selected when changing context or view.
   SVG images are rasterized for MapLibre; external image hosts must allow
   cross-origin GET requests. Failed icon loads are reported on the map.
+  Map messages have an X button to dismiss them; new failures are still reported.
   For the public image bucket, merge this read-only rule into its S3 CORS
   configuration (it does not change object permissions):
 
