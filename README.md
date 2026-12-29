@@ -62,6 +62,7 @@ The map currently supports:
   When available, an image appears below the title in a responsive
   3:2 frame reserved from the start to prevent loading-related resizing.
   A spinner appears while loading; images fit without cropping or distortion.
+  After loading, shorter images shrink the frame to their actual aspect ratio.
   Instance images override base node images; failed images show an error message.
   Node details show the base node's
   `description_long` first, followed by a thin grey divider and the instance's

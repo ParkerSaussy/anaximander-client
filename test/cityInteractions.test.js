@@ -7,7 +7,7 @@ const document = {
   createElementNS(_namespace, tag) { return this.createElement(tag) },
   createElement(tag) {
     return {
-      tag, children: [], listeners: {},
+      tag, children: [], listeners: {}, style: {},
       append(...nodes) { this.children.push(...nodes) },
       addEventListener(event, handler) { this.listeners[event] = handler },
       setAttribute(name, value) { this[name] = value },
@@ -276,11 +276,22 @@ test('node popup reserves an image frame below the title and handles loading and
   assert.equal(title.textContent, 'Node')
   assert.equal(description.textContent, 'History')
   assert.equal(image.hidden, true)
+  image.naturalWidth = 1200
+  image.naturalHeight = 400
   image.listeners.load()
+  assert.equal(frame.style.aspectRatio, '3')
   assert.equal(image.hidden, false)
   assert.equal(loading.removed, true)
   assert.equal(frame['aria-busy'], 'false')
   assert.equal(popup.content.children[1], frame)
+
+  activate('/portrait.jpg')
+  const portraitFrame = popup.content.children[1]
+  const portraitImage = portraitFrame.children[1]
+  portraitImage.naturalWidth = 400
+  portraitImage.naturalHeight = 1200
+  portraitImage.listeners.load()
+  assert.equal(portraitFrame.style.aspectRatio, '1.5')
 
   activate('/broken.jpg')
   const failedFrame = popup.content.children[1]

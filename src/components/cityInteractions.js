@@ -143,6 +143,9 @@ export function enableCityInteractions(map, popup, hoverPopup, initiallyEnabled 
       image.alt = feature.properties.name
       image.hidden = true
       image.addEventListener('load', () => {
+        if (image.naturalWidth > 0 && image.naturalHeight > 0) {
+          frame.style.aspectRatio = String(Math.max(1.5, image.naturalWidth / image.naturalHeight))
+        }
         loading.remove()
         image.hidden = false
         frame.setAttribute('aria-busy', 'false')
