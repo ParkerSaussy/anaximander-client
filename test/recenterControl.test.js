@@ -23,6 +23,7 @@ test('recenter stays disabled without a context camera and returns to the latest
     if (previousDocument === undefined) delete globalThis.document
     else globalThis.document = previousDocument
   })
+
   const calls = []
   const control = new RecenterControl()
   const container = control.onAdd({ easeTo: (options) => calls.push(options) })
@@ -50,4 +51,20 @@ test('recenter stays disabled without a context camera and returns to the latest
   button.click()
   assert.equal(calls.length, 3)
   assert.equal(container.removed, true)
+})
+
+test('closes node details before recentering, but not when no camera is available', () => {
+  const calls = []
+  const control = new RecenterControl(() => calls.push('close details'))
+  control._map = { easeTo: () => calls.push('recenter') }
+  control._onClick()
+  assert.deepEqual(calls, [])
+
+  control.setCamera({ center: [130, 37.5], zoom: 4.4 })
+  control._onClick()
+  assert.deepEqual(calls, ['close details', 'recenter'])
+
+  control.setCamera(null)
+  control._onClick()
+  assert.deepEqual(calls, ['close details', 'recenter'])
 })

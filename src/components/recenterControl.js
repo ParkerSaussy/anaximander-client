@@ -1,6 +1,7 @@
 export class RecenterControl {
-  constructor() {
+  constructor(onBeforeRecenter) {
     this._camera = null
+    this._onBeforeRecenter = onBeforeRecenter
     this._onClick = this._onClick.bind(this)
   }
 
@@ -36,7 +37,9 @@ export class RecenterControl {
   }
 
   _onClick() {
-    if (this._camera) this._map.easeTo({ ...this._camera, duration: 900 })
+    if (!this._camera) return
+    this._onBeforeRecenter?.()
+    this._map.easeTo({ ...this._camera, duration: 900 })
   }
 
   onRemove() {

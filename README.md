@@ -131,6 +131,9 @@ The map currently supports:
   Clicking the current breadcrumb expands the panel without changing selection.
   A prominent "Zoom Out" button beside the right-side controls performs the
   same return action while layer details are selected (except in draw mode).
+  Node detail popups close on Zoom Out, ancestor breadcrumb navigation,
+  recentering, and context or View changes, but stay open during ordinary
+  panning and zooming.
   On narrow screens, the details panel sits below it to avoid overlap.
   Missing or failed images are indicated in the frame.
   Until a context is selected, the map displays the bundled historical

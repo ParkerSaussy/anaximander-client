@@ -337,7 +337,7 @@ function MapView({
     }
 
     instance.addControl(new NavigationControl(), 'top-right')
-    const recenterControl = new RecenterControl()
+    const recenterControl = new RecenterControl(() => cityInteractionsRef.current?.closeDetails())
     recenterControlRef.current = recenterControl
     instance.addControl(recenterControl, 'top-right')
     instance.addControl(
@@ -497,6 +497,7 @@ function MapView({
 
   useEffect(() => {
     previousLayerCameraRef.current = null
+    cityInteractionsRef.current?.closeDetails()
     if (!map || !context) return
 
     const controller = new AbortController()
@@ -624,6 +625,7 @@ function MapView({
     }
     try {
       const { center, zoom, bearing, pitch, roll } = previous
+      cityInteractionsRef.current?.closeDetails()
       map.easeTo({ center, zoom, bearing, pitch, roll, duration: 900 })
       previousLayerCameraRef.current = null
       onSelectLayer?.(null)
