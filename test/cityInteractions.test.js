@@ -4,6 +4,7 @@ import { enableCityInteractions } from '../src/components/cityInteractions.js'
 
 const document = {
   defaultView: { matchMedia: () => ({ matches: true }) },
+  createElementNS(_namespace, tag) { return this.createElement(tag) },
   createElement(tag) {
     return {
       tag, children: [], listeners: {},
@@ -293,6 +294,42 @@ test('node popup reserves an image frame below the title and handles loading and
   assert.equal(failedFrame['aria-busy'], 'false')
   activate(null)
   assert.deepEqual(popup.content.children.map(({ tag }) => tag), ['strong', 'p'])
+})
+
+test('node titles link to valid detail URLs in a protected new tab and omit missing or unsafe URLs', (t) => {
+  const handlers = {}
+  const map = {
+    getCanvas: () => ({ style: {}, ownerDocument: document }),
+    on: (event, layer, handler) => { handlers[handler ? `${event}:${layer}` : event] = handler ?? layer },
+  }
+  const popup = {
+    isOpen: () => false,
+    setLngLat() { return this },
+    setDOMContent(content) { this.content = content; return this },
+    addTo() { return this },
+  }
+  enableCityInteractions(map, popup, createHoverPopup())
+  const activate = (detail_url) => handlers['click:city-hit-targets']({
+    features: [{ id: 0, geometry: { coordinates: [0, 0] }, properties: { name: 'Castle', detail_url } }],
+    lngLat: { lng: 0 },
+  })
+  activate('https://example.com/castle')
+  const title = popup.content.children[0]
+  const link = title.children[0]
+  assert.equal(title.textContent, 'Castle')
+  assert.equal(link.tag, 'a')
+  assert.equal(link.href, 'https://example.com/castle')
+  assert.equal(link.target, '_blank')
+  assert.equal(link.rel, 'noopener noreferrer')
+  assert.equal(link['aria-label'], 'Open details for Castle in a new tab')
+  assert.equal(link.children[0].tag, 'svg')
+  assert.equal(link.children[0]['aria-hidden'], 'true')
+  const warning = t.mock.method(console, 'warn', () => {})
+  for (const url of [null, '', 'javascript:alert(1)', 'not a URL']) {
+    activate(url)
+    assert.equal(popup.content.children[0].children.length, 0)
+  }
+  assert.equal(warning.mock.calls.length, 2)
 })
 
 test('overlapping hit targets select the closest node in the visible world copy', () => {

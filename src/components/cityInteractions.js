@@ -99,6 +99,32 @@ export function enableCityInteractions(map, popup, hoverPopup, initiallyEnabled 
     const title = document.createElement('strong')
     title.className = 'city-popup__title'
     title.textContent = feature.properties.name
+    const detailUrl = feature.properties.detail_url
+    if (detailUrl) {
+      if (URL.canParse(detailUrl) && ['https:', 'http:'].includes(new URL(detailUrl).protocol)) {
+        const link = document.createElement('a')
+        link.className = 'city-popup__detail-link'
+        link.href = detailUrl
+        link.target = '_blank'
+        link.rel = 'noopener noreferrer'
+        link.setAttribute('aria-label', `Open details for ${feature.properties.name} in a new tab`)
+        link.title = 'Open in a new tab'
+        const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+        icon.setAttribute('viewBox', '0 0 16 16')
+        icon.setAttribute('aria-hidden', 'true')
+        icon.setAttribute('focusable', 'false')
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+        path.setAttribute('d', 'M9 2h5v5M14 2 7 9M6 3H3v10h10v-3')
+        path.setAttribute('fill', 'none')
+        path.setAttribute('stroke', 'currentColor')
+        path.setAttribute('stroke-width', '1.5')
+        icon.append(path)
+        link.append(icon)
+        title.append(link)
+      } else {
+        console.warn(`Invalid detail URL for ${feature.properties.name}:`, detailUrl)
+      }
+    }
     content.append(title)
     if (feature.properties.image_url) {
       const frame = document.createElement('div')

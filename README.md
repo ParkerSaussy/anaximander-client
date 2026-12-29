@@ -53,7 +53,9 @@ The map currently supports:
   settlements. All types start selected. Hovering a node shows its name and brightens its outline,
   widening the white highlight on non-capital nodes,
   and clicking one opens its details with a larger title opposite the close
-  button. If the popup would extend beyond the visible map, the map smoothly
+  button. An external-link icon beside the title opens an available `detail_url`
+  in a new tab (instance first, then base node; HTTP/HTTPS only).
+  If the popup would extend beyond the visible map, the map smoothly
   pans to bring it into view with about 16px of padding, also avoiding the
   ContextPanel's current footprint. Oversized popups scroll
   internally; reduced-motion preferences disable the pan animation.

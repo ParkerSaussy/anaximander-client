@@ -181,6 +181,18 @@ test('node images prefer the instance and fall back to the base node', () => {
   assert.deepEqual(features.map(({ properties }) => properties.image_url), ['/instance.jpg', '/base.jpg', null])
 })
 
+test('node detail URLs prefer the instance and fall back to the base node', () => {
+  const { features } = buildViewData({
+    layer_instances: [{ id: 'layer', name: 'Layer', node_instance_ids: ['override', 'base', 'missing'] }],
+    node_instances: [
+      { id: 'override', name: 'Override', detail_url: 'https://example.com/instance', node: { lat: 1, long: 1, size: 2, detail_url: 'https://example.com/base' } },
+      { id: 'base', name: 'Base', node: { lat: 1, long: 1, size: 2, detail_url: 'https://example.com/base' } },
+      { id: 'missing', name: 'Missing', node: { lat: 1, long: 1, size: 2 } },
+    ],
+  })
+  assert.deepEqual(features.map(({ properties }) => properties.detail_url), ['https://example.com/instance', 'https://example.com/base', null])
+})
+
 test('uses circles for settlements and preserves icons for other node types', () => {
   const data = buildViewData({
     layer_instances: [{ id: 'layer', name: 'Layer', node_instance_ids: ['capital', 'town', 'fort', 'battle'] }],

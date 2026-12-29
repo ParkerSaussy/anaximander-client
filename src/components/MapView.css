@@ -84,6 +84,27 @@
   color: #666;
 }
 
+.city-popup__detail-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-left: 4px;
+  vertical-align: middle;
+  color: inherit;
+  border-radius: 3px;
+}
+
+.city-popup__detail-link:hover {
+  background: #e7eef9;
+}
+
+.city-popup__detail-link svg {
+  width: 14px;
+  height: 14px;
+}
+
 .city-popup__description {
   margin: 0;
   white-space: pre-line;
