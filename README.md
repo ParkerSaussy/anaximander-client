@@ -123,7 +123,8 @@ The map currently supports:
   description. If only one description is available, it appears without a
   divider. Instance images override base layer images when provided.
   A clickable Context/View > Layer breadcrumb reflects the current detail
-  hierarchy. Clicking Context/View from layer details clears the layer
+  hierarchy only while layer details are open; it is hidden at the top-level
+  Context/View details. Clicking Context/View from layer details clears the layer
   selection, keeps the selected View, and restores the context and timeline, smoothly returning
   to the camera saved before entering layer details, including its zoom and
   orientation. Switching between layers keeps that original return camera;

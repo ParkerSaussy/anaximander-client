@@ -145,28 +145,30 @@ function ContextPanel({ context, selectedViewId, selectedLayer, onClearLayer, on
             </svg>
           </button>
         </h2>
-        <nav className="context-panel__breadcrumbs" aria-label="Detail breadcrumb">
-          <ol>
-            {[
-              { name: selectedView ? `${context.name} / ${selectedView.name}` : context.name, ancestor: Boolean(selectedLayer) },
-              ...(selectedLayer ? [{ name: selectedLayer.name, ancestor: false }] : []),
-            ].map((step, index, steps) => (
-              <li key={index}>
-                {index > 0 && <span className="context-panel__breadcrumb-separator" aria-hidden="true">/</span>}
-                <button
-                  type="button"
-                  aria-current={index === steps.length - 1 ? 'page' : undefined}
-                  onClick={() => {
-                    if (step.ancestor) onClearLayer()
-                    setExpanded(true)
-                  }}
-                >
-                  {step.name}
-                </button>
-              </li>
-            ))}
-          </ol>
-        </nav>
+        {selectedLayer && (
+          <nav className="context-panel__breadcrumbs" aria-label="Detail breadcrumb">
+            <ol>
+              {[
+                { name: selectedView ? `${context.name} / ${selectedView.name}` : context.name, ancestor: true },
+                { name: selectedLayer.name, ancestor: false },
+              ].map((step, index, steps) => (
+                <li key={index}>
+                  {index > 0 && <span className="context-panel__breadcrumb-separator" aria-hidden="true">/</span>}
+                  <button
+                    type="button"
+                    aria-current={index === steps.length - 1 ? 'page' : undefined}
+                    onClick={() => {
+                      if (step.ancestor) onClearLayer()
+                      setExpanded(true)
+                    }}
+                  >
+                    {step.name}
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
       </div>
       <div
         id={contentId}

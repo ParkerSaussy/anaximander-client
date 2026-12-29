@@ -22,8 +22,8 @@ test('shows the selected view name and description below the timeline', async (t
   }))
 
   const first = render('one')
-  assert.match(first, /<nav[^>]*aria-label="Detail breadcrumb"><ol><li><button type="button" aria-current="page">Context \/ First view<\/button><\/li><\/ol><\/nav>/)
-  assert.match(render(null), /<nav[^>]*aria-label="Detail breadcrumb"><ol><li><button type="button" aria-current="page">Context<\/button><\/li><\/ol><\/nav>/)
+  assert.doesNotMatch(first, /aria-label="Detail breadcrumb"|context-panel__breadcrumbs/)
+  assert.doesNotMatch(render(null), /aria-label="Detail breadcrumb"|context-panel__breadcrumbs/)
   assert.match(first, /aria-label="Context description" tabindex="0"/)
   assert.match(first, /aria-label="View description" tabindex="0"/)
   assert.match(first, /<\/ol><\/div><\/div><section[^>]*><h3[^>]*>First view<\/h3><div[^>]*aria-label="View description"[^>]*><p[^>]*>First description<\/p><button[^>]*aria-label="Scroll to bottom of view description"/)
