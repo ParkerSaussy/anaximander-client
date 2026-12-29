@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-28T21:28:44.342Z",
+  "exportedAt": "2026-12-29T01:30:00.483Z",
   "responses": {
     "/": "Anaximander server is running",
     "/health": {
       "status": "ok",
       "data_source": "snapshot",
-      "snapshot_exported_at": "2026-12-28T21:28:44.342Z"
+      "snapshot_exported_at": "2026-12-29T01:30:00.483Z"
     },
     "/api/test": {
       "status": "ok",
       "data_source": "snapshot",
-      "snapshot_exported_at": "2026-12-28T21:28:44.342Z",
+      "snapshot_exported_at": "2026-12-29T01:30:00.483Z",
       "message": "Hello from Anaximander server"
     },
     "/api/contexts": {
@@ -43,13 +43,6 @@
               "description_long": "By 1477, a decade of intermittent fighting between the coalitions of Hosokawa Katsumoto and Yamana Sōzen had left much of Kyōto burned, looted, or abandoned. Both leaders had died in 1473, but their followers continued to fight, and the quarrels over family succession and provincial offices that had drawn warriors to the capital were not simply resolved by their deaths.\n\nShogun Ashikaga Yoshimasa had retired in 1473 in favor of his young son Yoshihisa, while the rival claims and alliances around the shogunate continued to shift. In 1477 Ōuchi Masahiro, a major supporter of the Western coalition, withdrew from Kyōto to his western domains. The departure of provincial forces brought the capital's war to a close without a comprehensive peace or a decisive settlement of every underlying dispute.\n\nKyōto's residents faced the work of rebuilding homes, temples, and livelihoods, while warriors returned to regions where local rivalries persisted. The Ashikaga shogunate remained in existence, but its capacity to command provincial lords was weakened; the decades that followed saw the growth of competing regional powers. The war's ending therefore marks a transition into continuing Sengoku conflicts, not an immediate collapse of all central authority."
             },
             {
-              "id": "32c4c5a5-9d7b-46af-a34f-e39048f7a124",
-              "name": "Battle of Okehazama",
-              "index": 3,
-              "timeframe": "1560 CE",
-              "description_long": "In 1560, Oda Nobunaga was consolidating his position in Owari while Imagawa Yoshimoto commanded a powerful domain to the east. Yoshimoto's army advanced into Owari through territory contested by the two houses. Among the Imagawa's subordinate commanders was Matsudaira Motoyasu, the future Tokugawa Ieyasu, whose family lands lay in neighboring Mikawa.\n\nAt Okehazama, Nobunaga struck Yoshimoto's forces with a much smaller army. The attack took place amid a sudden rainstorm, and Yoshimoto was killed in the fighting. The precise course of the action is debated, but the loss of the Imagawa leader transformed the balance of power in the region.\n\nMotoyasu returned to Mikawa and began to establish his independence from the Imagawa, eventually allying with Nobunaga. Nobunaga gained room to expand beyond Owari and, in 1568, entered Kyōto in support of Ashikaga Yoshiaki. Okehazama was a major step in his rise, not the completion of unification: Nobunaga died in 1582, and subsequent campaigns by Toyotomi Hideyoshi and Tokugawa Ieyasu reshaped Japan further."
-            },
-            {
               "id": "5fbaab78-c0a2-481d-8793-f9367d002617",
               "name": "Battle of Nagashino",
               "index": 4,
@@ -62,6 +55,13 @@
               "index": 5,
               "timeframe": "1600 CE",
               "description_long": "After Toyotomi Hideyoshi's death in 1598, his young heir Hideyori depended on a group of powerful regents and administrators to preserve his inheritance. Tensions grew as Tokugawa Ieyasu built alliances and other leaders feared his growing influence. Ishida Mitsunari helped organize a coalition against him, drawing together lords with differing interests and loyalties.\n\nIn 1600 the opposing armies met at Sekigahara in central Japan. Ieyasu's Eastern coalition fought forces associated with the Western coalition, though neither side was exclusively eastern or western. During the battle Kobayakawa Hideaki turned against the Western forces, while other contingents did not commit fully; the Western army broke, and Mitsunari was subsequently captured and executed.\n\nVictory allowed Ieyasu to reward allies and reduce, transfer, or dispossess opponents, creating a more favorable political order. He became shogun in 1603, beginning the Tokugawa or Edo period, but Hideyori and the Toyotomi household remained at Ōsaka. Their final defeat came in the Ōsaka campaigns of 1614–1615, after which Tokugawa rule continued until the nineteenth century."
+            },
+            {
+              "id": "32c4c5a5-9d7b-46af-a34f-e39048f7a124",
+              "name": "Battle of Okehazama",
+              "index": 3,
+              "timeframe": "1560 CE",
+              "description_long": "In 1560, Oda Nobunaga was consolidating his position in Owari while Imagawa Yoshimoto commanded a powerful domain to the east. Yoshimoto's army advanced into Owari through territory contested by the two houses. Among the Imagawa's subordinate commanders was Matsudaira Motoyasu, the future Tokugawa Ieyasu, whose family lands lay in neighboring Mikawa.\n\nAt Okehazama, Nobunaga struck Yoshimoto's forces with a much smaller army. The attack took place amid a sudden rainstorm, and Yoshimoto was killed in the fighting. The precise course of the action is debated, but the loss of the Imagawa leader transformed the balance of power in the region.\n\nMotoyasu returned to Mikawa and began to establish his independence from the Imagawa, eventually allying with Nobunaga. Nobunaga gained room to expand beyond Owari and, in 1568, entered Kyōto in support of Ashikaga Yoshiaki. Okehazama was a major step in his rise, not the completion of unification: Nobunaga died in 1582, and subsequent campaigns by Toyotomi Hideyoshi and Tokugawa Ieyasu reshaped Japan further."
             },
             {
               "id": "56e10b9e-7816-472d-903f-dbdc219a0da2",
@@ -564,12 +564,12 @@
             "layer_type_id": "1baec9bc-11c4-4652-a986-970330af3704"
           },
           "node_instance_ids": [
+            "dd8744f7-8787-49bd-9153-abb563844f14",
             "a9a04289-0b4c-4489-8e4f-984da156316c",
             "753825e9-24a6-41fa-80df-a282333e8726",
             "674f28bb-8403-4016-a947-d1ca232ebcec",
             "f3e0cb71-0470-42b6-a59d-55a40a508d03",
-            "7dca498a-5826-466b-b2e8-b4ae131e1bf5",
-            "dd8744f7-8787-49bd-9153-abb563844f14"
+            "7dca498a-5826-466b-b2e8-b4ae131e1bf5"
           ]
         },
         {
@@ -7944,16 +7944,16 @@
             "layer_type_id": "1baec9bc-11c4-4652-a986-970330af3704"
           },
           "node_instance_ids": [
+            "322adbd4-922a-40a6-8ea4-b0ba9cae453d",
+            "dbadb27b-d4e1-44c7-9ea7-40ade02a8944",
+            "30662a7b-b254-4a13-a163-d21575f0ae27",
+            "fef94b8f-7515-40e6-a7c2-7228a9ac9bcd",
+            "6b381a4d-048f-4969-ab65-a800be5528ef",
+            "e57af790-995d-4d58-b746-d491096353e9",
             "8d3206e3-6ae6-4e45-8e4e-3f3ce95377bf",
             "48d488d0-644c-451b-a4f8-e12237dca431",
             "58d6e296-d3aa-4e89-b08a-3e3c75e774dd",
-            "fef94b8f-7515-40e6-a7c2-7228a9ac9bcd",
-            "d5581e62-b61f-4b96-bf88-298a15924209",
-            "6b381a4d-048f-4969-ab65-a800be5528ef",
-            "e57af790-995d-4d58-b746-d491096353e9",
-            "322adbd4-922a-40a6-8ea4-b0ba9cae453d",
-            "dbadb27b-d4e1-44c7-9ea7-40ade02a8944",
-            "30662a7b-b254-4a13-a163-d21575f0ae27"
+            "d5581e62-b61f-4b96-bf88-298a15924209"
           ]
         },
         {
@@ -16265,12 +16265,12 @@
             "layer_type_id": "1baec9bc-11c4-4652-a986-970330af3704"
           },
           "node_instance_ids": [
-            "36b33a2e-896c-489e-a2d5-28ca2137308c",
-            "f6aecc25-ff62-40b1-9f4a-fe3611c23bc4",
             "e309d8f6-725a-43ee-a4ba-e829ce480572",
             "1c5b8124-cd98-492e-9c1a-10dcffae7ea9",
             "453b5d37-d111-4c1d-b665-28badbf99b6c",
             "fb9ae48b-1288-436c-8829-8470ceba4b10",
+            "36b33a2e-896c-489e-a2d5-28ca2137308c",
+            "f6aecc25-ff62-40b1-9f4a-fe3611c23bc4",
             "dd8744f7-8787-49bd-9153-abb563844f14",
             "a9a04289-0b4c-4489-8e4f-984da156316c",
             "7222d1dd-1028-4d48-8635-f266a95e8904",
@@ -18581,12 +18581,12 @@
             "layer_type_id": "1baec9bc-11c4-4652-a986-970330af3704"
           },
           "node_instance_ids": [
+            "34aced43-828d-4738-8f35-b9a46e206f0f",
             "c3221f2c-1b56-4438-a07e-a54d8cc951c9",
             "f78bdb92-5e3a-4cf8-9f84-f5a3a8e826c6",
             "fac0a4b2-dc6a-4502-b64c-7be256104797",
-            "baf615ef-debd-4ab5-ba9f-ede75cc0e82b",
             "63826a4b-721a-4988-9d06-334d67bdae16",
-            "34aced43-828d-4738-8f35-b9a46e206f0f"
+            "baf615ef-debd-4ab5-ba9f-ede75cc0e82b"
           ]
         },
         {
@@ -25454,10 +25454,10 @@
             "layer_type_id": "1baec9bc-11c4-4652-a986-970330af3704"
           },
           "node_instance_ids": [
+            "2ef16d86-1d31-4050-a89c-4d069020c6b6",
             "7ab27478-831d-449b-a86c-ed16b962fe18",
             "301e4f76-e987-4320-aaab-89800265a73d",
-            "c6c6df7c-1b09-4faa-acb1-b7984c531a43",
-            "2ef16d86-1d31-4050-a89c-4d069020c6b6"
+            "c6c6df7c-1b09-4faa-acb1-b7984c531a43"
           ]
         },
         {
@@ -26639,6 +26639,7 @@
             "layer_type_id": "1baec9bc-11c4-4652-a986-970330af3704"
           },
           "node_instance_ids": [
+            "d3000a7c-ff62-4dc3-8ca9-829015a7ac68",
             "a68335fa-5fd5-45af-a0ac-9451b58a2647",
             "abb66584-c27e-4908-8bd3-db9cd0870ce9",
             "227b2cfa-6497-45c7-861a-5f77a3bf79a7",
@@ -26646,8 +26647,7 @@
             "36eb5269-66d8-426c-af38-69dac4c80ada",
             "dd279f8d-e799-4113-a86f-63880bdf3943",
             "0603744d-5182-4696-9198-4760d550cf51",
-            "10a7b163-c444-4f2a-80fa-65f0709aed29",
-            "d3000a7c-ff62-4dc3-8ca9-829015a7ac68"
+            "10a7b163-c444-4f2a-80fa-65f0709aed29"
           ]
         },
         {
@@ -38082,6 +38082,8 @@
             "layer_type_id": "1baec9bc-11c4-4652-a986-970330af3704"
           },
           "node_instance_ids": [
+            "1b7b2951-62fd-41dc-9fca-e6cf01d4cd05",
+            "1fc9e59f-a48a-4626-9582-3cc88cba09a6",
             "ceb091de-e26f-4301-8eec-f07313e2df19",
             "05b15813-6e22-47e2-8c61-d9674c97acaa",
             "9afb0ce8-5ab7-4846-abfe-561c2a8a161c",
@@ -38089,9 +38091,7 @@
             "40fa8443-9355-4ebc-9cbb-5f326d529c8c",
             "3b98fb97-b488-4dc5-8f47-9e2ecf25a0ee",
             "11d18942-0533-4e5c-9dee-29c02e853e02",
-            "f826b29f-afba-42f3-85d3-ce8cf52c52bf",
-            "1b7b2951-62fd-41dc-9fca-e6cf01d4cd05",
-            "1fc9e59f-a48a-4626-9582-3cc88cba09a6"
+            "f826b29f-afba-42f3-85d3-ce8cf52c52bf"
           ]
         },
         {
@@ -47005,13 +47005,13 @@
             "layer_type_id": "1baec9bc-11c4-4652-a986-970330af3704"
           },
           "node_instance_ids": [
+            "c3a7650f-2fef-4a48-9d8d-ddda7b094be2",
             "27605830-b2e8-45ad-8d11-9172bcad612c",
-            "02fe83bc-df28-4005-9562-8d043d22f7e0",
-            "b6de633c-f2ee-46b4-ac4b-7d9a02ba9e69",
-            "c44649c3-313b-4a42-8949-e971bed9776b",
             "5de53ce4-680a-4dcd-be60-979172a40ff2",
             "154f1b37-13ec-4777-9582-fdd24faf6c9a",
-            "c3a7650f-2fef-4a48-9d8d-ddda7b094be2"
+            "02fe83bc-df28-4005-9562-8d043d22f7e0",
+            "b6de633c-f2ee-46b4-ac4b-7d9a02ba9e69",
+            "c44649c3-313b-4a42-8949-e971bed9776b"
           ]
         },
         {
@@ -47557,12 +47557,12 @@
             "layer_type_id": "1baec9bc-11c4-4652-a986-970330af3704"
           },
           "node_instance_ids": [
+            "3d600099-e5bf-44a6-b785-47969ba97f92",
+            "b4a4da3a-b2d6-43c9-b7c1-a984875cadad",
             "e048253a-60a6-4c7a-bb42-0f934290f1de",
             "814ad870-5ee3-4df8-8b14-b93b7b5ca92c",
             "d6ff8dc7-4823-4a53-8d7a-c2cd8ada2034",
-            "eb53fc77-e588-4086-a9c6-3bd9ab40306d",
-            "3d600099-e5bf-44a6-b785-47969ba97f92",
-            "b4a4da3a-b2d6-43c9-b7c1-a984875cadad"
+            "eb53fc77-e588-4086-a9c6-3bd9ab40306d"
           ]
         },
         {
@@ -53612,11 +53612,11 @@
             "layer_type_id": "1baec9bc-11c4-4652-a986-970330af3704"
           },
           "node_instance_ids": [
-            "67194db6-c234-403d-8ae6-e83df4ca45f1",
             "a667c3e9-f1bf-46de-9a93-a53772bf4777",
             "860f68cb-78c3-48c9-8774-85ef7507368d",
             "09353a4c-e1f5-4c3c-82a8-4c86a831d4f0",
-            "3b8f801b-e7ef-4cd9-ae46-8fbb90b10caa"
+            "3b8f801b-e7ef-4cd9-ae46-8fbb90b10caa",
+            "67194db6-c234-403d-8ae6-e83df4ca45f1"
           ]
         },
         {
@@ -55714,9 +55714,9 @@
             "layer_type_id": "1baec9bc-11c4-4652-a986-970330af3704"
           },
           "node_instance_ids": [
-            "a2fbd5b7-cd67-47c1-a338-380f3f36eb38",
             "5083a621-9f54-4b01-8a45-7d4987014dbe",
             "ff2fbf7b-05b1-42ee-9361-804ef53f6a8b",
+            "a2fbd5b7-cd67-47c1-a338-380f3f36eb38",
             "9f857993-dfdf-4718-b598-1d7e4772721f",
             "0f41afd6-b950-47fe-a94e-8d2ddffecb20",
             "f61488e3-464d-4cfa-aea5-c9c76d915209"
@@ -57011,45 +57011,6 @@
           }
         },
         {
-          "id": "8d3206e3-6ae6-4e45-8e4e-3f3ce95377bf",
-          "slug": "battle-of-goryo-1467",
-          "name": "Battle of Goryō (1467)",
-          "description_long": "In 1467, Hatakeyama Yoshinari defeated his rival Hatakeyama Masanaga near Kami-Goryō Shrine in Kyōto. Their struggle over leadership of the Hatakeyama house was entwined with rivalries at the Ashikaga court and helped precipitate the wider Ōnin War.",
-          "image_url": null,
-          "detail_url": null,
-          "alternate_spellings": [
-            "Goryo gassen",
-            "Battle of Kami-Goryō Shrine"
-          ],
-          "createdAt": "2026-12-22T06:58:08.574Z",
-          "updatedAt": "2026-12-24T22:50:20.841Z",
-          "node_id": "f6d748df-da13-4837-8684-e171a29043bf",
-          "node": {
-            "id": "f6d748df-da13-4837-8684-e171a29043bf",
-            "slug": "battle-of-goryo-1467",
-            "name": "Battle of Goryō (1467)",
-            "lat": 35.0365,
-            "long": 135.761694,
-            "description_long": "In 1467, Hatakeyama Yoshinari defeated his rival Hatakeyama Masanaga at Kami-Goryō Shrine in Kyōto. The clash preceded and helped trigger the broader Ōnin War.\n\nThe marker represents the shrine area, not an exact battlefield boundary.",
-            "founded": null,
-            "size": 4,
-            "image_url": null,
-            "detail_url": null,
-            "createdAt": "2026-12-22T06:58:08.466Z",
-            "updatedAt": "2026-12-22T09:00:06.823Z",
-            "node_type_id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
-            "node_type": {
-              "id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
-              "slug": "battle",
-              "name": "Battle",
-              "description": "A combat between armed forces.",
-              "icon_name": "swords",
-              "createdAt": "2026-12-21T19:42:43.246Z",
-              "updatedAt": "2026-12-21T19:42:43.246Z"
-            }
-          }
-        },
-        {
           "id": "f3e0cb71-0470-42b6-a59d-55a40a508d03",
           "slug": "battle-of-kamigyo-1467",
           "name": "Battle of Kamigyō (1467)",
@@ -57089,45 +57050,6 @@
           }
         },
         {
-          "id": "11d18942-0533-4e5c-9dee-29c02e853e02",
-          "slug": "battle-of-higashi-iwakura-1467",
-          "name": "Battle of Higashi-Iwakura (1467)",
-          "description_long": "In 1467, forces under Ōuchi Masahiro attacked eastern troops in the hills near Nanzen-ji as they tried to reach their allies in Kyōto. The Ōuchi leader had brought reinforcements from western Japan to Yamana Sōzen's coalition.",
-          "image_url": null,
-          "detail_url": null,
-          "alternate_spellings": [
-            "Battle of Higashi Iwakura",
-            "Fighting near Nanzen-ji"
-          ],
-          "createdAt": "2026-12-22T06:58:08.574Z",
-          "updatedAt": "2026-12-24T22:50:20.841Z",
-          "node_id": "bbb0cfe9-7597-446d-b9c8-76c681fb5306",
-          "node": {
-            "id": "bbb0cfe9-7597-446d-b9c8-76c681fb5306",
-            "slug": "battle-of-higashi-iwakura-1467",
-            "name": "Battle of Higashi-Iwakura (1467)",
-            "lat": 35.011983,
-            "long": 135.794389,
-            "description_long": "In 1467, western forces attacked eastern troops in the Higashi-Iwakura and Nanzen-ji hills as the latter tried to reach their allies in Kyōto.\n\nThe marker uses Nanzen-ji as an approximate landmark for fighting over a wider area.",
-            "founded": null,
-            "size": 3,
-            "image_url": null,
-            "detail_url": null,
-            "createdAt": "2026-12-22T06:58:08.466Z",
-            "updatedAt": "2026-12-22T09:00:06.878Z",
-            "node_type_id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
-            "node_type": {
-              "id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
-              "slug": "battle",
-              "name": "Battle",
-              "description": "A combat between armed forces.",
-              "icon_name": "swords",
-              "createdAt": "2026-12-21T19:42:43.246Z",
-              "updatedAt": "2026-12-21T19:42:43.246Z"
-            }
-          }
-        },
-        {
           "id": "7dca498a-5826-466b-b2e8-b4ae131e1bf5",
           "slug": "battle-of-shokokuji-1467",
           "name": "Battle of Shōkoku-ji (1467)",
@@ -57154,239 +57076,6 @@
             "detail_url": null,
             "createdAt": "2026-12-22T06:58:08.466Z",
             "updatedAt": "2026-12-22T09:00:06.908Z",
-            "node_type_id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
-            "node_type": {
-              "id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
-              "slug": "battle",
-              "name": "Battle",
-              "description": "A combat between armed forces.",
-              "icon_name": "swords",
-              "createdAt": "2026-12-21T19:42:43.246Z",
-              "updatedAt": "2026-12-21T19:42:43.246Z"
-            }
-          }
-        },
-        {
-          "id": "36b33a2e-896c-489e-a2d5-28ca2137308c",
-          "slug": "capture-of-funaokayama-castle-1468",
-          "name": "Capture of Funaokayama Castle (1468)",
-          "description_long": "In 1468, Hosokawa Katsumoto's eastern forces seized a western position at Funaokayama in northern Kyōto while its defenders were away. The hill was one of the positions contested as the war continued beyond its outbreak.",
-          "image_url": null,
-          "detail_url": null,
-          "alternate_spellings": [
-            "Capture of Funaoka-yama Castle",
-            "Capture of Funaokayama"
-          ],
-          "createdAt": "2026-12-22T06:58:08.574Z",
-          "updatedAt": "2026-12-24T22:50:20.841Z",
-          "node_id": "4419a2fd-2698-447a-a9c3-39f4e9abc62e",
-          "node": {
-            "id": "4419a2fd-2698-447a-a9c3-39f4e9abc62e",
-            "slug": "capture-of-funaokayama-castle-1468",
-            "name": "Capture of Funaokayama Castle (1468)",
-            "lat": 35.039,
-            "long": 135.741722,
-            "description_long": "In 1468, Hosokawa Katsumoto's eastern forces seized the western position at Funaokayama in northern Kyōto while its defenders were away.\n\nThe marker uses the approximate hilltop location.",
-            "founded": null,
-            "size": 2,
-            "image_url": null,
-            "detail_url": null,
-            "createdAt": "2026-12-22T06:58:08.466Z",
-            "updatedAt": "2026-12-22T09:00:06.962Z",
-            "node_type_id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
-            "node_type": {
-              "id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
-              "slug": "battle",
-              "name": "Battle",
-              "description": "A combat between armed forces.",
-              "icon_name": "swords",
-              "createdAt": "2026-12-21T19:42:43.246Z",
-              "updatedAt": "2026-12-21T19:42:43.246Z"
-            }
-          }
-        },
-        {
-          "id": "f6aecc25-ff62-40b1-9f4a-fe3611c23bc4",
-          "slug": "horinji-bridge-campaign-1468",
-          "name": "Hōrin-ji Bridge Campaign (1468)",
-          "description_long": "In 1468, Hosokawa retainer Noda Yasutada moved toward the bridgehead near Hōrin-ji to support forces advancing from Tanba toward Kyōto. Western troops blocked the approach, showing how the struggle extended to routes supplying the capital.",
-          "image_url": null,
-          "detail_url": null,
-          "alternate_spellings": [
-            "Hōrinji bridgehead",
-            "Horinji Bridge"
-          ],
-          "createdAt": "2026-12-22T06:58:08.574Z",
-          "updatedAt": "2026-12-24T22:50:20.841Z",
-          "node_id": "1962c658-928b-42c5-99ed-6fcfea952cad",
-          "node": {
-            "id": "1962c658-928b-42c5-99ed-6fcfea952cad",
-            "slug": "horinji-bridge-campaign-1468",
-            "name": "Hōrin-ji Bridge Campaign (1468)",
-            "lat": 35.010236,
-            "long": 135.676975,
-            "description_long": "In 1468, western forces blocked troops advancing from Tanba toward Kyōto, and the Hosokawa retainer Noda Yasutada moved out to the bridgehead near Hōrin-ji to support them.\n\nThe temple is an approximate landmark, not a surveyed combat position.",
-            "founded": null,
-            "size": 2,
-            "image_url": null,
-            "detail_url": null,
-            "createdAt": "2026-12-22T06:58:08.466Z",
-            "updatedAt": "2026-12-22T09:00:06.988Z",
-            "node_type_id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
-            "node_type": {
-              "id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
-              "slug": "battle",
-              "name": "Battle",
-              "description": "A combat between armed forces.",
-              "icon_name": "swords",
-              "createdAt": "2026-12-21T19:42:43.246Z",
-              "updatedAt": "2026-12-21T19:42:43.246Z"
-            }
-          }
-        },
-        {
-          "id": "67194db6-c234-403d-8ae6-e83df4ca45f1",
-          "slug": "attack-on-shiba-yakushido-1469",
-          "name": "Attack on Shiba Yakushidō (1469)",
-          "description_long": "In 1469, eastern troops and warriors from Nishioka attacked Shiba Yakushidō and advanced toward Yamana Sōzen's headquarters in Kyōto. The fighting formed part of the continuing struggle against the Yamana-led western coalition.",
-          "image_url": null,
-          "detail_url": null,
-          "alternate_spellings": [
-            "Shiba Yakushido",
-            "Daikō-ji"
-          ],
-          "createdAt": "2026-12-22T06:58:08.574Z",
-          "updatedAt": "2026-12-24T22:50:20.841Z",
-          "node_id": "9e3361e4-c8f3-43d0-b988-7319a888b78f",
-          "node": {
-            "id": "9e3361e4-c8f3-43d0-b988-7319a888b78f",
-            "slug": "attack-on-shiba-yakushido-1469",
-            "name": "Attack on Shiba Yakushidō (1469)",
-            "lat": 35.029,
-            "long": 135.7515,
-            "description_long": "In 1469, eastern troops and warriors from Nishioka attacked Shiba Yakushidō and advanced toward Yamana Sōzen's headquarters in Kyōto.\n\nThe marker approximates the temple's former area near Kamidachiuri and Horikawa, not its later site.",
-            "founded": null,
-            "size": 2,
-            "image_url": null,
-            "detail_url": null,
-            "createdAt": "2026-12-22T06:58:08.466Z",
-            "updatedAt": "2026-12-22T09:00:07.042Z",
-            "node_type_id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
-            "node_type": {
-              "id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
-              "slug": "battle",
-              "name": "Battle",
-              "description": "A combat between armed forces.",
-              "icon_name": "swords",
-              "createdAt": "2026-12-21T19:42:43.246Z",
-              "updatedAt": "2026-12-21T19:42:43.246Z"
-            }
-          }
-        },
-        {
-          "id": "48d488d0-644c-451b-a4f8-e12237dca431",
-          "slug": "battle-of-nishioka-1469",
-          "name": "Battle of Nishioka (1469)",
-          "description_long": "In 1469, Hatakeyama Yoshinari's western forces defeated eastern-aligned local warriors in Nishioka, southwest of Kyōto. His struggle with the rival Hatakeyama line had helped bring on the Ōnin War and continued beyond the capital.",
-          "image_url": null,
-          "detail_url": null,
-          "alternate_spellings": [
-            "Battle of Nishinooka",
-            "Battle of Nishi-no-oka"
-          ],
-          "createdAt": "2026-12-22T06:58:08.574Z",
-          "updatedAt": "2026-12-24T22:50:20.841Z",
-          "node_id": "92b29015-084d-4790-931b-6b7a2eb6c0a3",
-          "node": {
-            "id": "92b29015-084d-4790-931b-6b7a2eb6c0a3",
-            "slug": "battle-of-nishioka-1469",
-            "name": "Battle of Nishioka (1469)",
-            "lat": 34.94861,
-            "long": 135.69833,
-            "description_long": "In 1469, Hatakeyama Yoshinari's western forces defeated eastern-aligned local warriors in the Nishioka area of Otokuni, southwest of Kyōto.\n\nThe marker uses modern Mukō as a regional approximation, not the precise battlefield.",
-            "founded": null,
-            "size": 3,
-            "image_url": null,
-            "detail_url": null,
-            "createdAt": "2026-12-22T06:58:08.466Z",
-            "updatedAt": "2026-12-22T09:00:07.067Z",
-            "node_type_id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
-            "node_type": {
-              "id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
-              "slug": "battle",
-              "name": "Battle",
-              "description": "A combat between armed forces.",
-              "icon_name": "swords",
-              "createdAt": "2026-12-21T19:42:43.246Z",
-              "updatedAt": "2026-12-21T19:42:43.246Z"
-            }
-          }
-        },
-        {
-          "id": "58d6e296-d3aa-4e89-b08a-3e3c75e774dd",
-          "slug": "siege-of-wakae-castle-1470",
-          "name": "Siege of Wakae Castle (1470)",
-          "description_long": "In 1470, Hatakeyama Yoshinari and his allies besieged Wakae Castle in Kawachi but withdrew without taking it. The castle was a contested position in Yoshinari's struggle with the rival Hatakeyama succession line.",
-          "image_url": null,
-          "detail_url": null,
-          "alternate_spellings": [
-            "Siege of Wakae Castle"
-          ],
-          "createdAt": "2026-12-22T06:58:08.574Z",
-          "updatedAt": "2026-12-24T22:50:20.841Z",
-          "node_id": "7a9c45a4-5f7b-45a1-9712-6cde1c21bf7d",
-          "node": {
-            "id": "7a9c45a4-5f7b-45a1-9712-6cde1c21bf7d",
-            "slug": "siege-of-wakae-castle-1470",
-            "name": "Siege of Wakae Castle (1470)",
-            "lat": 34.654472,
-            "long": 135.603889,
-            "description_long": "In 1470, Hatakeyama Yoshinari and his allies besieged Wakae Castle in Kawachi but failed to take it and withdrew.\n\nThe marker represents the castle site.",
-            "founded": null,
-            "size": 2,
-            "image_url": null,
-            "detail_url": null,
-            "createdAt": "2026-12-22T06:58:08.466Z",
-            "updatedAt": "2026-12-22T09:00:07.094Z",
-            "node_type_id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
-            "node_type": {
-              "id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
-              "slug": "battle",
-              "name": "Battle",
-              "description": "A combat between armed forces.",
-              "icon_name": "swords",
-              "createdAt": "2026-12-21T19:42:43.246Z",
-              "updatedAt": "2026-12-21T19:42:43.246Z"
-            }
-          }
-        },
-        {
-          "id": "d5581e62-b61f-4b96-bf88-298a15924209",
-          "slug": "battle-of-wakae-castle-1477",
-          "name": "Battle of Wakae Castle (1477)",
-          "description_long": "In 1477, Hatakeyama Yoshinari captured Wakae Castle from the forces of his rival Hatakeyama Masanaga. The victory gave Yoshinari an important position in Kawachi as the fighting in Kyōto was drawing to a close.",
-          "image_url": null,
-          "detail_url": null,
-          "alternate_spellings": [
-            "Capture of Wakae Castle",
-            "Battle of Wakae-jō"
-          ],
-          "createdAt": "2026-12-22T06:58:08.574Z",
-          "updatedAt": "2026-12-24T22:50:20.841Z",
-          "node_id": "6de40d64-feb4-46e5-9733-21075a34fff3",
-          "node": {
-            "id": "6de40d64-feb4-46e5-9733-21075a34fff3",
-            "slug": "battle-of-wakae-castle-1477",
-            "name": "Battle of Wakae Castle (1477)",
-            "lat": 34.654472,
-            "long": 135.603889,
-            "description_long": "In 1477, Hatakeyama Yoshinari captured Wakae Castle from the forces of his rival Hatakeyama Masanaga, securing a major position in Kawachi near the end of the Ōnin War.\n\nThe marker represents the castle site.",
-            "founded": null,
-            "size": 4,
-            "image_url": null,
-            "detail_url": null,
-            "createdAt": "2026-12-22T06:58:08.466Z",
-            "updatedAt": "2026-12-22T09:00:07.182Z",
             "node_type_id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
             "node_type": {
               "id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
@@ -57898,6 +57587,44 @@
           }
         },
         {
+          "id": "2b589893-b49f-4f92-b231-87b18ce9129d",
+          "slug": "kori-mutsu",
+          "name": "Kōri",
+          "description_long": "Kōri lay in the Date family's home district and near a route through northern Mutsu. The nearby Kōri-Nishiyama Castle became a Date center in the 16th century, but its later importance and the extent to which local silver mining funded the family do not establish conditions in the 1467 view.",
+          "image_url": null,
+          "detail_url": null,
+          "alternate_spellings": [
+            "Koori"
+          ],
+          "createdAt": "2026-12-28T07:24:51.619Z",
+          "updatedAt": "2026-12-28T07:24:51.619Z",
+          "node_id": "4f3c6e7c-16b7-4d7b-aa77-6f557ae02cfc",
+          "node": {
+            "id": "4f3c6e7c-16b7-4d7b-aa77-6f557ae02cfc",
+            "slug": "kori-mutsu",
+            "name": "Kōri",
+            "lat": 37.84944,
+            "long": 140.51639,
+            "description_long": "Kōri lies in the northern Fukushima basin in the historic Date district of Mutsu, near the Abukuma River and routes toward northern Japan. Its position connected the basin with the corridor toward Shiroishi.\n\nThe area is associated with Kōri-Nishiyama Castle and later developed as a post town on the Ōshū road. The marker uses the modern town-center coordinate, not a surveyed medieval settlement; the castle is represented separately.",
+            "founded": null,
+            "size": 1,
+            "image_url": null,
+            "detail_url": "https://ja.wikipedia.org/wiki/%E6%A1%91%E6%8A%98%E7%94%BA",
+            "createdAt": "2026-12-28T07:24:51.588Z",
+            "updatedAt": "2026-12-28T07:24:51.588Z",
+            "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
+            "node_type": {
+              "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
+              "slug": "town-city-settlement",
+              "name": "Town/City/Settlement",
+              "description": "A populated area such as a town, city, or settlement.",
+              "icon_name": "building-2",
+              "createdAt": "2026-12-21T19:42:43.246Z",
+              "updatedAt": "2026-12-21T19:42:43.246Z"
+            }
+          }
+        },
+        {
           "id": "322adbd4-922a-40a6-8ea4-b0ba9cae453d",
           "slug": "wakae-castle",
           "name": "Wakae Castle",
@@ -57917,10 +57644,10 @@
             "description_long": "Wakae Castle was a lowland fortification in Kawachi Province, east of Osaka Bay. Its position lay near routes connecting the coastal Kinai with inland Yamato.\n\nThe castle became important in struggles between rival branches of the Hatakeyama family. It changed hands during the Ōnin War and remained part of the contested political landscape of the region.",
             "founded": null,
             "size": 1,
-            "image_url": null,
+            "image_url": "https://anaximander-images.s3.us-west-1.amazonaws.com/nodes/fortifications/wakae-castle.jpeg",
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-24T23:25:00.997Z",
+            "updatedAt": "2026-12-29T01:29:55.245Z",
             "node_type_id": "efe70105-49cf-4987-8655-75d37c00b0bd",
             "node_type": {
               "id": "efe70105-49cf-4987-8655-75d37c00b0bd",
@@ -58002,44 +57729,6 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
-              "createdAt": "2026-12-21T19:42:43.246Z",
-              "updatedAt": "2026-12-21T19:42:43.246Z"
-            }
-          }
-        },
-        {
-          "id": "f826b29f-afba-42f3-85d3-ce8cf52c52bf",
-          "slug": "fighting-around-kizu-1470",
-          "name": "Fighting around Kizu (1470)",
-          "description_long": "In 1470, Ōuchi Masahiro advanced into southern Yamashiro as the rival coalitions fought around Kizu. Local warriors used Kizu Castle as a base on the route between Yamashiro and Yamato while resisting the western campaign.",
-          "image_url": null,
-          "detail_url": null,
-          "alternate_spellings": [
-            "Kizu campaign of 1470"
-          ],
-          "createdAt": "2026-12-22T06:58:08.574Z",
-          "updatedAt": "2026-12-24T22:50:20.841Z",
-          "node_id": "7016b911-cb2d-445e-a1b7-477f1fcf9232",
-          "node": {
-            "id": "7016b911-cb2d-445e-a1b7-477f1fcf9232",
-            "slug": "fighting-around-kizu-1470",
-            "name": "Fighting around Kizu (1470)",
-            "lat": 34.730661,
-            "long": 135.833639,
-            "description_long": "In 1470, Ōuchi Masahiro advanced into southern Yamashiro and opposing forces fought around Kizu, on the route to Yamato.\n\nKizu Castle served as a base for Yamato warriors; the marker uses the castle as a regional landmark, not a precise combat position.",
-            "founded": null,
-            "size": 2,
-            "image_url": null,
-            "detail_url": null,
-            "createdAt": "2026-12-22T06:58:08.466Z",
-            "updatedAt": "2026-12-22T09:00:07.120Z",
-            "node_type_id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
-            "node_type": {
-              "id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
-              "slug": "battle",
-              "name": "Battle",
-              "description": "A combat between armed forces.",
-              "icon_name": "swords",
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -58148,6 +57837,161 @@
             "detail_url": null,
             "createdAt": "2026-12-22T06:58:08.466Z",
             "updatedAt": "2026-12-22T09:00:07.233Z",
+            "node_type_id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
+            "node_type": {
+              "id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
+              "slug": "battle",
+              "name": "Battle",
+              "description": "A combat between armed forces.",
+              "icon_name": "swords",
+              "createdAt": "2026-12-21T19:42:43.246Z",
+              "updatedAt": "2026-12-21T19:42:43.246Z"
+            }
+          }
+        },
+        {
+          "id": "8d3206e3-6ae6-4e45-8e4e-3f3ce95377bf",
+          "slug": "battle-of-goryo-1467",
+          "name": "Battle of Goryō (1467)",
+          "description_long": "In 1467, Hatakeyama Yoshinari defeated his rival Hatakeyama Masanaga near Kami-Goryō Shrine in Kyōto. Their struggle over leadership of the Hatakeyama house was entwined with rivalries at the Ashikaga court and helped precipitate the wider Ōnin War.",
+          "image_url": null,
+          "detail_url": null,
+          "alternate_spellings": [
+            "Goryo gassen",
+            "Battle of Kami-Goryō Shrine"
+          ],
+          "createdAt": "2026-12-22T06:58:08.574Z",
+          "updatedAt": "2026-12-24T22:50:20.841Z",
+          "node_id": "f6d748df-da13-4837-8684-e171a29043bf",
+          "node": {
+            "id": "f6d748df-da13-4837-8684-e171a29043bf",
+            "slug": "battle-of-goryo-1467",
+            "name": "Battle of Goryō (1467)",
+            "lat": 35.0365,
+            "long": 135.761694,
+            "description_long": "In 1467, Hatakeyama Yoshinari defeated his rival Hatakeyama Masanaga at Kami-Goryō Shrine in Kyōto. The clash preceded and helped trigger the broader Ōnin War.\n\nThe marker represents the shrine area, not an exact battlefield boundary.",
+            "founded": null,
+            "size": 4,
+            "image_url": null,
+            "detail_url": null,
+            "createdAt": "2026-12-22T06:58:08.466Z",
+            "updatedAt": "2026-12-22T09:00:06.823Z",
+            "node_type_id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
+            "node_type": {
+              "id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
+              "slug": "battle",
+              "name": "Battle",
+              "description": "A combat between armed forces.",
+              "icon_name": "swords",
+              "createdAt": "2026-12-21T19:42:43.246Z",
+              "updatedAt": "2026-12-21T19:42:43.246Z"
+            }
+          }
+        },
+        {
+          "id": "48d488d0-644c-451b-a4f8-e12237dca431",
+          "slug": "battle-of-nishioka-1469",
+          "name": "Battle of Nishioka (1469)",
+          "description_long": "In 1469, Hatakeyama Yoshinari's western forces defeated eastern-aligned local warriors in Nishioka, southwest of Kyōto. His struggle with the rival Hatakeyama line had helped bring on the Ōnin War and continued beyond the capital.",
+          "image_url": null,
+          "detail_url": null,
+          "alternate_spellings": [
+            "Battle of Nishinooka",
+            "Battle of Nishi-no-oka"
+          ],
+          "createdAt": "2026-12-22T06:58:08.574Z",
+          "updatedAt": "2026-12-24T22:50:20.841Z",
+          "node_id": "92b29015-084d-4790-931b-6b7a2eb6c0a3",
+          "node": {
+            "id": "92b29015-084d-4790-931b-6b7a2eb6c0a3",
+            "slug": "battle-of-nishioka-1469",
+            "name": "Battle of Nishioka (1469)",
+            "lat": 34.94861,
+            "long": 135.69833,
+            "description_long": "In 1469, Hatakeyama Yoshinari's western forces defeated eastern-aligned local warriors in the Nishioka area of Otokuni, southwest of Kyōto.\n\nThe marker uses modern Mukō as a regional approximation, not the precise battlefield.",
+            "founded": null,
+            "size": 3,
+            "image_url": null,
+            "detail_url": null,
+            "createdAt": "2026-12-22T06:58:08.466Z",
+            "updatedAt": "2026-12-22T09:00:07.067Z",
+            "node_type_id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
+            "node_type": {
+              "id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
+              "slug": "battle",
+              "name": "Battle",
+              "description": "A combat between armed forces.",
+              "icon_name": "swords",
+              "createdAt": "2026-12-21T19:42:43.246Z",
+              "updatedAt": "2026-12-21T19:42:43.246Z"
+            }
+          }
+        },
+        {
+          "id": "58d6e296-d3aa-4e89-b08a-3e3c75e774dd",
+          "slug": "siege-of-wakae-castle-1470",
+          "name": "Siege of Wakae Castle (1470)",
+          "description_long": "In 1470, Hatakeyama Yoshinari and his allies besieged Wakae Castle in Kawachi but withdrew without taking it. The castle was a contested position in Yoshinari's struggle with the rival Hatakeyama succession line.",
+          "image_url": null,
+          "detail_url": null,
+          "alternate_spellings": [
+            "Siege of Wakae Castle"
+          ],
+          "createdAt": "2026-12-22T06:58:08.574Z",
+          "updatedAt": "2026-12-24T22:50:20.841Z",
+          "node_id": "7a9c45a4-5f7b-45a1-9712-6cde1c21bf7d",
+          "node": {
+            "id": "7a9c45a4-5f7b-45a1-9712-6cde1c21bf7d",
+            "slug": "siege-of-wakae-castle-1470",
+            "name": "Siege of Wakae Castle (1470)",
+            "lat": 34.654472,
+            "long": 135.603889,
+            "description_long": "In 1470, Hatakeyama Yoshinari and his allies besieged Wakae Castle in Kawachi but failed to take it and withdrew.\n\nThe marker represents the castle site.",
+            "founded": null,
+            "size": 2,
+            "image_url": null,
+            "detail_url": null,
+            "createdAt": "2026-12-22T06:58:08.466Z",
+            "updatedAt": "2026-12-22T09:00:07.094Z",
+            "node_type_id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
+            "node_type": {
+              "id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
+              "slug": "battle",
+              "name": "Battle",
+              "description": "A combat between armed forces.",
+              "icon_name": "swords",
+              "createdAt": "2026-12-21T19:42:43.246Z",
+              "updatedAt": "2026-12-21T19:42:43.246Z"
+            }
+          }
+        },
+        {
+          "id": "d5581e62-b61f-4b96-bf88-298a15924209",
+          "slug": "battle-of-wakae-castle-1477",
+          "name": "Battle of Wakae Castle (1477)",
+          "description_long": "In 1477, Hatakeyama Yoshinari captured Wakae Castle from the forces of his rival Hatakeyama Masanaga. The victory gave Yoshinari an important position in Kawachi as the fighting in Kyōto was drawing to a close.",
+          "image_url": null,
+          "detail_url": null,
+          "alternate_spellings": [
+            "Capture of Wakae Castle",
+            "Battle of Wakae-jō"
+          ],
+          "createdAt": "2026-12-22T06:58:08.574Z",
+          "updatedAt": "2026-12-24T22:50:20.841Z",
+          "node_id": "6de40d64-feb4-46e5-9733-21075a34fff3",
+          "node": {
+            "id": "6de40d64-feb4-46e5-9733-21075a34fff3",
+            "slug": "battle-of-wakae-castle-1477",
+            "name": "Battle of Wakae Castle (1477)",
+            "lat": 34.654472,
+            "long": 135.603889,
+            "description_long": "In 1477, Hatakeyama Yoshinari captured Wakae Castle from the forces of his rival Hatakeyama Masanaga, securing a major position in Kawachi near the end of the Ōnin War.\n\nThe marker represents the castle site.",
+            "founded": null,
+            "size": 4,
+            "image_url": null,
+            "detail_url": null,
+            "createdAt": "2026-12-22T06:58:08.466Z",
+            "updatedAt": "2026-12-22T09:00:07.182Z",
             "node_type_id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
             "node_type": {
               "id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
@@ -58298,6 +58142,346 @@
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
             "updatedAt": "2026-12-28T21:28:26.586Z",
+            "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
+            "node_type": {
+              "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
+              "slug": "town-city-settlement",
+              "name": "Town/City/Settlement",
+              "description": "A populated area such as a town, city, or settlement.",
+              "icon_name": "building-2",
+              "createdAt": "2026-12-21T19:42:43.246Z",
+              "updatedAt": "2026-12-21T19:42:43.246Z"
+            }
+          }
+        },
+        {
+          "id": "36b33a2e-896c-489e-a2d5-28ca2137308c",
+          "slug": "capture-of-funaokayama-castle-1468",
+          "name": "Capture of Funaokayama Castle (1468)",
+          "description_long": "In 1468, Hosokawa Katsumoto's eastern forces seized a western position at Funaokayama in northern Kyōto while its defenders were away. The hill was one of the positions contested as the war continued beyond its outbreak.",
+          "image_url": null,
+          "detail_url": null,
+          "alternate_spellings": [
+            "Capture of Funaoka-yama Castle",
+            "Capture of Funaokayama"
+          ],
+          "createdAt": "2026-12-22T06:58:08.574Z",
+          "updatedAt": "2026-12-24T22:50:20.841Z",
+          "node_id": "4419a2fd-2698-447a-a9c3-39f4e9abc62e",
+          "node": {
+            "id": "4419a2fd-2698-447a-a9c3-39f4e9abc62e",
+            "slug": "capture-of-funaokayama-castle-1468",
+            "name": "Capture of Funaokayama Castle (1468)",
+            "lat": 35.039,
+            "long": 135.741722,
+            "description_long": "In 1468, Hosokawa Katsumoto's eastern forces seized the western position at Funaokayama in northern Kyōto while its defenders were away.\n\nThe marker uses the approximate hilltop location.",
+            "founded": null,
+            "size": 2,
+            "image_url": null,
+            "detail_url": null,
+            "createdAt": "2026-12-22T06:58:08.466Z",
+            "updatedAt": "2026-12-22T09:00:06.962Z",
+            "node_type_id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
+            "node_type": {
+              "id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
+              "slug": "battle",
+              "name": "Battle",
+              "description": "A combat between armed forces.",
+              "icon_name": "swords",
+              "createdAt": "2026-12-21T19:42:43.246Z",
+              "updatedAt": "2026-12-21T19:42:43.246Z"
+            }
+          }
+        },
+        {
+          "id": "f6aecc25-ff62-40b1-9f4a-fe3611c23bc4",
+          "slug": "horinji-bridge-campaign-1468",
+          "name": "Hōrin-ji Bridge Campaign (1468)",
+          "description_long": "In 1468, Hosokawa retainer Noda Yasutada moved toward the bridgehead near Hōrin-ji to support forces advancing from Tanba toward Kyōto. Western troops blocked the approach, showing how the struggle extended to routes supplying the capital.",
+          "image_url": null,
+          "detail_url": null,
+          "alternate_spellings": [
+            "Hōrinji bridgehead",
+            "Horinji Bridge"
+          ],
+          "createdAt": "2026-12-22T06:58:08.574Z",
+          "updatedAt": "2026-12-24T22:50:20.841Z",
+          "node_id": "1962c658-928b-42c5-99ed-6fcfea952cad",
+          "node": {
+            "id": "1962c658-928b-42c5-99ed-6fcfea952cad",
+            "slug": "horinji-bridge-campaign-1468",
+            "name": "Hōrin-ji Bridge Campaign (1468)",
+            "lat": 35.010236,
+            "long": 135.676975,
+            "description_long": "In 1468, western forces blocked troops advancing from Tanba toward Kyōto, and the Hosokawa retainer Noda Yasutada moved out to the bridgehead near Hōrin-ji to support them.\n\nThe temple is an approximate landmark, not a surveyed combat position.",
+            "founded": null,
+            "size": 2,
+            "image_url": null,
+            "detail_url": null,
+            "createdAt": "2026-12-22T06:58:08.466Z",
+            "updatedAt": "2026-12-22T09:00:06.988Z",
+            "node_type_id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
+            "node_type": {
+              "id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
+              "slug": "battle",
+              "name": "Battle",
+              "description": "A combat between armed forces.",
+              "icon_name": "swords",
+              "createdAt": "2026-12-21T19:42:43.246Z",
+              "updatedAt": "2026-12-21T19:42:43.246Z"
+            }
+          }
+        },
+        {
+          "id": "7222d1dd-1028-4d48-8635-f266a95e8904",
+          "slug": "yagi-castle-tanba",
+          "name": "Yagi Castle",
+          "description_long": "Tanba was a Hosokawa shugo province, administered in part through Naitō deputies. Yagi is associated with that deputy-governor family, placing the site in the Hosokawa's regional network at the time of the Ōnin War, although its exact occupation and defenses in 1467 require further verification.",
+          "image_url": null,
+          "detail_url": null,
+          "alternate_spellings": [],
+          "createdAt": "2026-12-21T19:42:43.436Z",
+          "updatedAt": "2026-12-28T21:28:26.770Z",
+          "node_id": "5644caa3-ec27-482c-9006-9ef00a4fcfd7",
+          "node": {
+            "id": "5644caa3-ec27-482c-9006-9ef00a4fcfd7",
+            "slug": "yagi-castle-tanba",
+            "name": "Yagi Castle",
+            "lat": 35.0613,
+            "long": 135.5238,
+            "description_long": "Yagi Castle was a mountain fortification in Tanba Province, near present-day Nantan. Its ridges overlook routes between the Kyōto region and the interior of Tanba.\n\nThe castle was associated with the Naitō, deputy governors for the Hosokawa, and later figures in the conflicts of the 16th century. Its early development and the succession of its occupants are not fully established.",
+            "founded": null,
+            "size": 1,
+            "image_url": "https://anaximander-images.s3.us-west-1.amazonaws.com/nodes/fortifications/yagi-castle.jpeg",
+            "detail_url": null,
+            "createdAt": "2026-12-21T19:42:43.328Z",
+            "updatedAt": "2026-12-29T01:29:55.279Z",
+            "node_type_id": "efe70105-49cf-4987-8655-75d37c00b0bd",
+            "node_type": {
+              "id": "efe70105-49cf-4987-8655-75d37c00b0bd",
+              "slug": "fortification",
+              "name": "Fortification",
+              "description": "A defensive structure built to protect a place from attack.",
+              "icon_name": "castle",
+              "createdAt": "2026-12-21T19:42:43.246Z",
+              "updatedAt": "2026-12-21T19:42:43.246Z"
+            }
+          }
+        },
+        {
+          "id": "6f0bb3b8-4993-4dc5-bf6c-8ac7058616c1",
+          "slug": "shozui-castle",
+          "name": "Shōzui Castle",
+          "description_long": "Awa was a Hosokawa shugo province at the outbreak of the Ōnin War, and Shōzui is associated with the Awa Hosokawa's regional administration. Its position near the Yoshino waterway illustrates the connection between their Shikoku base and routes toward the Kinai; the precise size of any contingent supplied from the residence in 1467 is not established here.",
+          "image_url": null,
+          "detail_url": null,
+          "alternate_spellings": [
+            "Shozuijo",
+            "Shōzui-jō"
+          ],
+          "createdAt": "2026-12-21T19:42:43.436Z",
+          "updatedAt": "2026-12-28T21:28:26.923Z",
+          "node_id": "9d53a326-e1c8-4ec6-b4df-537a87febaab",
+          "node": {
+            "id": "9d53a326-e1c8-4ec6-b4df-537a87febaab",
+            "slug": "shozui-castle",
+            "name": "Shōzui Castle",
+            "lat": 34.1326,
+            "long": 134.5229,
+            "description_long": "Shōzui was a fortified residence and political center in Awa Province on Shikoku, near a former course of the Yoshino River. Waterways and marshes helped protect the site and connected it to routes across the Inland Sea.\n\nThe residence was associated with the Awa Hosokawa and later the Miyoshi. Its remains in present-day Aizumi are protected as a historic site; the river's course has changed since the medieval period.",
+            "founded": null,
+            "size": 1,
+            "image_url": "https://anaximander-images.s3.us-west-1.amazonaws.com/nodes/fortifications/shozui-castle.jpg",
+            "detail_url": null,
+            "createdAt": "2026-12-21T19:42:43.328Z",
+            "updatedAt": "2026-12-29T01:29:55.163Z",
+            "node_type_id": "efe70105-49cf-4987-8655-75d37c00b0bd",
+            "node_type": {
+              "id": "efe70105-49cf-4987-8655-75d37c00b0bd",
+              "slug": "fortification",
+              "name": "Fortification",
+              "description": "A defensive structure built to protect a place from attack.",
+              "icon_name": "castle",
+              "createdAt": "2026-12-21T19:42:43.246Z",
+              "updatedAt": "2026-12-21T19:42:43.246Z"
+            }
+          }
+        },
+        {
+          "id": "3038389f-504a-460f-bd43-643d404838bb",
+          "slug": "itami-castle-settsu",
+          "name": "Itami Castle",
+          "description_long": "In 1467 Itami Castle stood in Settsu, where the Hosokawa held shugo authority and depended on regional warrior families. It represents the Itami family's fortified position within that wider political landscape; the much larger Arioka complex belongs to a later rebuilding and should not be projected onto the outbreak of the Ōnin War.",
+          "image_url": null,
+          "detail_url": null,
+          "alternate_spellings": [
+            "Arioka Castle",
+            "Itami-jō"
+          ],
+          "createdAt": "2026-12-28T21:28:27.376Z",
+          "updatedAt": "2026-12-28T21:28:27.376Z",
+          "node_id": "fac45ced-4002-42dc-b918-bd3abf4fb9d4",
+          "node": {
+            "id": "fac45ced-4002-42dc-b918-bd3abf4fb9d4",
+            "slug": "itami-castle-settsu",
+            "name": "Itami Castle",
+            "lat": 34.781294,
+            "long": 135.420892,
+            "description_long": "Itami Castle was a lowland fortification in northern Settsu, built by the local Itami family in the medieval period. It stood near routes between the Osaka Bay region and inland settlements.\n\nThe site was rebuilt and enlarged by Araki Murashige in the 16th century, when it became known as Arioka Castle. Remains of the fortified complex survive near present-day Itami Station.",
+            "founded": "14th century",
+            "size": 1,
+            "image_url": "https://anaximander-images.s3.us-west-1.amazonaws.com/nodes/fortifications/itami-castle.jpg",
+            "detail_url": "https://en.wikipedia.org/wiki/Itami_Castle",
+            "createdAt": "2026-12-28T21:28:27.084Z",
+            "updatedAt": "2026-12-29T01:29:55.053Z",
+            "node_type_id": "efe70105-49cf-4987-8655-75d37c00b0bd",
+            "node_type": {
+              "id": "efe70105-49cf-4987-8655-75d37c00b0bd",
+              "slug": "fortification",
+              "name": "Fortification",
+              "description": "A defensive structure built to protect a place from attack.",
+              "icon_name": "castle",
+              "createdAt": "2026-12-21T19:42:43.246Z",
+              "updatedAt": "2026-12-21T19:42:43.246Z"
+            }
+          }
+        },
+        {
+          "id": "d1eddf90-7178-41bb-90ff-15f98c6745c2",
+          "slug": "amagasaki-settsu",
+          "name": "Amagasaki",
+          "description_long": "Amagasaki's harbor lay in Settsu, a province associated with Hosokawa shugo authority, near waterways leading into the Kinai. In the 1467 view it illustrates a maritime and riverine route toward the capital; the extent of direct Hosokawa control over the port and its individual merchants is not established here.",
+          "image_url": null,
+          "detail_url": null,
+          "alternate_spellings": [],
+          "createdAt": "2026-12-28T21:28:27.510Z",
+          "updatedAt": "2026-12-28T21:28:27.510Z",
+          "node_id": "1e614317-bf64-43ea-8e34-90de5128467b",
+          "node": {
+            "id": "1e614317-bf64-43ea-8e34-90de5128467b",
+            "slug": "amagasaki-settsu",
+            "name": "Amagasaki",
+            "lat": 34.7167,
+            "long": 135.4167,
+            "description_long": "Amagasaki was a harbor settlement in Settsu on the northern side of Osaka Bay. Its waterways connected coastal shipping with routes toward the interior of the Kinai.\n\nThe settlement later developed as a castle town and, in modern times, became part of the industrial urban region between Ōsaka and Kōbe. The marker is an approximate reference for the historic waterfront, not a surveyed medieval harbor.",
+            "founded": null,
+            "size": 2,
+            "image_url": null,
+            "detail_url": "https://en.wikipedia.org/wiki/Amagasaki",
+            "createdAt": "2026-12-28T21:28:27.218Z",
+            "updatedAt": "2026-12-28T21:28:27.218Z",
+            "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
+            "node_type": {
+              "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
+              "slug": "town-city-settlement",
+              "name": "Town/City/Settlement",
+              "description": "A populated area such as a town, city, or settlement.",
+              "icon_name": "building-2",
+              "createdAt": "2026-12-21T19:42:43.246Z",
+              "updatedAt": "2026-12-21T19:42:43.246Z"
+            }
+          }
+        },
+        {
+          "id": "9f483d0f-244d-4100-961c-88709316ceaf",
+          "slug": "kameoka-tanba",
+          "name": "Kameoka",
+          "description_long": "The Kameoka basin lay on routes between Kyōto and Tanba, where the Hosokawa held shugo authority and relied on regional deputies. The later Kameyama castle town and a specific 1467 supply depot cannot be assumed from that geographic relationship.",
+          "image_url": null,
+          "detail_url": null,
+          "alternate_spellings": [
+            "Kameyama (Tanba)"
+          ],
+          "createdAt": "2026-12-28T21:28:27.544Z",
+          "updatedAt": "2026-12-28T21:28:27.544Z",
+          "node_id": "2cfa0383-bdd4-4cb9-9b99-98388f9ac47a",
+          "node": {
+            "id": "2cfa0383-bdd4-4cb9-9b99-98388f9ac47a",
+            "slug": "kameoka-tanba",
+            "name": "Kameoka",
+            "lat": 35.0167,
+            "long": 135.5667,
+            "description_long": "Kameoka lies in a basin in the former Tanba Province, west of Kyōto, along routes connecting the capital region with the interior. The area has a history of settlement and agriculture extending well before the modern city.\n\nThe later town of Kameyama grew around a castle established in the 16th century, and the city was renamed Kameoka in modern times. The marker uses the modern city center, not a surveyed 15th-century town boundary.",
+            "founded": null,
+            "size": 1,
+            "image_url": null,
+            "detail_url": "https://en.wikipedia.org/wiki/Kameoka",
+            "createdAt": "2026-12-28T21:28:27.244Z",
+            "updatedAt": "2026-12-28T21:28:27.244Z",
+            "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
+            "node_type": {
+              "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
+              "slug": "town-city-settlement",
+              "name": "Town/City/Settlement",
+              "description": "A populated area such as a town, city, or settlement.",
+              "icon_name": "building-2",
+              "createdAt": "2026-12-21T19:42:43.246Z",
+              "updatedAt": "2026-12-21T19:42:43.246Z"
+            }
+          }
+        },
+        {
+          "id": "d97875b6-b9c5-438b-878f-516f780e57d2",
+          "slug": "utazu-sanuki",
+          "name": "Utazu",
+          "description_long": "Utazu lay on the Sanuki coast, within a province associated with Hosokawa shugo authority at the outbreak of the Ōnin War. Its position on the Inland Sea provides context for connections between Shikoku and Honshū; the precise location and status of a 1467 castle at Utazu are not established.",
+          "image_url": null,
+          "detail_url": null,
+          "alternate_spellings": [],
+          "createdAt": "2026-12-28T21:28:27.570Z",
+          "updatedAt": "2026-12-28T21:28:27.570Z",
+          "node_id": "3350a74a-cac8-407c-81af-68d11679207c",
+          "node": {
+            "id": "3350a74a-cac8-407c-81af-68d11679207c",
+            "slug": "utazu-sanuki",
+            "name": "Utazu",
+            "lat": 34.317,
+            "long": 133.833,
+            "description_long": "Utazu is a coastal settlement in Sanuki on the Seto Inland Sea. Its location connected the interior of Shikoku with sea routes to Honshū and neighboring ports.\n\nThe town has a history of maritime activity and religious institutions extending beyond a single period. The marker uses an approximate modern town-center coordinate rather than a surveyed medieval waterfront or castle site.",
+            "founded": null,
+            "size": 1,
+            "image_url": null,
+            "detail_url": "https://en.wikipedia.org/wiki/Utazu",
+            "createdAt": "2026-12-28T21:28:27.270Z",
+            "updatedAt": "2026-12-28T21:28:27.270Z",
+            "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
+            "node_type": {
+              "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
+              "slug": "town-city-settlement",
+              "name": "Town/City/Settlement",
+              "description": "A populated area such as a town, city, or settlement.",
+              "icon_name": "building-2",
+              "createdAt": "2026-12-21T19:42:43.246Z",
+              "updatedAt": "2026-12-21T19:42:43.246Z"
+            }
+          }
+        },
+        {
+          "id": "ce366cd0-6d90-48bd-99ed-8b9e8782f977",
+          "slug": "muya-awa",
+          "name": "Muya",
+          "description_long": "The Muya area lay on the coast of Awa, where a Hosokawa branch held provincial authority in 1467. It illustrates the waterways connecting northeastern Shikoku with the Inland Sea, but the character and scale of a port at this exact location during the Ōnin War need further verification.",
+          "image_url": null,
+          "detail_url": null,
+          "alternate_spellings": [
+            "Muya (Naruto)"
+          ],
+          "createdAt": "2026-12-28T21:28:27.596Z",
+          "updatedAt": "2026-12-28T21:28:27.596Z",
+          "node_id": "4f7f920c-b003-49c1-8394-8925c360d59f",
+          "node": {
+            "id": "4f7f920c-b003-49c1-8394-8925c360d59f",
+            "slug": "muya-awa",
+            "name": "Muya",
+            "lat": 34.173,
+            "long": 134.609,
+            "description_long": "Muya is a coastal district of present-day Naruto in Awa Province, north of the Yoshino River mouth. Its waterways and nearby straits connect the northeastern coast of Shikoku with the Inland Sea.\n\nThe district is distinct from Tokushima farther south. The marker uses an approximate modern Muya-area location; the precise extent and organization of its medieval settlement require further study.",
+            "founded": null,
+            "size": 1,
+            "image_url": null,
+            "detail_url": "https://en.wikipedia.org/wiki/Naruto,_Tokushima",
+            "createdAt": "2026-12-28T21:28:27.296Z",
+            "updatedAt": "2026-12-28T21:28:27.296Z",
             "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
             "node_type": {
               "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
@@ -58691,82 +58875,6 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
-              "createdAt": "2026-12-21T19:42:43.246Z",
-              "updatedAt": "2026-12-21T19:42:43.246Z"
-            }
-          }
-        },
-        {
-          "id": "0603744d-5182-4696-9198-4760d550cf51",
-          "slug": "first-siege-of-kannonji-castle-1468",
-          "name": "First Siege of Kannonji Castle (1468)",
-          "description_long": "In 1468, Kyōgoku Katsuhide attacked Kannonji Castle in Ōmi while its lord, Rokkaku Takayori, was fighting in Kyōto. The defenders surrendered after several days, illustrating how the Ōnin War's rival coalitions also fought over provincial strongholds.",
-          "image_url": null,
-          "detail_url": null,
-          "alternate_spellings": [
-            "First Battle of Kannonji Castle"
-          ],
-          "createdAt": "2026-12-22T06:58:08.574Z",
-          "updatedAt": "2026-12-24T22:50:20.841Z",
-          "node_id": "c713689e-c330-4fdf-9c76-973ba23ecb8f",
-          "node": {
-            "id": "c713689e-c330-4fdf-9c76-973ba23ecb8f",
-            "slug": "first-siege-of-kannonji-castle-1468",
-            "name": "First Siege of Kannonji Castle (1468)",
-            "lat": 35.145444,
-            "long": 136.162931,
-            "description_long": "In 1468, Kyōgoku Katsuhide attacked Kannonji Castle in Ōmi while its lord, Rokkaku Takayori, was away in Kyōto. The defenders surrendered after several days.\n\nThe marker represents the castle area.",
-            "founded": null,
-            "size": 3,
-            "image_url": null,
-            "detail_url": null,
-            "createdAt": "2026-12-22T06:58:08.466Z",
-            "updatedAt": "2026-12-22T09:00:06.936Z",
-            "node_type_id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
-            "node_type": {
-              "id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
-              "slug": "battle",
-              "name": "Battle",
-              "description": "A combat between armed forces.",
-              "icon_name": "swords",
-              "createdAt": "2026-12-21T19:42:43.246Z",
-              "updatedAt": "2026-12-21T19:42:43.246Z"
-            }
-          }
-        },
-        {
-          "id": "10a7b163-c444-4f2a-80fa-65f0709aed29",
-          "slug": "second-siege-of-kannonji-castle-1468",
-          "name": "Second Siege of Kannonji Castle (1468)",
-          "description_long": "Later in 1468, Kyōgoku Mochikiyo and Rokkaku Masataka attacked Kannonji Castle in Ōmi. Its defending commander, Yamanouchi Masatsuna, withdrew and the castle burned, continuing the struggle between rival branches and their allies.",
-          "image_url": null,
-          "detail_url": null,
-          "alternate_spellings": [
-            "Second Battle of Kannonji Castle"
-          ],
-          "createdAt": "2026-12-22T06:58:08.574Z",
-          "updatedAt": "2026-12-24T22:50:20.841Z",
-          "node_id": "fcf82f30-db58-48f5-81b2-e4737f0e3ba5",
-          "node": {
-            "id": "fcf82f30-db58-48f5-81b2-e4737f0e3ba5",
-            "slug": "second-siege-of-kannonji-castle-1468",
-            "name": "Second Siege of Kannonji Castle (1468)",
-            "lat": 35.145444,
-            "long": 136.162931,
-            "description_long": "Later in 1468, Rokkaku Masataka and Kyōgoku Mochikiyo attacked Kannonji Castle again; its defending commander Yamanouchi Masatsuna withdrew and the castle burned.\n\nThe marker represents the castle area.",
-            "founded": null,
-            "size": 3,
-            "image_url": null,
-            "detail_url": null,
-            "createdAt": "2026-12-22T06:58:08.466Z",
-            "updatedAt": "2026-12-22T09:00:07.016Z",
-            "node_type_id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
-            "node_type": {
-              "id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
-              "slug": "battle",
-              "name": "Battle",
-              "description": "A combat between armed forces.",
-              "icon_name": "swords",
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -59419,6 +59527,82 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "createdAt": "2026-12-21T19:42:43.246Z",
+              "updatedAt": "2026-12-21T19:42:43.246Z"
+            }
+          }
+        },
+        {
+          "id": "0603744d-5182-4696-9198-4760d550cf51",
+          "slug": "first-siege-of-kannonji-castle-1468",
+          "name": "First Siege of Kannonji Castle (1468)",
+          "description_long": "In 1468, Kyōgoku Katsuhide attacked Kannonji Castle in Ōmi while its lord, Rokkaku Takayori, was fighting in Kyōto. The defenders surrendered after several days, illustrating how the Ōnin War's rival coalitions also fought over provincial strongholds.",
+          "image_url": null,
+          "detail_url": null,
+          "alternate_spellings": [
+            "First Battle of Kannonji Castle"
+          ],
+          "createdAt": "2026-12-22T06:58:08.574Z",
+          "updatedAt": "2026-12-24T22:50:20.841Z",
+          "node_id": "c713689e-c330-4fdf-9c76-973ba23ecb8f",
+          "node": {
+            "id": "c713689e-c330-4fdf-9c76-973ba23ecb8f",
+            "slug": "first-siege-of-kannonji-castle-1468",
+            "name": "First Siege of Kannonji Castle (1468)",
+            "lat": 35.145444,
+            "long": 136.162931,
+            "description_long": "In 1468, Kyōgoku Katsuhide attacked Kannonji Castle in Ōmi while its lord, Rokkaku Takayori, was away in Kyōto. The defenders surrendered after several days.\n\nThe marker represents the castle area.",
+            "founded": null,
+            "size": 3,
+            "image_url": null,
+            "detail_url": null,
+            "createdAt": "2026-12-22T06:58:08.466Z",
+            "updatedAt": "2026-12-22T09:00:06.936Z",
+            "node_type_id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
+            "node_type": {
+              "id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
+              "slug": "battle",
+              "name": "Battle",
+              "description": "A combat between armed forces.",
+              "icon_name": "swords",
+              "createdAt": "2026-12-21T19:42:43.246Z",
+              "updatedAt": "2026-12-21T19:42:43.246Z"
+            }
+          }
+        },
+        {
+          "id": "10a7b163-c444-4f2a-80fa-65f0709aed29",
+          "slug": "second-siege-of-kannonji-castle-1468",
+          "name": "Second Siege of Kannonji Castle (1468)",
+          "description_long": "Later in 1468, Kyōgoku Mochikiyo and Rokkaku Masataka attacked Kannonji Castle in Ōmi. Its defending commander, Yamanouchi Masatsuna, withdrew and the castle burned, continuing the struggle between rival branches and their allies.",
+          "image_url": null,
+          "detail_url": null,
+          "alternate_spellings": [
+            "Second Battle of Kannonji Castle"
+          ],
+          "createdAt": "2026-12-22T06:58:08.574Z",
+          "updatedAt": "2026-12-24T22:50:20.841Z",
+          "node_id": "fcf82f30-db58-48f5-81b2-e4737f0e3ba5",
+          "node": {
+            "id": "fcf82f30-db58-48f5-81b2-e4737f0e3ba5",
+            "slug": "second-siege-of-kannonji-castle-1468",
+            "name": "Second Siege of Kannonji Castle (1468)",
+            "lat": 35.145444,
+            "long": 136.162931,
+            "description_long": "Later in 1468, Rokkaku Masataka and Kyōgoku Mochikiyo attacked Kannonji Castle again; its defending commander Yamanouchi Masatsuna withdrew and the castle burned.\n\nThe marker represents the castle area.",
+            "founded": null,
+            "size": 3,
+            "image_url": null,
+            "detail_url": null,
+            "createdAt": "2026-12-22T06:58:08.466Z",
+            "updatedAt": "2026-12-22T09:00:07.016Z",
+            "node_type_id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
+            "node_type": {
+              "id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
+              "slug": "battle",
+              "name": "Battle",
+              "description": "A combat between armed forces.",
+              "icon_name": "swords",
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -60254,10 +60438,10 @@
             "description_long": "A mountain castle at Takasakiyama in Bungo Province, distinct from the later Takasaki Castle in Kōzuke.",
             "founded": null,
             "size": 1,
-            "image_url": null,
+            "image_url": "https://anaximander-images.s3.us-west-1.amazonaws.com/nodes/fortifications/takasaki-castle.jpg",
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-21T19:42:43.328Z",
+            "updatedAt": "2026-12-29T01:29:55.190Z",
             "node_type_id": "efe70105-49cf-4987-8655-75d37c00b0bd",
             "node_type": {
               "id": "efe70105-49cf-4987-8655-75d37c00b0bd",
@@ -60635,10 +60819,10 @@
             "description_long": "A fortification on the northern Kyūshū side of the Kanmon Strait, contested by regional powers and associated with the Ōuchi.",
             "founded": null,
             "size": 1,
-            "image_url": null,
+            "image_url": "https://anaximander-images.s3.us-west-1.amazonaws.com/nodes/fortifications/moji-castle.jpg",
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-21T19:42:43.328Z",
+            "updatedAt": "2026-12-29T01:29:55.137Z",
             "node_type_id": "efe70105-49cf-4987-8655-75d37c00b0bd",
             "node_type": {
               "id": "efe70105-49cf-4987-8655-75d37c00b0bd",
@@ -60723,6 +60907,83 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "createdAt": "2026-12-21T19:42:43.246Z",
+              "updatedAt": "2026-12-21T19:42:43.246Z"
+            }
+          }
+        },
+        {
+          "id": "11d18942-0533-4e5c-9dee-29c02e853e02",
+          "slug": "battle-of-higashi-iwakura-1467",
+          "name": "Battle of Higashi-Iwakura (1467)",
+          "description_long": "In 1467, forces under Ōuchi Masahiro attacked eastern troops in the hills near Nanzen-ji as they tried to reach their allies in Kyōto. The Ōuchi leader had brought reinforcements from western Japan to Yamana Sōzen's coalition.",
+          "image_url": null,
+          "detail_url": null,
+          "alternate_spellings": [
+            "Battle of Higashi Iwakura",
+            "Fighting near Nanzen-ji"
+          ],
+          "createdAt": "2026-12-22T06:58:08.574Z",
+          "updatedAt": "2026-12-24T22:50:20.841Z",
+          "node_id": "bbb0cfe9-7597-446d-b9c8-76c681fb5306",
+          "node": {
+            "id": "bbb0cfe9-7597-446d-b9c8-76c681fb5306",
+            "slug": "battle-of-higashi-iwakura-1467",
+            "name": "Battle of Higashi-Iwakura (1467)",
+            "lat": 35.011983,
+            "long": 135.794389,
+            "description_long": "In 1467, western forces attacked eastern troops in the Higashi-Iwakura and Nanzen-ji hills as the latter tried to reach their allies in Kyōto.\n\nThe marker uses Nanzen-ji as an approximate landmark for fighting over a wider area.",
+            "founded": null,
+            "size": 3,
+            "image_url": null,
+            "detail_url": null,
+            "createdAt": "2026-12-22T06:58:08.466Z",
+            "updatedAt": "2026-12-22T09:00:06.878Z",
+            "node_type_id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
+            "node_type": {
+              "id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
+              "slug": "battle",
+              "name": "Battle",
+              "description": "A combat between armed forces.",
+              "icon_name": "swords",
+              "createdAt": "2026-12-21T19:42:43.246Z",
+              "updatedAt": "2026-12-21T19:42:43.246Z"
+            }
+          }
+        },
+        {
+          "id": "f826b29f-afba-42f3-85d3-ce8cf52c52bf",
+          "slug": "fighting-around-kizu-1470",
+          "name": "Fighting around Kizu (1470)",
+          "description_long": "In 1470, Ōuchi Masahiro advanced into southern Yamashiro as the rival coalitions fought around Kizu. Local warriors used Kizu Castle as a base on the route between Yamashiro and Yamato while resisting the western campaign.",
+          "image_url": null,
+          "detail_url": null,
+          "alternate_spellings": [
+            "Kizu campaign of 1470"
+          ],
+          "createdAt": "2026-12-22T06:58:08.574Z",
+          "updatedAt": "2026-12-24T22:50:20.841Z",
+          "node_id": "7016b911-cb2d-445e-a1b7-477f1fcf9232",
+          "node": {
+            "id": "7016b911-cb2d-445e-a1b7-477f1fcf9232",
+            "slug": "fighting-around-kizu-1470",
+            "name": "Fighting around Kizu (1470)",
+            "lat": 34.730661,
+            "long": 135.833639,
+            "description_long": "In 1470, Ōuchi Masahiro advanced into southern Yamashiro and opposing forces fought around Kizu, on the route to Yamato.\n\nKizu Castle served as a base for Yamato warriors; the marker uses the castle as a regional landmark, not a precise combat position.",
+            "founded": null,
+            "size": 2,
+            "image_url": null,
+            "detail_url": null,
+            "createdAt": "2026-12-22T06:58:08.466Z",
+            "updatedAt": "2026-12-22T09:00:07.120Z",
+            "node_type_id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
+            "node_type": {
+              "id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
+              "slug": "battle",
+              "name": "Battle",
+              "description": "A combat between armed forces.",
+              "icon_name": "swords",
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -60942,10 +61203,10 @@
             "description_long": "Kiyosu Castle was a fortified center in Owari Province, west of modern Nagoya. It was associated with the province's Shiba administration and later became an important base of the Oda.\n\nThe castle's role changed as the political landscape of Owari shifted during the Sengoku period. The modern reconstructed tower is a later interpretation and does not represent the castle's 15th-century appearance.",
             "founded": "Early 15th century",
             "size": 1,
-            "image_url": null,
+            "image_url": "https://anaximander-images.s3.us-west-1.amazonaws.com/nodes/fortifications/kiyosu-castle.jpeg",
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-24T23:25:01.337Z",
+            "updatedAt": "2026-12-29T01:29:55.082Z",
             "node_type_id": "efe70105-49cf-4987-8655-75d37c00b0bd",
             "node_type": {
               "id": "efe70105-49cf-4987-8655-75d37c00b0bd",
@@ -61128,10 +61389,10 @@
             "description_long": "A castle in southern Hyūga traditionally built in 1375 by Kitagō Yoshihisa, giving its name to the surrounding Miyakonojō area.",
             "founded": "1375 CE",
             "size": 1,
-            "image_url": null,
+            "image_url": "https://anaximander-images.s3.us-west-1.amazonaws.com/nodes/fortifications/miyakonojo%CC%84-castle.jpeg",
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-21T19:42:43.328Z",
+            "updatedAt": "2026-12-29T01:29:55.109Z",
             "node_type_id": "efe70105-49cf-4987-8655-75d37c00b0bd",
             "node_type": {
               "id": "efe70105-49cf-4987-8655-75d37c00b0bd",
@@ -62127,6 +62388,262 @@
           }
         },
         {
+          "id": "d346d763-ca9c-481b-ad38-9da277a6ff51",
+          "slug": "kamakura-sagami",
+          "name": "Kamakura",
+          "description_long": "Kamakura gave its name to the regional government in which the Uesugi served as Kantō kanrei. After Ashikaga Shigeuji had Uesugi Noritada killed in 1454, the resulting Kyōtoku conflict led Shigeuji to leave Kamakura for Koga. The Yamanouchi and Ōgigayatsu branches were named for Kamakura localities; their association with the city does not imply uncontested control throughout the conflict.",
+          "image_url": null,
+          "detail_url": null,
+          "alternate_spellings": [],
+          "createdAt": "2026-12-28T06:28:10.860Z",
+          "updatedAt": "2026-12-28T06:28:10.860Z",
+          "node_id": "dcd3f4a8-2c03-4116-b334-0218d10f4c6f",
+          "node": {
+            "id": "dcd3f4a8-2c03-4116-b334-0218d10f4c6f",
+            "slug": "kamakura-sagami",
+            "name": "Kamakura",
+            "lat": 35.31972,
+            "long": 139.5525,
+            "description_long": "Kamakura, in Sagami Province, became the seat of Japan's first warrior government under Minamoto no Yoritomo at the end of the 12th century. Its temples, shrines, and warrior residences made it a major political and religious center of eastern Japan.\n\nAfter the fall of the Kamakura shogunate in 1333, the city remained important as a seat of Muromachi government in the Kantō. Its historic monuments survive within the modern city; the marker uses a modern city-center coordinate rather than the boundaries of the medieval town.",
+            "founded": null,
+            "size": 3,
+            "image_url": null,
+            "detail_url": "https://en.wikipedia.org/wiki/Kamakura",
+            "createdAt": "2026-12-28T06:28:10.824Z",
+            "updatedAt": "2026-12-28T06:28:10.824Z",
+            "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
+            "node_type": {
+              "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
+              "slug": "town-city-settlement",
+              "name": "Town/City/Settlement",
+              "description": "A populated area such as a town, city, or settlement.",
+              "icon_name": "building-2",
+              "createdAt": "2026-12-21T19:42:43.246Z",
+              "updatedAt": "2026-12-21T19:42:43.246Z"
+            }
+          }
+        },
+        {
+          "id": "cd2ae2d7-53cd-4cfd-a694-03d831baca51",
+          "slug": "fuchu-echigo",
+          "name": "Fuchū (Echigo)",
+          "description_long": "In the period of the Ōnin War, the Echigo Uesugi held provincial authority and the Nagao acted as their deputies. Fuchū's association with that administration places it in the family's Echigo sphere, separate from the Kantō struggles of the Yamanouchi and Ōgigayatsu branches. The nearby port of Naoetsu should not be treated as identical to Fuchū.",
+          "image_url": null,
+          "detail_url": null,
+          "alternate_spellings": [
+            "Fuchu (Echigo)"
+          ],
+          "createdAt": "2026-12-28T06:28:11.037Z",
+          "updatedAt": "2026-12-28T06:28:11.037Z",
+          "node_id": "30288aa6-ef28-4688-b588-93232dd30627",
+          "node": {
+            "id": "30288aa6-ef28-4688-b588-93232dd30627",
+            "slug": "fuchu-echigo",
+            "name": "Fuchū (Echigo)",
+            "lat": 37.147861,
+            "long": 138.236083,
+            "description_long": "Fuchū was the provincial administrative center of Echigo, in the area of present-day Jōetsu. The name refers to the vicinity of the provincial government, rather than to a single castle or port.\n\nThe wider region included the coastal harbor of Naoetsu and the mountain fortress of Kasugayama, each represented separately on the map. The marker uses the modern Jōetsu city-center coordinate as an approximate regional reference, not a surveyed location of the medieval settlement.",
+            "founded": null,
+            "size": 2,
+            "image_url": null,
+            "detail_url": "https://en.wikipedia.org/wiki/J%C5%8Detsu,_Niigata",
+            "createdAt": "2026-12-28T06:28:11.011Z",
+            "updatedAt": "2026-12-28T06:28:11.011Z",
+            "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
+            "node_type": {
+              "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
+              "slug": "town-city-settlement",
+              "name": "Town/City/Settlement",
+              "description": "A populated area such as a town, city, or settlement.",
+              "icon_name": "building-2",
+              "createdAt": "2026-12-21T19:42:43.246Z",
+              "updatedAt": "2026-12-21T19:42:43.246Z"
+            }
+          }
+        },
+        {
+          "id": "af344508-b8ff-4874-b74b-b8ad0caead5a",
+          "slug": "fuchu-musashi",
+          "name": "Fuchū (Musashi)",
+          "description_long": "The former Musashi provincial center lay in the central Kantō, where Uesugi houses and their allies contested power with the Koga kubō during the Kyōtoku conflict. Its position near routes across Musashi makes it relevant to that wider struggle, but a specific Uesugi military headquarters or continuous control of the town in 1467 is not established here.",
+          "image_url": null,
+          "detail_url": null,
+          "alternate_spellings": [
+            "Fuchu (Musashi)"
+          ],
+          "createdAt": "2026-12-28T06:28:11.221Z",
+          "updatedAt": "2026-12-28T06:28:11.221Z",
+          "node_id": "c086dd7b-1ca7-4bb4-8ace-f6e868afa8d1",
+          "node": {
+            "id": "c086dd7b-1ca7-4bb4-8ace-f6e868afa8d1",
+            "slug": "fuchu-musashi",
+            "name": "Fuchū (Musashi)",
+            "lat": 35.668944,
+            "long": 139.477639,
+            "description_long": "Fuchū developed around the ancient provincial government of Musashi, near the Tama River in what is now western Tokyo. Ōkunitama Shrine was an important religious institution associated with the province.\n\nThe area retained its importance as a settlement and road junction after the ancient provincial administration changed. The marker uses the modern Fuchū city-center coordinate and does not define the extent of the medieval town.",
+            "founded": null,
+            "size": 2,
+            "image_url": null,
+            "detail_url": "https://en.wikipedia.org/wiki/Fuch%C5%AB,_Tokyo",
+            "createdAt": "2026-12-28T06:28:11.193Z",
+            "updatedAt": "2026-12-28T06:28:11.193Z",
+            "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
+            "node_type": {
+              "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
+              "slug": "town-city-settlement",
+              "name": "Town/City/Settlement",
+              "description": "A populated area such as a town, city, or settlement.",
+              "icon_name": "building-2",
+              "createdAt": "2026-12-21T19:42:43.246Z",
+              "updatedAt": "2026-12-21T19:42:43.246Z"
+            }
+          }
+        },
+        {
+          "id": "b4065274-b93f-4211-8d4b-65d050ac65f6",
+          "slug": "kawagoe-musashi",
+          "name": "Kawagoe",
+          "description_long": "The Ōta, retainers of the Ōgigayatsu Uesugi, were associated with nearby Kawagoe Castle during the conflicts of the 15th-century Kantō. The castle gave the family a foothold in Musashi, but the scale of a surrounding castle town in 1467 is uncertain; its later commercial growth should not be projected back unchanged.",
+          "image_url": null,
+          "detail_url": null,
+          "alternate_spellings": [],
+          "createdAt": "2026-12-28T06:28:11.396Z",
+          "updatedAt": "2026-12-28T06:28:11.396Z",
+          "node_id": "91db813c-057d-43be-a5c1-ab932ae5f44c",
+          "node": {
+            "id": "91db813c-057d-43be-a5c1-ab932ae5f44c",
+            "slug": "kawagoe-musashi",
+            "name": "Kawagoe",
+            "lat": 35.925139,
+            "long": 139.485778,
+            "description_long": "Kawagoe was a settlement in Musashi Province associated with local religious institutions and the nearby castle. Kawagoe Castle, traditionally dated to 1457, is represented separately from the town.\n\nThe town grew as a regional center and later benefited from connections with Edo, including river transport. The marker indicates the modern city center, not a surveyed boundary of the 15th-century settlement.",
+            "founded": null,
+            "size": 2,
+            "image_url": null,
+            "detail_url": "https://en.wikipedia.org/wiki/Kawagoe",
+            "createdAt": "2026-12-28T06:28:11.365Z",
+            "updatedAt": "2026-12-28T06:28:11.365Z",
+            "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
+            "node_type": {
+              "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
+              "slug": "town-city-settlement",
+              "name": "Town/City/Settlement",
+              "description": "A populated area such as a town, city, or settlement.",
+              "icon_name": "building-2",
+              "createdAt": "2026-12-21T19:42:43.246Z",
+              "updatedAt": "2026-12-21T19:42:43.246Z"
+            }
+          }
+        },
+        {
+          "id": "716cccb4-adfb-4746-a968-fe6df2d5d833",
+          "slug": "shinagawa-musashi",
+          "name": "Shinagawa",
+          "description_long": "Shinagawa's harbor lay south of Edo, where Ōta Dōkan, a retainer of the Ōgigayatsu Uesugi, is associated with the 15th-century castle. The port provides maritime context for that regional network during the Kyōtoku conflict; its precise administration and relative commercial rank in 1467 are not established here.",
+          "image_url": null,
+          "detail_url": null,
+          "alternate_spellings": [],
+          "createdAt": "2026-12-28T06:28:11.570Z",
+          "updatedAt": "2026-12-28T06:28:11.570Z",
+          "node_id": "927b41ec-a931-4b13-b85b-cff52bdd83de",
+          "node": {
+            "id": "927b41ec-a931-4b13-b85b-cff52bdd83de",
+            "slug": "shinagawa-musashi",
+            "name": "Shinagawa",
+            "lat": 35.619974,
+            "long": 139.742148,
+            "description_long": "Shinagawa was a harbor settlement on the western shore of Edo Bay in Musashi Province. Its position connected coastal shipping with overland routes through the Kantō.\n\nIn the Edo period it became the first official post station on the Tōkaidō from Edo; that later institution should not be assumed to have existed in the same form in the 15th century. The marker uses the later post-station area as an approximate reference for the historic district.",
+            "founded": null,
+            "size": 2,
+            "image_url": null,
+            "detail_url": "https://ja.wikipedia.org/wiki/%E5%93%81%E5%B7%9D%E5%AE%BF",
+            "createdAt": "2026-12-28T06:28:11.540Z",
+            "updatedAt": "2026-12-28T06:28:11.540Z",
+            "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
+            "node_type": {
+              "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
+              "slug": "town-city-settlement",
+              "name": "Town/City/Settlement",
+              "description": "A populated area such as a town, city, or settlement.",
+              "icon_name": "building-2",
+              "createdAt": "2026-12-21T19:42:43.246Z",
+              "updatedAt": "2026-12-21T19:42:43.246Z"
+            }
+          }
+        },
+        {
+          "id": "5a8b7470-a121-470a-8aae-3413538b9413",
+          "slug": "odawara-sagami",
+          "name": "Odawara",
+          "description_long": "In the 15th century Odawara was associated with the Ōmori, whose castle lay in western Sagami before the rise of the Later Hōjō. The town's connection to the Uesugi layer reflects the Ōmori's wider regional ties during the Kyōtoku conflict, not a claim that the Uesugi directly administered every part of the settlement in 1467.",
+          "image_url": null,
+          "detail_url": null,
+          "alternate_spellings": [],
+          "createdAt": "2026-12-28T06:28:11.738Z",
+          "updatedAt": "2026-12-28T06:28:11.738Z",
+          "node_id": "d20759d8-6dcd-4bfa-925d-5845f80d2ef7",
+          "node": {
+            "id": "d20759d8-6dcd-4bfa-925d-5845f80d2ef7",
+            "slug": "odawara-sagami",
+            "name": "Odawara",
+            "lat": 35.255,
+            "long": 139.155,
+            "description_long": "Odawara lies in western Sagami near the routes across the Hakone mountains. Its settlement and nearby castle occupied an important position between the Kantō and the provinces to the west.\n\nThe town became a major center of the Later Hōjō and later a post town on the Tōkaidō. The marker uses an approximate modern town-center coordinate; Odawara Castle is represented separately.",
+            "founded": null,
+            "size": 2,
+            "image_url": null,
+            "detail_url": "https://en.wikipedia.org/wiki/Odawara",
+            "createdAt": "2026-12-28T06:28:11.709Z",
+            "updatedAt": "2026-12-28T06:28:11.709Z",
+            "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
+            "node_type": {
+              "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
+              "slug": "town-city-settlement",
+              "name": "Town/City/Settlement",
+              "description": "A populated area such as a town, city, or settlement.",
+              "icon_name": "building-2",
+              "createdAt": "2026-12-21T19:42:43.246Z",
+              "updatedAt": "2026-12-21T19:42:43.246Z"
+            }
+          }
+        },
+        {
+          "id": "298b7674-32a6-4f8e-94a7-3bede621b035",
+          "slug": "mishima-izu",
+          "name": "Mishima",
+          "description_long": "Mishima lay near Horigoe, where the shogunate-backed Ashikaga Masatomo established a rival eastern seat after Shigeuji withdrew to Koga. That proximity connects the town to the Uesugi's wider political struggle in the 1467 view, although direct Yamanouchi control of Mishima at that date is not established here.",
+          "image_url": null,
+          "detail_url": null,
+          "alternate_spellings": [],
+          "createdAt": "2026-12-28T06:28:11.904Z",
+          "updatedAt": "2026-12-28T06:28:11.904Z",
+          "node_id": "78f04c99-18c3-4a9b-8858-4e553444e18a",
+          "node": {
+            "id": "78f04c99-18c3-4a9b-8858-4e553444e18a",
+            "slug": "mishima-izu",
+            "name": "Mishima",
+            "lat": 35.1185,
+            "long": 138.918556,
+            "description_long": "Mishima developed in northern Izu near Mishima Taisha, an important shrine with a long history of patronage by warrior families. Its location connected the peninsula with routes over Hakone and along the Tōkaidō corridor.\n\nThe town later served as a post station on the Edo-period Tōkaidō. The marker uses the modern city-center coordinate rather than an exact boundary of the earlier shrine settlement.",
+            "founded": null,
+            "size": 2,
+            "image_url": null,
+            "detail_url": "https://en.wikipedia.org/wiki/Mishima,_Shizuoka",
+            "createdAt": "2026-12-28T06:28:11.874Z",
+            "updatedAt": "2026-12-28T06:28:11.874Z",
+            "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
+            "node_type": {
+              "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
+              "slug": "town-city-settlement",
+              "name": "Town/City/Settlement",
+              "description": "A populated area such as a town, city, or settlement.",
+              "icon_name": "building-2",
+              "createdAt": "2026-12-21T19:42:43.246Z",
+              "updatedAt": "2026-12-21T19:42:43.246Z"
+            }
+          }
+        },
+        {
           "id": "68de97a6-54e1-4917-a066-02d93e502537",
           "slug": "utsunomiya-castle",
           "name": "Utsunomiya Castle",
@@ -62413,10 +62930,10 @@
             "description_long": "Fuse Tenjinyama Castle was a fortification near Lake Koyama in Inaba Province. Its location lay in the coastal region of present-day Tottori.\n\nThe site is associated with the Yamana of Inaba, one of the family's regional lines. Its detailed phases of construction and occupation require further verification.",
             "founded": null,
             "size": 1,
-            "image_url": null,
+            "image_url": "https://anaximander-images.s3.us-west-1.amazonaws.com/nodes/fortifications/fuse-tenjinyama-castle.jpg",
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-24T23:25:02.397Z",
+            "updatedAt": "2026-12-29T01:29:55.018Z",
             "node_type_id": "efe70105-49cf-4987-8655-75d37c00b0bd",
             "node_type": {
               "id": "efe70105-49cf-4987-8655-75d37c00b0bd",
@@ -62451,10 +62968,10 @@
             "description_long": "Ueshi Castle was a mountain fortification in Hōki Province, in western Honshū. Its name is also rendered Ueishi or Ueshi-jō.\n\nThe castle is associated with regional Yamana authority in Hōki. The precise chronology of its early occupation requires further verification.",
             "founded": null,
             "size": 1,
-            "image_url": null,
+            "image_url": "https://anaximander-images.s3.us-west-1.amazonaws.com/nodes/fortifications/ueshi-castle.jpg",
             "detail_url": null,
             "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-24T23:25:02.469Z",
+            "updatedAt": "2026-12-29T01:29:55.219Z",
             "node_type_id": "efe70105-49cf-4987-8655-75d37c00b0bd",
             "node_type": {
               "id": "efe70105-49cf-4987-8655-75d37c00b0bd",
@@ -62462,6 +62979,45 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "createdAt": "2026-12-21T19:42:43.246Z",
+              "updatedAt": "2026-12-21T19:42:43.246Z"
+            }
+          }
+        },
+        {
+          "id": "67194db6-c234-403d-8ae6-e83df4ca45f1",
+          "slug": "attack-on-shiba-yakushido-1469",
+          "name": "Attack on Shiba Yakushidō (1469)",
+          "description_long": "In 1469, eastern troops and warriors from Nishioka attacked Shiba Yakushidō and advanced toward Yamana Sōzen's headquarters in Kyōto. The fighting formed part of the continuing struggle against the Yamana-led western coalition.",
+          "image_url": null,
+          "detail_url": null,
+          "alternate_spellings": [
+            "Shiba Yakushido",
+            "Daikō-ji"
+          ],
+          "createdAt": "2026-12-22T06:58:08.574Z",
+          "updatedAt": "2026-12-24T22:50:20.841Z",
+          "node_id": "9e3361e4-c8f3-43d0-b988-7319a888b78f",
+          "node": {
+            "id": "9e3361e4-c8f3-43d0-b988-7319a888b78f",
+            "slug": "attack-on-shiba-yakushido-1469",
+            "name": "Attack on Shiba Yakushidō (1469)",
+            "lat": 35.029,
+            "long": 135.7515,
+            "description_long": "In 1469, eastern troops and warriors from Nishioka attacked Shiba Yakushidō and advanced toward Yamana Sōzen's headquarters in Kyōto.\n\nThe marker approximates the temple's former area near Kamidachiuri and Horikawa, not its later site.",
+            "founded": null,
+            "size": 2,
+            "image_url": null,
+            "detail_url": null,
+            "createdAt": "2026-12-22T06:58:08.466Z",
+            "updatedAt": "2026-12-22T09:00:07.042Z",
+            "node_type_id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
+            "node_type": {
+              "id": "841cc86c-fb1d-4290-9c53-02a961a1d5c8",
+              "slug": "battle",
+              "name": "Battle",
+              "description": "A combat between armed forces.",
+              "icon_name": "swords",
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -62879,562 +63435,6 @@
             "detail_url": "https://ja.wikipedia.org/wiki/%E8%AA%95%E7%94%9F%E5%AF%BA%20(%E9%B4%A8%E5%B7%9D%E5%B8%82)",
             "createdAt": "2026-12-22T08:39:08.448Z",
             "updatedAt": "2026-12-22T08:39:08.448Z",
-            "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
-            "node_type": {
-              "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
-              "slug": "town-city-settlement",
-              "name": "Town/City/Settlement",
-              "description": "A populated area such as a town, city, or settlement.",
-              "icon_name": "building-2",
-              "createdAt": "2026-12-21T19:42:43.246Z",
-              "updatedAt": "2026-12-21T19:42:43.246Z"
-            }
-          }
-        },
-        {
-          "id": "d346d763-ca9c-481b-ad38-9da277a6ff51",
-          "slug": "kamakura-sagami",
-          "name": "Kamakura",
-          "description_long": "Kamakura gave its name to the regional government in which the Uesugi served as Kantō kanrei. After Ashikaga Shigeuji had Uesugi Noritada killed in 1454, the resulting Kyōtoku conflict led Shigeuji to leave Kamakura for Koga. The Yamanouchi and Ōgigayatsu branches were named for Kamakura localities; their association with the city does not imply uncontested control throughout the conflict.",
-          "image_url": null,
-          "detail_url": null,
-          "alternate_spellings": [],
-          "createdAt": "2026-12-28T06:28:10.860Z",
-          "updatedAt": "2026-12-28T06:28:10.860Z",
-          "node_id": "dcd3f4a8-2c03-4116-b334-0218d10f4c6f",
-          "node": {
-            "id": "dcd3f4a8-2c03-4116-b334-0218d10f4c6f",
-            "slug": "kamakura-sagami",
-            "name": "Kamakura",
-            "lat": 35.31972,
-            "long": 139.5525,
-            "description_long": "Kamakura, in Sagami Province, became the seat of Japan's first warrior government under Minamoto no Yoritomo at the end of the 12th century. Its temples, shrines, and warrior residences made it a major political and religious center of eastern Japan.\n\nAfter the fall of the Kamakura shogunate in 1333, the city remained important as a seat of Muromachi government in the Kantō. Its historic monuments survive within the modern city; the marker uses a modern city-center coordinate rather than the boundaries of the medieval town.",
-            "founded": null,
-            "size": 3,
-            "image_url": null,
-            "detail_url": "https://en.wikipedia.org/wiki/Kamakura",
-            "createdAt": "2026-12-28T06:28:10.824Z",
-            "updatedAt": "2026-12-28T06:28:10.824Z",
-            "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
-            "node_type": {
-              "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
-              "slug": "town-city-settlement",
-              "name": "Town/City/Settlement",
-              "description": "A populated area such as a town, city, or settlement.",
-              "icon_name": "building-2",
-              "createdAt": "2026-12-21T19:42:43.246Z",
-              "updatedAt": "2026-12-21T19:42:43.246Z"
-            }
-          }
-        },
-        {
-          "id": "cd2ae2d7-53cd-4cfd-a694-03d831baca51",
-          "slug": "fuchu-echigo",
-          "name": "Fuchū (Echigo)",
-          "description_long": "In the period of the Ōnin War, the Echigo Uesugi held provincial authority and the Nagao acted as their deputies. Fuchū's association with that administration places it in the family's Echigo sphere, separate from the Kantō struggles of the Yamanouchi and Ōgigayatsu branches. The nearby port of Naoetsu should not be treated as identical to Fuchū.",
-          "image_url": null,
-          "detail_url": null,
-          "alternate_spellings": [
-            "Fuchu (Echigo)"
-          ],
-          "createdAt": "2026-12-28T06:28:11.037Z",
-          "updatedAt": "2026-12-28T06:28:11.037Z",
-          "node_id": "30288aa6-ef28-4688-b588-93232dd30627",
-          "node": {
-            "id": "30288aa6-ef28-4688-b588-93232dd30627",
-            "slug": "fuchu-echigo",
-            "name": "Fuchū (Echigo)",
-            "lat": 37.147861,
-            "long": 138.236083,
-            "description_long": "Fuchū was the provincial administrative center of Echigo, in the area of present-day Jōetsu. The name refers to the vicinity of the provincial government, rather than to a single castle or port.\n\nThe wider region included the coastal harbor of Naoetsu and the mountain fortress of Kasugayama, each represented separately on the map. The marker uses the modern Jōetsu city-center coordinate as an approximate regional reference, not a surveyed location of the medieval settlement.",
-            "founded": null,
-            "size": 2,
-            "image_url": null,
-            "detail_url": "https://en.wikipedia.org/wiki/J%C5%8Detsu,_Niigata",
-            "createdAt": "2026-12-28T06:28:11.011Z",
-            "updatedAt": "2026-12-28T06:28:11.011Z",
-            "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
-            "node_type": {
-              "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
-              "slug": "town-city-settlement",
-              "name": "Town/City/Settlement",
-              "description": "A populated area such as a town, city, or settlement.",
-              "icon_name": "building-2",
-              "createdAt": "2026-12-21T19:42:43.246Z",
-              "updatedAt": "2026-12-21T19:42:43.246Z"
-            }
-          }
-        },
-        {
-          "id": "af344508-b8ff-4874-b74b-b8ad0caead5a",
-          "slug": "fuchu-musashi",
-          "name": "Fuchū (Musashi)",
-          "description_long": "The former Musashi provincial center lay in the central Kantō, where Uesugi houses and their allies contested power with the Koga kubō during the Kyōtoku conflict. Its position near routes across Musashi makes it relevant to that wider struggle, but a specific Uesugi military headquarters or continuous control of the town in 1467 is not established here.",
-          "image_url": null,
-          "detail_url": null,
-          "alternate_spellings": [
-            "Fuchu (Musashi)"
-          ],
-          "createdAt": "2026-12-28T06:28:11.221Z",
-          "updatedAt": "2026-12-28T06:28:11.221Z",
-          "node_id": "c086dd7b-1ca7-4bb4-8ace-f6e868afa8d1",
-          "node": {
-            "id": "c086dd7b-1ca7-4bb4-8ace-f6e868afa8d1",
-            "slug": "fuchu-musashi",
-            "name": "Fuchū (Musashi)",
-            "lat": 35.668944,
-            "long": 139.477639,
-            "description_long": "Fuchū developed around the ancient provincial government of Musashi, near the Tama River in what is now western Tokyo. Ōkunitama Shrine was an important religious institution associated with the province.\n\nThe area retained its importance as a settlement and road junction after the ancient provincial administration changed. The marker uses the modern Fuchū city-center coordinate and does not define the extent of the medieval town.",
-            "founded": null,
-            "size": 2,
-            "image_url": null,
-            "detail_url": "https://en.wikipedia.org/wiki/Fuch%C5%AB,_Tokyo",
-            "createdAt": "2026-12-28T06:28:11.193Z",
-            "updatedAt": "2026-12-28T06:28:11.193Z",
-            "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
-            "node_type": {
-              "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
-              "slug": "town-city-settlement",
-              "name": "Town/City/Settlement",
-              "description": "A populated area such as a town, city, or settlement.",
-              "icon_name": "building-2",
-              "createdAt": "2026-12-21T19:42:43.246Z",
-              "updatedAt": "2026-12-21T19:42:43.246Z"
-            }
-          }
-        },
-        {
-          "id": "b4065274-b93f-4211-8d4b-65d050ac65f6",
-          "slug": "kawagoe-musashi",
-          "name": "Kawagoe",
-          "description_long": "The Ōta, retainers of the Ōgigayatsu Uesugi, were associated with nearby Kawagoe Castle during the conflicts of the 15th-century Kantō. The castle gave the family a foothold in Musashi, but the scale of a surrounding castle town in 1467 is uncertain; its later commercial growth should not be projected back unchanged.",
-          "image_url": null,
-          "detail_url": null,
-          "alternate_spellings": [],
-          "createdAt": "2026-12-28T06:28:11.396Z",
-          "updatedAt": "2026-12-28T06:28:11.396Z",
-          "node_id": "91db813c-057d-43be-a5c1-ab932ae5f44c",
-          "node": {
-            "id": "91db813c-057d-43be-a5c1-ab932ae5f44c",
-            "slug": "kawagoe-musashi",
-            "name": "Kawagoe",
-            "lat": 35.925139,
-            "long": 139.485778,
-            "description_long": "Kawagoe was a settlement in Musashi Province associated with local religious institutions and the nearby castle. Kawagoe Castle, traditionally dated to 1457, is represented separately from the town.\n\nThe town grew as a regional center and later benefited from connections with Edo, including river transport. The marker indicates the modern city center, not a surveyed boundary of the 15th-century settlement.",
-            "founded": null,
-            "size": 2,
-            "image_url": null,
-            "detail_url": "https://en.wikipedia.org/wiki/Kawagoe",
-            "createdAt": "2026-12-28T06:28:11.365Z",
-            "updatedAt": "2026-12-28T06:28:11.365Z",
-            "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
-            "node_type": {
-              "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
-              "slug": "town-city-settlement",
-              "name": "Town/City/Settlement",
-              "description": "A populated area such as a town, city, or settlement.",
-              "icon_name": "building-2",
-              "createdAt": "2026-12-21T19:42:43.246Z",
-              "updatedAt": "2026-12-21T19:42:43.246Z"
-            }
-          }
-        },
-        {
-          "id": "716cccb4-adfb-4746-a968-fe6df2d5d833",
-          "slug": "shinagawa-musashi",
-          "name": "Shinagawa",
-          "description_long": "Shinagawa's harbor lay south of Edo, where Ōta Dōkan, a retainer of the Ōgigayatsu Uesugi, is associated with the 15th-century castle. The port provides maritime context for that regional network during the Kyōtoku conflict; its precise administration and relative commercial rank in 1467 are not established here.",
-          "image_url": null,
-          "detail_url": null,
-          "alternate_spellings": [],
-          "createdAt": "2026-12-28T06:28:11.570Z",
-          "updatedAt": "2026-12-28T06:28:11.570Z",
-          "node_id": "927b41ec-a931-4b13-b85b-cff52bdd83de",
-          "node": {
-            "id": "927b41ec-a931-4b13-b85b-cff52bdd83de",
-            "slug": "shinagawa-musashi",
-            "name": "Shinagawa",
-            "lat": 35.619974,
-            "long": 139.742148,
-            "description_long": "Shinagawa was a harbor settlement on the western shore of Edo Bay in Musashi Province. Its position connected coastal shipping with overland routes through the Kantō.\n\nIn the Edo period it became the first official post station on the Tōkaidō from Edo; that later institution should not be assumed to have existed in the same form in the 15th century. The marker uses the later post-station area as an approximate reference for the historic district.",
-            "founded": null,
-            "size": 2,
-            "image_url": null,
-            "detail_url": "https://ja.wikipedia.org/wiki/%E5%93%81%E5%B7%9D%E5%AE%BF",
-            "createdAt": "2026-12-28T06:28:11.540Z",
-            "updatedAt": "2026-12-28T06:28:11.540Z",
-            "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
-            "node_type": {
-              "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
-              "slug": "town-city-settlement",
-              "name": "Town/City/Settlement",
-              "description": "A populated area such as a town, city, or settlement.",
-              "icon_name": "building-2",
-              "createdAt": "2026-12-21T19:42:43.246Z",
-              "updatedAt": "2026-12-21T19:42:43.246Z"
-            }
-          }
-        },
-        {
-          "id": "5a8b7470-a121-470a-8aae-3413538b9413",
-          "slug": "odawara-sagami",
-          "name": "Odawara",
-          "description_long": "In the 15th century Odawara was associated with the Ōmori, whose castle lay in western Sagami before the rise of the Later Hōjō. The town's connection to the Uesugi layer reflects the Ōmori's wider regional ties during the Kyōtoku conflict, not a claim that the Uesugi directly administered every part of the settlement in 1467.",
-          "image_url": null,
-          "detail_url": null,
-          "alternate_spellings": [],
-          "createdAt": "2026-12-28T06:28:11.738Z",
-          "updatedAt": "2026-12-28T06:28:11.738Z",
-          "node_id": "d20759d8-6dcd-4bfa-925d-5845f80d2ef7",
-          "node": {
-            "id": "d20759d8-6dcd-4bfa-925d-5845f80d2ef7",
-            "slug": "odawara-sagami",
-            "name": "Odawara",
-            "lat": 35.255,
-            "long": 139.155,
-            "description_long": "Odawara lies in western Sagami near the routes across the Hakone mountains. Its settlement and nearby castle occupied an important position between the Kantō and the provinces to the west.\n\nThe town became a major center of the Later Hōjō and later a post town on the Tōkaidō. The marker uses an approximate modern town-center coordinate; Odawara Castle is represented separately.",
-            "founded": null,
-            "size": 2,
-            "image_url": null,
-            "detail_url": "https://en.wikipedia.org/wiki/Odawara",
-            "createdAt": "2026-12-28T06:28:11.709Z",
-            "updatedAt": "2026-12-28T06:28:11.709Z",
-            "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
-            "node_type": {
-              "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
-              "slug": "town-city-settlement",
-              "name": "Town/City/Settlement",
-              "description": "A populated area such as a town, city, or settlement.",
-              "icon_name": "building-2",
-              "createdAt": "2026-12-21T19:42:43.246Z",
-              "updatedAt": "2026-12-21T19:42:43.246Z"
-            }
-          }
-        },
-        {
-          "id": "298b7674-32a6-4f8e-94a7-3bede621b035",
-          "slug": "mishima-izu",
-          "name": "Mishima",
-          "description_long": "Mishima lay near Horigoe, where the shogunate-backed Ashikaga Masatomo established a rival eastern seat after Shigeuji withdrew to Koga. That proximity connects the town to the Uesugi's wider political struggle in the 1467 view, although direct Yamanouchi control of Mishima at that date is not established here.",
-          "image_url": null,
-          "detail_url": null,
-          "alternate_spellings": [],
-          "createdAt": "2026-12-28T06:28:11.904Z",
-          "updatedAt": "2026-12-28T06:28:11.904Z",
-          "node_id": "78f04c99-18c3-4a9b-8858-4e553444e18a",
-          "node": {
-            "id": "78f04c99-18c3-4a9b-8858-4e553444e18a",
-            "slug": "mishima-izu",
-            "name": "Mishima",
-            "lat": 35.1185,
-            "long": 138.918556,
-            "description_long": "Mishima developed in northern Izu near Mishima Taisha, an important shrine with a long history of patronage by warrior families. Its location connected the peninsula with routes over Hakone and along the Tōkaidō corridor.\n\nThe town later served as a post station on the Edo-period Tōkaidō. The marker uses the modern city-center coordinate rather than an exact boundary of the earlier shrine settlement.",
-            "founded": null,
-            "size": 2,
-            "image_url": null,
-            "detail_url": "https://en.wikipedia.org/wiki/Mishima,_Shizuoka",
-            "createdAt": "2026-12-28T06:28:11.874Z",
-            "updatedAt": "2026-12-28T06:28:11.874Z",
-            "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
-            "node_type": {
-              "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
-              "slug": "town-city-settlement",
-              "name": "Town/City/Settlement",
-              "description": "A populated area such as a town, city, or settlement.",
-              "icon_name": "building-2",
-              "createdAt": "2026-12-21T19:42:43.246Z",
-              "updatedAt": "2026-12-21T19:42:43.246Z"
-            }
-          }
-        },
-        {
-          "id": "2b589893-b49f-4f92-b231-87b18ce9129d",
-          "slug": "kori-mutsu",
-          "name": "Kōri",
-          "description_long": "Kōri lay in the Date family's home district and near a route through northern Mutsu. The nearby Kōri-Nishiyama Castle became a Date center in the 16th century, but its later importance and the extent to which local silver mining funded the family do not establish conditions in the 1467 view.",
-          "image_url": null,
-          "detail_url": null,
-          "alternate_spellings": [
-            "Koori"
-          ],
-          "createdAt": "2026-12-28T07:24:51.619Z",
-          "updatedAt": "2026-12-28T07:24:51.619Z",
-          "node_id": "4f3c6e7c-16b7-4d7b-aa77-6f557ae02cfc",
-          "node": {
-            "id": "4f3c6e7c-16b7-4d7b-aa77-6f557ae02cfc",
-            "slug": "kori-mutsu",
-            "name": "Kōri",
-            "lat": 37.84944,
-            "long": 140.51639,
-            "description_long": "Kōri lies in the northern Fukushima basin in the historic Date district of Mutsu, near the Abukuma River and routes toward northern Japan. Its position connected the basin with the corridor toward Shiroishi.\n\nThe area is associated with Kōri-Nishiyama Castle and later developed as a post town on the Ōshū road. The marker uses the modern town-center coordinate, not a surveyed medieval settlement; the castle is represented separately.",
-            "founded": null,
-            "size": 1,
-            "image_url": null,
-            "detail_url": "https://ja.wikipedia.org/wiki/%E6%A1%91%E6%8A%98%E7%94%BA",
-            "createdAt": "2026-12-28T07:24:51.588Z",
-            "updatedAt": "2026-12-28T07:24:51.588Z",
-            "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
-            "node_type": {
-              "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
-              "slug": "town-city-settlement",
-              "name": "Town/City/Settlement",
-              "description": "A populated area such as a town, city, or settlement.",
-              "icon_name": "building-2",
-              "createdAt": "2026-12-21T19:42:43.246Z",
-              "updatedAt": "2026-12-21T19:42:43.246Z"
-            }
-          }
-        },
-        {
-          "id": "7222d1dd-1028-4d48-8635-f266a95e8904",
-          "slug": "yagi-castle-tanba",
-          "name": "Yagi Castle",
-          "description_long": "Tanba was a Hosokawa shugo province, administered in part through Naitō deputies. Yagi is associated with that deputy-governor family, placing the site in the Hosokawa's regional network at the time of the Ōnin War, although its exact occupation and defenses in 1467 require further verification.",
-          "image_url": null,
-          "detail_url": null,
-          "alternate_spellings": [],
-          "createdAt": "2026-12-21T19:42:43.436Z",
-          "updatedAt": "2026-12-28T21:28:26.770Z",
-          "node_id": "5644caa3-ec27-482c-9006-9ef00a4fcfd7",
-          "node": {
-            "id": "5644caa3-ec27-482c-9006-9ef00a4fcfd7",
-            "slug": "yagi-castle-tanba",
-            "name": "Yagi Castle",
-            "lat": 35.0613,
-            "long": 135.5238,
-            "description_long": "Yagi Castle was a mountain fortification in Tanba Province, near present-day Nantan. Its ridges overlook routes between the Kyōto region and the interior of Tanba.\n\nThe castle was associated with the Naitō, deputy governors for the Hosokawa, and later figures in the conflicts of the 16th century. Its early development and the succession of its occupants are not fully established.",
-            "founded": null,
-            "size": 1,
-            "image_url": null,
-            "detail_url": null,
-            "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-28T21:28:26.465Z",
-            "node_type_id": "efe70105-49cf-4987-8655-75d37c00b0bd",
-            "node_type": {
-              "id": "efe70105-49cf-4987-8655-75d37c00b0bd",
-              "slug": "fortification",
-              "name": "Fortification",
-              "description": "A defensive structure built to protect a place from attack.",
-              "icon_name": "castle",
-              "createdAt": "2026-12-21T19:42:43.246Z",
-              "updatedAt": "2026-12-21T19:42:43.246Z"
-            }
-          }
-        },
-        {
-          "id": "6f0bb3b8-4993-4dc5-bf6c-8ac7058616c1",
-          "slug": "shozui-castle",
-          "name": "Shōzui Castle",
-          "description_long": "Awa was a Hosokawa shugo province at the outbreak of the Ōnin War, and Shōzui is associated with the Awa Hosokawa's regional administration. Its position near the Yoshino waterway illustrates the connection between their Shikoku base and routes toward the Kinai; the precise size of any contingent supplied from the residence in 1467 is not established here.",
-          "image_url": null,
-          "detail_url": null,
-          "alternate_spellings": [
-            "Shozuijo",
-            "Shōzui-jō"
-          ],
-          "createdAt": "2026-12-21T19:42:43.436Z",
-          "updatedAt": "2026-12-28T21:28:26.923Z",
-          "node_id": "9d53a326-e1c8-4ec6-b4df-537a87febaab",
-          "node": {
-            "id": "9d53a326-e1c8-4ec6-b4df-537a87febaab",
-            "slug": "shozui-castle",
-            "name": "Shōzui Castle",
-            "lat": 34.1326,
-            "long": 134.5229,
-            "description_long": "Shōzui was a fortified residence and political center in Awa Province on Shikoku, near a former course of the Yoshino River. Waterways and marshes helped protect the site and connected it to routes across the Inland Sea.\n\nThe residence was associated with the Awa Hosokawa and later the Miyoshi. Its remains in present-day Aizumi are protected as a historic site; the river's course has changed since the medieval period.",
-            "founded": null,
-            "size": 1,
-            "image_url": null,
-            "detail_url": null,
-            "createdAt": "2026-12-21T19:42:43.328Z",
-            "updatedAt": "2026-12-28T21:28:26.556Z",
-            "node_type_id": "efe70105-49cf-4987-8655-75d37c00b0bd",
-            "node_type": {
-              "id": "efe70105-49cf-4987-8655-75d37c00b0bd",
-              "slug": "fortification",
-              "name": "Fortification",
-              "description": "A defensive structure built to protect a place from attack.",
-              "icon_name": "castle",
-              "createdAt": "2026-12-21T19:42:43.246Z",
-              "updatedAt": "2026-12-21T19:42:43.246Z"
-            }
-          }
-        },
-        {
-          "id": "3038389f-504a-460f-bd43-643d404838bb",
-          "slug": "itami-castle-settsu",
-          "name": "Itami Castle",
-          "description_long": "In 1467 Itami Castle stood in Settsu, where the Hosokawa held shugo authority and depended on regional warrior families. It represents the Itami family's fortified position within that wider political landscape; the much larger Arioka complex belongs to a later rebuilding and should not be projected onto the outbreak of the Ōnin War.",
-          "image_url": null,
-          "detail_url": null,
-          "alternate_spellings": [
-            "Arioka Castle",
-            "Itami-jō"
-          ],
-          "createdAt": "2026-12-28T21:28:27.376Z",
-          "updatedAt": "2026-12-28T21:28:27.376Z",
-          "node_id": "fac45ced-4002-42dc-b918-bd3abf4fb9d4",
-          "node": {
-            "id": "fac45ced-4002-42dc-b918-bd3abf4fb9d4",
-            "slug": "itami-castle-settsu",
-            "name": "Itami Castle",
-            "lat": 34.781294,
-            "long": 135.420892,
-            "description_long": "Itami Castle was a lowland fortification in northern Settsu, built by the local Itami family in the medieval period. It stood near routes between the Osaka Bay region and inland settlements.\n\nThe site was rebuilt and enlarged by Araki Murashige in the 16th century, when it became known as Arioka Castle. Remains of the fortified complex survive near present-day Itami Station.",
-            "founded": "14th century",
-            "size": 1,
-            "image_url": null,
-            "detail_url": "https://en.wikipedia.org/wiki/Itami_Castle",
-            "createdAt": "2026-12-28T21:28:27.084Z",
-            "updatedAt": "2026-12-28T21:28:27.084Z",
-            "node_type_id": "efe70105-49cf-4987-8655-75d37c00b0bd",
-            "node_type": {
-              "id": "efe70105-49cf-4987-8655-75d37c00b0bd",
-              "slug": "fortification",
-              "name": "Fortification",
-              "description": "A defensive structure built to protect a place from attack.",
-              "icon_name": "castle",
-              "createdAt": "2026-12-21T19:42:43.246Z",
-              "updatedAt": "2026-12-21T19:42:43.246Z"
-            }
-          }
-        },
-        {
-          "id": "d1eddf90-7178-41bb-90ff-15f98c6745c2",
-          "slug": "amagasaki-settsu",
-          "name": "Amagasaki",
-          "description_long": "Amagasaki's harbor lay in Settsu, a province associated with Hosokawa shugo authority, near waterways leading into the Kinai. In the 1467 view it illustrates a maritime and riverine route toward the capital; the extent of direct Hosokawa control over the port and its individual merchants is not established here.",
-          "image_url": null,
-          "detail_url": null,
-          "alternate_spellings": [],
-          "createdAt": "2026-12-28T21:28:27.510Z",
-          "updatedAt": "2026-12-28T21:28:27.510Z",
-          "node_id": "1e614317-bf64-43ea-8e34-90de5128467b",
-          "node": {
-            "id": "1e614317-bf64-43ea-8e34-90de5128467b",
-            "slug": "amagasaki-settsu",
-            "name": "Amagasaki",
-            "lat": 34.7167,
-            "long": 135.4167,
-            "description_long": "Amagasaki was a harbor settlement in Settsu on the northern side of Osaka Bay. Its waterways connected coastal shipping with routes toward the interior of the Kinai.\n\nThe settlement later developed as a castle town and, in modern times, became part of the industrial urban region between Ōsaka and Kōbe. The marker is an approximate reference for the historic waterfront, not a surveyed medieval harbor.",
-            "founded": null,
-            "size": 2,
-            "image_url": null,
-            "detail_url": "https://en.wikipedia.org/wiki/Amagasaki",
-            "createdAt": "2026-12-28T21:28:27.218Z",
-            "updatedAt": "2026-12-28T21:28:27.218Z",
-            "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
-            "node_type": {
-              "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
-              "slug": "town-city-settlement",
-              "name": "Town/City/Settlement",
-              "description": "A populated area such as a town, city, or settlement.",
-              "icon_name": "building-2",
-              "createdAt": "2026-12-21T19:42:43.246Z",
-              "updatedAt": "2026-12-21T19:42:43.246Z"
-            }
-          }
-        },
-        {
-          "id": "9f483d0f-244d-4100-961c-88709316ceaf",
-          "slug": "kameoka-tanba",
-          "name": "Kameoka",
-          "description_long": "The Kameoka basin lay on routes between Kyōto and Tanba, where the Hosokawa held shugo authority and relied on regional deputies. The later Kameyama castle town and a specific 1467 supply depot cannot be assumed from that geographic relationship.",
-          "image_url": null,
-          "detail_url": null,
-          "alternate_spellings": [
-            "Kameyama (Tanba)"
-          ],
-          "createdAt": "2026-12-28T21:28:27.544Z",
-          "updatedAt": "2026-12-28T21:28:27.544Z",
-          "node_id": "2cfa0383-bdd4-4cb9-9b99-98388f9ac47a",
-          "node": {
-            "id": "2cfa0383-bdd4-4cb9-9b99-98388f9ac47a",
-            "slug": "kameoka-tanba",
-            "name": "Kameoka",
-            "lat": 35.0167,
-            "long": 135.5667,
-            "description_long": "Kameoka lies in a basin in the former Tanba Province, west of Kyōto, along routes connecting the capital region with the interior. The area has a history of settlement and agriculture extending well before the modern city.\n\nThe later town of Kameyama grew around a castle established in the 16th century, and the city was renamed Kameoka in modern times. The marker uses the modern city center, not a surveyed 15th-century town boundary.",
-            "founded": null,
-            "size": 1,
-            "image_url": null,
-            "detail_url": "https://en.wikipedia.org/wiki/Kameoka",
-            "createdAt": "2026-12-28T21:28:27.244Z",
-            "updatedAt": "2026-12-28T21:28:27.244Z",
-            "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
-            "node_type": {
-              "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
-              "slug": "town-city-settlement",
-              "name": "Town/City/Settlement",
-              "description": "A populated area such as a town, city, or settlement.",
-              "icon_name": "building-2",
-              "createdAt": "2026-12-21T19:42:43.246Z",
-              "updatedAt": "2026-12-21T19:42:43.246Z"
-            }
-          }
-        },
-        {
-          "id": "d97875b6-b9c5-438b-878f-516f780e57d2",
-          "slug": "utazu-sanuki",
-          "name": "Utazu",
-          "description_long": "Utazu lay on the Sanuki coast, within a province associated with Hosokawa shugo authority at the outbreak of the Ōnin War. Its position on the Inland Sea provides context for connections between Shikoku and Honshū; the precise location and status of a 1467 castle at Utazu are not established.",
-          "image_url": null,
-          "detail_url": null,
-          "alternate_spellings": [],
-          "createdAt": "2026-12-28T21:28:27.570Z",
-          "updatedAt": "2026-12-28T21:28:27.570Z",
-          "node_id": "3350a74a-cac8-407c-81af-68d11679207c",
-          "node": {
-            "id": "3350a74a-cac8-407c-81af-68d11679207c",
-            "slug": "utazu-sanuki",
-            "name": "Utazu",
-            "lat": 34.317,
-            "long": 133.833,
-            "description_long": "Utazu is a coastal settlement in Sanuki on the Seto Inland Sea. Its location connected the interior of Shikoku with sea routes to Honshū and neighboring ports.\n\nThe town has a history of maritime activity and religious institutions extending beyond a single period. The marker uses an approximate modern town-center coordinate rather than a surveyed medieval waterfront or castle site.",
-            "founded": null,
-            "size": 1,
-            "image_url": null,
-            "detail_url": "https://en.wikipedia.org/wiki/Utazu",
-            "createdAt": "2026-12-28T21:28:27.270Z",
-            "updatedAt": "2026-12-28T21:28:27.270Z",
-            "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
-            "node_type": {
-              "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
-              "slug": "town-city-settlement",
-              "name": "Town/City/Settlement",
-              "description": "A populated area such as a town, city, or settlement.",
-              "icon_name": "building-2",
-              "createdAt": "2026-12-21T19:42:43.246Z",
-              "updatedAt": "2026-12-21T19:42:43.246Z"
-            }
-          }
-        },
-        {
-          "id": "ce366cd0-6d90-48bd-99ed-8b9e8782f977",
-          "slug": "muya-awa",
-          "name": "Muya",
-          "description_long": "The Muya area lay on the coast of Awa, where a Hosokawa branch held provincial authority in 1467. It illustrates the waterways connecting northeastern Shikoku with the Inland Sea, but the character and scale of a port at this exact location during the Ōnin War need further verification.",
-          "image_url": null,
-          "detail_url": null,
-          "alternate_spellings": [
-            "Muya (Naruto)"
-          ],
-          "createdAt": "2026-12-28T21:28:27.596Z",
-          "updatedAt": "2026-12-28T21:28:27.596Z",
-          "node_id": "4f7f920c-b003-49c1-8394-8925c360d59f",
-          "node": {
-            "id": "4f7f920c-b003-49c1-8394-8925c360d59f",
-            "slug": "muya-awa",
-            "name": "Muya",
-            "lat": 34.173,
-            "long": 134.609,
-            "description_long": "Muya is a coastal district of present-day Naruto in Awa Province, north of the Yoshino River mouth. Its waterways and nearby straits connect the northeastern coast of Shikoku with the Inland Sea.\n\nThe district is distinct from Tokushima farther south. The marker uses an approximate modern Muya-area location; the precise extent and organization of its medieval settlement require further study.",
-            "founded": null,
-            "size": 1,
-            "image_url": null,
-            "detail_url": "https://en.wikipedia.org/wiki/Naruto,_Tokushima",
-            "createdAt": "2026-12-28T21:28:27.296Z",
-            "updatedAt": "2026-12-28T21:28:27.296Z",
             "node_type_id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
             "node_type": {
               "id": "974bc956-72a3-43a6-a656-0ee895bd75ac",
