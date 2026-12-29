@@ -152,6 +152,7 @@
 
 .context-panel__timeline-section {
   flex: none;
+  container-type: inline-size;
 }
 
 .context-panel__timeline-heading {
@@ -169,8 +170,7 @@
   position: relative;
   display: flex;
   align-items: stretch;
-  width: max-content;
-  min-width: 100%;
+  width: 100%;
   min-height: 52px;
   margin: 0;
   padding: 0;
@@ -191,13 +191,14 @@
 .context-panel__timeline-item {
   position: relative;
   z-index: 1;
-  flex: 1 0 auto;
-  min-width: 44px;
+  flex: 1 0 30px;
+  min-width: 0;
 }
 
 .context-panel__timeline button {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 20px 12px 20px;
   align-items: center;
   justify-items: center;
@@ -235,17 +236,30 @@
 }
 
 .context-panel__view-timeframe {
-  grid-column: 1;
-  grid-row: 1;
-  padding: 0 6px;
+  position: absolute;
+  top: 10px;
+  left: 50%;
   color: var(--text);
-  font-size: 11px;
+  font-size: clamp(9px, 3cqi, 11px);
   line-height: 1.2;
+  transform: translate(-50%, -50%);
   white-space: nowrap;
+  pointer-events: none;
 }
 
 .context-panel__timeline-item--below .context-panel__view-timeframe {
-  grid-row: 3;
+  top: 42px;
+}
+
+.context-panel__timeline-item:first-child .context-panel__view-timeframe {
+  left: 0;
+  transform: translateY(-50%);
+}
+
+.context-panel__timeline-item:last-child .context-panel__view-timeframe {
+  right: 0;
+  left: auto;
+  transform: translateY(-50%);
 }
 
 .context-panel__timeline-name {
@@ -253,9 +267,9 @@
   bottom: calc(50% + 8px);
   left: 50%;
   z-index: 2;
-  width: max-content;
-  max-width: min(220px, 70vw);
-  padding: 4px 7px;
+  width: 0;
+  max-width: 0;
+  padding: 0;
   transform: translate(-50%, 3px);
   border-radius: 3px;
   background: #0a1f44;
@@ -263,6 +277,7 @@
   font-size: 11px;
   line-height: 1.3;
   text-align: center;
+  overflow: hidden;
   overflow-wrap: anywhere;
   visibility: hidden;
   opacity: 0;
@@ -271,24 +286,28 @@
 }
 
 .context-panel__timeline button:is(:hover, :focus-visible) .context-panel__timeline-name {
+  width: max-content;
+  max-width: min(220px, 70vw);
+  padding: 4px 7px;
+  overflow: visible;
   transform: translate(-50%, 0);
   visibility: visible;
   opacity: 1;
 }
 
-.context-panel__timeline-item:first-child .context-panel__timeline-name {
+.context-panel__timeline-item:nth-child(-n + 2) .context-panel__timeline-name {
   left: 0;
   transform: translateY(3px);
 }
 
-.context-panel__timeline-item:last-child .context-panel__timeline-name {
+.context-panel__timeline-item:nth-last-child(-n + 2) .context-panel__timeline-name {
   right: 0;
   left: auto;
   transform: translateY(3px);
 }
 
-.context-panel__timeline-item:first-child button:is(:hover, :focus-visible) .context-panel__timeline-name,
-.context-panel__timeline-item:last-child button:is(:hover, :focus-visible) .context-panel__timeline-name {
+.context-panel__timeline-item:nth-child(-n + 2) button:is(:hover, :focus-visible) .context-panel__timeline-name,
+.context-panel__timeline-item:nth-last-child(-n + 2) button:is(:hover, :focus-visible) .context-panel__timeline-name {
   transform: translateY(0);
 }
 
