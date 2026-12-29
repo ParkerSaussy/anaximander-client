@@ -1,4 +1,5 @@
 import { historicalLayerIds } from './historicalOverlayStyle.js'
+import { LAYER_ICON_SIZE } from './mapIconSizing.js'
 
 async function loadLabelIcon(url, signal) {
   const response = await fetch(url, { signal })
@@ -46,7 +47,7 @@ export async function applyLayerLabelMode(map, entities, mode, signal, loadIcon 
       }
       if (!signal.aborted && map.getLayer(id)) {
         map.setLayoutProperty(id, 'icon-image', imageId)
-        map.setLayoutProperty(id, 'icon-size', ['interpolate', ['linear'], ['zoom'], 2, 0.75, 5, 0.9, 9, 1])
+        map.setLayoutProperty(id, 'icon-size', LAYER_ICON_SIZE)
         map.setLayoutProperty(id, 'icon-padding', 4)
       }
       return null

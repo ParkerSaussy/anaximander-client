@@ -22,6 +22,7 @@ import { registerNodeIcons } from './nodeIcons'
 import { fitNodePopupInView } from './nodePopupViewport'
 import { viewLayerStyle } from './viewLayerStyle'
 import { applyLayerLabelMode } from './layerLabelMode'
+import { NODE_ICON_SIZE, NODE_BATTLE_RADIUS, NODE_CIRCLE_RADIUS, NODE_HIT_RADIUS, NODE_LABEL_OFFSET, zoomScaledSize } from './mapIconSizing'
 import { HISTORICAL_ENTITIES } from '../data/historicalEntities'
 import cities from '../data/cities.json'
 import { buildViewData, getViewInstances, prepareContext, visibleViewNodes } from '../data/viewInstances'
@@ -46,8 +47,6 @@ const CITY_LAYER_IDS = ['city-circles', 'city-icons', 'city-battle-backgrounds',
 
 const EMPTY_NODES = { type: 'FeatureCollection', features: [] }
 const EMPTY_LABEL_ENTITIES = []
-const NODE_ICON_PIXELS = ['interpolate', ['linear'], ['get', 'size'], 1, 24, 2, 28, 3, 31, 4, 34, 5, 36]
-const NODE_ICON_SIZE = ['/', NODE_ICON_PIXELS, 24]
 const NODE_HOVER_PROGRESS = ['number', ['feature-state', 'hoverProgress'], 0]
 const NODE_HALO_OPACITY = ['+', 0.45, ['*', 0.55, NODE_HOVER_PROGRESS]]
 
@@ -169,7 +168,7 @@ const DEFAULT_STYLE = {
       source: 'cities',
       filter: ['==', ['get', 'node_type_slug'], 'battle'],
       paint: {
-        'circle-radius': ['*', NODE_ICON_PIXELS, 0.5],
+        'circle-radius': NODE_BATTLE_RADIUS,
         'circle-color': '#dc2626',
         'circle-opacity': 0.3,
       },
@@ -180,10 +179,10 @@ const DEFAULT_STYLE = {
       source: 'cities',
       filter: ['!', ['has', 'icon']],
       paint: {
-        'circle-radius': ['interpolate', ['linear'], ['get', 'size'], 1, 4, 2, 5.5, 3, 7, 4, 8, 5, 9],
+        'circle-radius': NODE_CIRCLE_RADIUS,
         'circle-color': '#1a1a1a',
         'circle-stroke-color': '#ffffff',
-        'circle-stroke-width': ['+', 1, ['*', 1.5, NODE_HOVER_PROGRESS]],
+        'circle-stroke-width': zoomScaledSize(['+', 1, ['*', 1.5, NODE_HOVER_PROGRESS]]),
         'circle-stroke-opacity': NODE_HALO_OPACITY,
       },
     },
@@ -240,7 +239,7 @@ const DEFAULT_STYLE = {
       type: 'circle',
       source: 'cities',
       paint: {
-        'circle-radius': ['case', ['has', 'icon'], ['*', NODE_ICON_PIXELS, 0.71], 12],
+        'circle-radius': NODE_HIT_RADIUS,
         'circle-opacity': 0,
       },
     },
@@ -253,7 +252,7 @@ const DEFAULT_STYLE = {
         'text-font': ['Open Sans Semibold'],
         'text-size': 12,
         'text-anchor': 'top',
-        'text-offset': ['case', ['has', 'icon'], ['literal', [0, 1.75]], ['literal', [0, 0.8]]],
+        'text-radial-offset': NODE_LABEL_OFFSET,
       },
       paint: {
         'text-color': '#1a1a1a',

@@ -35,8 +35,9 @@ The map currently supports:
   The right-side **Layer Label Mode** toggle switches between **Text** (the
   default layer names) and **Icon** (`label_icon_url`, instance first, then
   base layer). Icon mode shows neither name nor icon when no icon URL exists.
-  Icons retain their aspect ratio and grow smoothly with zoom, from 36px at
-  zoom 2 to 43px at zoom 5 and a maximum of 48px at zoom 9.
+  Map icons retain their aspect ratio and grow smoothly with zoom: 65% of
+  their baseline size at zoom 2, baseline at zoom 5, and 150% at zoom 12.
+  Layer icons are about 43px at baseline (28px zoomed out, 65px zoomed in).
   They follow layer visibility and
   selection dimming. The mode stays selected when changing context or view.
   SVG images are rasterized for MapLibre; external image hosts must allow
@@ -92,7 +93,9 @@ The map currently supports:
   a divider. Settlement nodes use filled circle
   markers in both the map and node menu;
   other context nodes use their type's Lucide icon, scaled nonlinearly from 24
-  to 36 pixels for node sizes 1 to 5. Nodes have a minimum 24-pixel-wide
+  to 36 pixels for node sizes 1 to 5 at zoom 5. Node symbols, circle markers,
+  halos, battle backdrops, and label spacing scale together with zoom.
+  Nodes have a minimum 24-pixel-wide
   interaction area. Capital nodes have a bright yellow outline, and capital
   stars are filled with the same color; battle nodes have a subtle red backdrop.
 - An **in-app "Draw a new map" mode** for sketching new historical
