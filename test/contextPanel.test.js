@@ -26,15 +26,21 @@ test('shows the selected view name and description below the timeline', async (t
   assert.doesNotMatch(render(null), /aria-label="Detail breadcrumb"|context-panel__breadcrumbs/)
   assert.match(first, /aria-label="Context description" tabindex="0"/)
   assert.match(first, /aria-label="View description" tabindex="0"/)
-  assert.match(first, /<\/ol><\/div><\/div><section[^>]*><h3[^>]*>First view<\/h3><div[^>]*aria-label="View description"[^>]*><p[^>]*>First description<\/p><button[^>]*aria-label="Scroll to bottom of view description"/)
+  assert.equal((first.match(/class="context-panel__section-divider"/g) ?? []).length, 2)
+  assert.match(first, /<\/ol><\/div><\/div><hr class="context-panel__section-divider" aria-hidden="true"\/><section[^>]*><h3[^>]*>First view<\/h3><div[^>]*aria-label="View description"[^>]*><p[^>]*>First description<\/p><button[^>]*aria-label="Scroll to bottom of view description"/)
   assert.doesNotMatch(first, /Second description/)
 
   const second = render('two')
-  assert.match(second, /<\/ol><\/div><\/div><section[^>]*><h3[^>]*>Second view<\/h3><div[^>]*aria-label="View description"[^>]*><p[^>]*>Second description<\/p><button[^>]*aria-label="Scroll to bottom of view description"/)
+  assert.match(second, /<\/ol><\/div><\/div><hr class="context-panel__section-divider" aria-hidden="true"\/><section[^>]*><h3[^>]*>Second view<\/h3><div[^>]*aria-label="View description"[^>]*><p[^>]*>Second description<\/p><button[^>]*aria-label="Scroll to bottom of view description"/)
   assert.doesNotMatch(second, /First description/)
 
-  assert.match(render('three'), /<\/ol><\/div><\/div><section[^>]*><h3[^>]*>Third view<\/h3><\/section>/)
+  assert.match(render('three'), /<\/ol><\/div><\/div><hr class="context-panel__section-divider" aria-hidden="true"\/><section[^>]*><h3[^>]*>Third view<\/h3><\/section>/)
   assert.doesNotMatch(render(null), /aria-label="Selected view"/)
+  assert.equal((render(null).match(/class="context-panel__section-divider"/g) ?? []).length, 1)
+  const withoutContext = renderToStaticMarkup(createElement(ContextPanel, {
+    context: { ...context, description_long: null }, selectedViewId: 'one',
+  }))
+  assert.equal((withoutContext.match(/class="context-panel__section-divider"/g) ?? []).length, 1)
   assert.match(first, /aria-label="Scroll to bottom of context description">More<svg[^>]*aria-hidden="true"/)
 
   const layer = {
@@ -52,6 +58,7 @@ test('shows the selected view name and description below the timeline', async (t
   assert.doesNotMatch(details, /Back to context|context-panel__back/)
   assert.match(details, /aria-label="Scroll to bottom of layer description">More<svg[^>]*aria-hidden="true"/)
   assert.doesNotMatch(details, /View timeline|Context description|First description|Selected view/)
+  assert.doesNotMatch(details, /context-panel__section-divider/)
   assert.ok(details.indexOf('context-panel__layer-image') < details.indexOf('aria-label="Layer description"'))
 
   const missingImage = renderToStaticMarkup(createElement(ContextPanel, {

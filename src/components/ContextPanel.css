@@ -146,12 +146,19 @@
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--text) transparent;
-  margin-bottom: 16px;
 }
 
 .context-panel--overflowing .context-panel__context-description {
-  flex: 2 1 0;
+  flex: 1 1 0;
   max-height: min(50%, var(--context-panel-context-max-height));
+}
+
+.context-panel__section-divider {
+  flex: none;
+  height: 1px;
+  margin: 12px 0;
+  border: 0;
+  background: var(--border);
 }
 
 .context-panel__timeline-section {
@@ -330,11 +337,10 @@
   flex-direction: column;
   min-height: var(--context-panel-view-min-height, 0px);
   max-height: max-content;
-  margin-top: 16px;
 }
 
 .context-panel--overflowing .context-panel__selected-view {
-  flex-basis: 0;
+  flex: 2 1 0;
 }
 
 .context-panel__view-heading {

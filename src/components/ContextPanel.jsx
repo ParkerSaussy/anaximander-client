@@ -58,6 +58,7 @@ function ContextPanel({ context, selectedViewId, selectedLayer, onClearLayer, on
     const content = panel.querySelector('.context-panel__content')
     const contextDescription = content.querySelector('.context-panel__context-description')
     const contextText = contextDescription?.querySelector('.context-panel__description')
+    const sectionDividers = [...content.querySelectorAll('.context-panel__section-divider')]
     const timeline = content.querySelector('.context-panel__timeline-section')
     const view = content.querySelector('.context-panel__selected-view')
     const viewHeading = view?.querySelector('.context-panel__view-heading')
@@ -101,6 +102,7 @@ function ContextPanel({ context, selectedViewId, selectedLayer, onClearLayer, on
         parseFloat(contentStyle.paddingTop) + parseFloat(contentStyle.paddingBottom) +
         contextHeight + margins(contextDescription) +
         (timeline?.getBoundingClientRect().height ?? 0) + margins(view) + viewHeight +
+        sectionDividers.reduce((height, divider) => height + divider.getBoundingClientRect().height + margins(divider), 0) +
         (layerImage?.getBoundingClientRect().height ?? 0) + margins(layerImage) +
         (layerText?.getBoundingClientRect().height ?? 0)
       const availableHeight = panel.parentElement.clientHeight - parseFloat(panelStyle.top) - 16
@@ -109,7 +111,7 @@ function ContextPanel({ context, selectedViewId, selectedLayer, onClearLayer, on
     }
 
     const observer = new ResizeObserver(updateOverflow)
-    const observedElements = [panel.parentElement, header, timeline, viewHeading, contextText, viewText, layerImage, layerText, ...scrollAreas]
+    const observedElements = [panel.parentElement, header, timeline, viewHeading, contextText, viewText, layerImage, layerText, ...sectionDividers, ...scrollAreas]
     observedElements.filter(Boolean).forEach((element) => observer.observe(element))
     scrollAreas.forEach((element) => element.addEventListener('scroll', updateScrollIndicators))
     updateOverflow()
@@ -206,6 +208,7 @@ function ContextPanel({ context, selectedViewId, selectedLayer, onClearLayer, on
                     <ScrollMore section="context description" />
                   </div>
                 )}
+                {context.description_long && <hr className="context-panel__section-divider" aria-hidden="true" />}
                 <div className="context-panel__timeline-section">
                   <h3 className="context-panel__timeline-heading">Timeline</h3>
                   {views.length ? (
@@ -233,15 +236,18 @@ function ContextPanel({ context, selectedViewId, selectedLayer, onClearLayer, on
                   ) : <p className="context-panel__empty">No views available.</p>}
                 </div>
                 {selectedView && (
-                  <section key={selectedView.id} className="context-panel__selected-view" aria-label="Selected view">
-                    <h3 className="context-panel__view-heading">{selectedView.name}</h3>
-                    {selectedView.description_long && (
-                      <div className="context-panel__view-description" role="region" aria-label="View description" tabIndex={0}>
-                        <p className="context-panel__description">{selectedView.description_long}</p>
-                        <ScrollMore section="view description" />
-                      </div>
-                    )}
-                  </section>
+                  <>
+                    <hr className="context-panel__section-divider" aria-hidden="true" />
+                    <section key={selectedView.id} className="context-panel__selected-view" aria-label="Selected view">
+                      <h3 className="context-panel__view-heading">{selectedView.name}</h3>
+                      {selectedView.description_long && (
+                        <div className="context-panel__view-description" role="region" aria-label="View description" tabIndex={0}>
+                          <p className="context-panel__description">{selectedView.description_long}</p>
+                          <ScrollMore section="view description" />
+                        </div>
+                      )}
+                    </section>
+                  </>
                 )}
               </>
             )}

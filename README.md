@@ -111,9 +111,12 @@ The map currently supports:
   until a context with a valid map center is selected.
   A collapsible panel shows the context's description, time range, and
   timeline of views and their available timeframes, followed by the selected
-  view's name and description. The timeline scrolls horizontally when its
+  view's name and description. Padded dividers separate the sections.
+  The timeline scrolls horizontally when its
   labels need more room; descriptions scroll independently and show a
   "More" button with a double-down chevron when there is more text below.
+  When vertical space is limited, the selected view description gets more
+  room than the context description.
   Clicking it smoothly scrolls that description to the bottom (instantly with
   reduced motion enabled). Selecting a timeline
   entry loads that view without moving the map; views without an index appear last.
