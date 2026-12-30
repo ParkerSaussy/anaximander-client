@@ -258,6 +258,11 @@
   pointer-events: none;
 }
 
+.context-panel__timeline button[aria-pressed='true'] .context-panel__view-timeframe {
+  color: var(--text-h);
+  text-shadow: 0.3px 0 currentColor, -0.3px 0 currentColor;
+}
+
 .context-panel__timeline-item--below .context-panel__view-timeframe {
   top: 42px;
 }

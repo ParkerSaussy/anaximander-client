@@ -112,6 +112,7 @@ The map currently supports:
   A collapsible panel shows the context's description, time range, and
   timeline of views and their available timeframes, followed by the selected
   view's name and description. Padded dividers separate the sections.
+  The selected timeline date is emphasized without changing its layout.
   The timeline scrolls horizontally when its
   labels need more room; descriptions scroll independently and show a
   "More" button with a double-down chevron when there is more text below.
