@@ -10,10 +10,14 @@
   flex-direction: column;
   overflow-y: auto;
   border: 1px solid var(--border);
+  border-color: color-mix(in srgb, var(--border), white 45%)
+    color-mix(in srgb, var(--border), black 28%)
+    color-mix(in srgb, var(--border), black 28%)
+    color-mix(in srgb, var(--border), white 45%);
   border-radius: 8px;
   background: var(--bg);
   color: var(--text-h);
-  box-shadow: 4px 5px 14px rgba(0, 0, 0, 0.25);
+  box-shadow: 3px 4px 6px rgba(0, 0, 0, 0.16), 7px 9px 18px rgba(0, 0, 0, 0.3);
   animation: context-panel-slide-in 0.25s ease-out;
 }
 
