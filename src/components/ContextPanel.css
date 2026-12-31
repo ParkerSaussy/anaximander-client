@@ -483,6 +483,7 @@
   padding: 4px;
   border-radius: 4px;
   white-space: nowrap;
+  cursor: pointer;
 }
 
 .context-panel__site:is(:hover, :focus-visible) {
