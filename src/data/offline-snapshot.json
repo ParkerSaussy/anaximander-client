@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-31T04:29:27.888Z",
+  "exportedAt": "2026-12-31T05:44:46.287Z",
   "responses": {
     "/": "Anaximander server is running",
     "/health": {
       "status": "ok",
       "data_source": "snapshot",
-      "snapshot_exported_at": "2026-12-31T04:29:27.888Z"
+      "snapshot_exported_at": "2026-12-31T05:44:46.287Z"
     },
     "/api/test": {
       "status": "ok",
       "data_source": "snapshot",
-      "snapshot_exported_at": "2026-12-31T04:29:27.888Z",
+      "snapshot_exported_at": "2026-12-31T05:44:46.287Z",
       "message": "Hello from Anaximander server"
     },
     "/api/contexts": {
@@ -578,6 +578,7 @@
               }
             ]
           },
+          "parent_layer_instance_id": null,
           "createdAt": "2026-12-21T19:42:42.892Z",
           "updatedAt": "2026-12-29T04:20:46.828Z",
           "layer_id": "4b7fe2f2-2ac3-47e4-8c1c-00d86ce1cf1b",
@@ -1541,6 +1542,7 @@
               }
             ]
           },
+          "parent_layer_instance_id": null,
           "createdAt": "2026-12-21T19:42:42.892Z",
           "updatedAt": "2026-12-31T03:37:15.491Z",
           "layer_id": "e90ea621-792e-499b-badf-fb338f218f49",
@@ -1879,6 +1881,7 @@
               }
             ]
           },
+          "parent_layer_instance_id": null,
           "createdAt": "2026-12-21T19:42:42.892Z",
           "updatedAt": "2026-12-31T03:37:15.537Z",
           "layer_id": "cb6c0e70-94a3-454b-8f2d-ad232354930f",
@@ -4670,6 +4673,7 @@
               }
             ]
           },
+          "parent_layer_instance_id": null,
           "createdAt": "2026-12-21T19:42:42.892Z",
           "updatedAt": "2026-12-31T03:37:15.567Z",
           "layer_id": "08653e51-53c8-4da2-94c2-c25cf970e4e5",
@@ -7964,6 +7968,7 @@
               }
             ]
           },
+          "parent_layer_instance_id": null,
           "createdAt": "2026-12-21T19:42:42.892Z",
           "updatedAt": "2026-12-29T04:20:46.828Z",
           "layer_id": "b102aafa-9f5a-4b5f-a8b1-dbb0a4970104",
@@ -16280,6 +16285,7 @@
               }
             ]
           },
+          "parent_layer_instance_id": null,
           "createdAt": "2026-12-21T19:42:42.892Z",
           "updatedAt": "2026-12-29T04:20:46.828Z",
           "layer_id": "54a23ff8-89f2-4f35-9d07-145940f77794",
@@ -17500,6 +17506,7 @@
               }
             ]
           },
+          "parent_layer_instance_id": null,
           "createdAt": "2026-12-21T19:42:42.892Z",
           "updatedAt": "2026-12-29T04:20:46.828Z",
           "layer_id": "cb0c6d80-2d5f-4a8e-881f-97a4b1778b18",
@@ -18598,6 +18605,7 @@
               }
             ]
           },
+          "parent_layer_instance_id": null,
           "createdAt": "2026-12-21T19:42:42.892Z",
           "updatedAt": "2026-12-29T04:20:46.828Z",
           "layer_id": "5dc1648e-9779-40f3-b41d-135c10f8d965",
@@ -21565,6 +21573,7 @@
               }
             ]
           },
+          "parent_layer_instance_id": null,
           "createdAt": "2026-12-21T19:42:42.892Z",
           "updatedAt": "2026-12-31T03:37:15.597Z",
           "layer_id": "19af7666-ff46-4d0a-8ae1-332bfa70f8dc",
@@ -25475,6 +25484,7 @@
               }
             ]
           },
+          "parent_layer_instance_id": null,
           "createdAt": "2026-12-21T19:42:42.892Z",
           "updatedAt": "2026-12-31T03:37:15.625Z",
           "layer_id": "889045cf-60ae-4c4c-8c0d-1ece9620d294",
@@ -26662,6 +26672,7 @@
               }
             ]
           },
+          "parent_layer_instance_id": null,
           "createdAt": "2026-12-21T19:42:42.892Z",
           "updatedAt": "2026-12-31T03:37:15.652Z",
           "layer_id": "fe209c4f-a631-4e44-bdf7-05a237f226f0",
@@ -27232,6 +27243,7 @@
               }
             ]
           },
+          "parent_layer_instance_id": null,
           "createdAt": "2026-12-21T19:42:42.892Z",
           "updatedAt": "2026-12-31T03:37:15.681Z",
           "layer_id": "f2bb2554-082a-4ade-b515-2a2ae031c355",
@@ -29634,6 +29646,7 @@
               }
             ]
           },
+          "parent_layer_instance_id": null,
           "createdAt": "2026-12-21T19:42:42.892Z",
           "updatedAt": "2026-12-31T03:37:15.737Z",
           "layer_id": "d46d0b4a-fef7-438c-91f2-557f6e36da3b",
@@ -29977,6 +29990,7 @@
               }
             ]
           },
+          "parent_layer_instance_id": null,
           "createdAt": "2026-12-21T19:42:42.892Z",
           "updatedAt": "2026-12-31T03:37:15.765Z",
           "layer_id": "f801656a-422d-4f54-8380-0e427225e7fe",
@@ -30584,6 +30598,7 @@
               }
             ]
           },
+          "parent_layer_instance_id": null,
           "createdAt": "2026-12-21T19:42:42.892Z",
           "updatedAt": "2026-12-31T03:37:15.793Z",
           "layer_id": "b51d56cb-930d-4b4c-9c30-cafcfa18914f",
@@ -32650,6 +32665,7 @@
               }
             ]
           },
+          "parent_layer_instance_id": null,
           "createdAt": "2026-12-21T19:42:42.892Z",
           "updatedAt": "2026-12-31T03:37:15.823Z",
           "layer_id": "d2ccb86a-0a20-42c3-a8bc-b6dfc198958e",
@@ -38115,6 +38131,7 @@
               }
             ]
           },
+          "parent_layer_instance_id": null,
           "createdAt": "2026-12-21T19:42:42.892Z",
           "updatedAt": "2026-12-29T04:20:46.828Z",
           "layer_id": "ec1c40b8-bd92-440c-aeff-a25c031d2c90",
@@ -38918,6 +38935,7 @@
               }
             ]
           },
+          "parent_layer_instance_id": null,
           "createdAt": "2026-12-21T19:42:42.892Z",
           "updatedAt": "2026-12-31T03:37:15.850Z",
           "layer_id": "ed92ecfd-9cd9-477e-a68d-ff629ec6886c",
@@ -39906,6 +39924,7 @@
               }
             ]
           },
+          "parent_layer_instance_id": null,
           "createdAt": "2026-12-21T19:42:42.892Z",
           "updatedAt": "2026-12-29T04:20:46.828Z",
           "layer_id": "2e44eeb2-b88f-408f-a7df-de334044d749",
@@ -42586,6 +42605,7 @@
               }
             ]
           },
+          "parent_layer_instance_id": null,
           "createdAt": "2026-12-21T19:42:42.892Z",
           "updatedAt": "2026-12-31T03:37:15.905Z",
           "layer_id": "10a864dd-5d34-4057-ab0d-f7e2dba151d0",
@@ -45500,6 +45520,7 @@
               }
             ]
           },
+          "parent_layer_instance_id": null,
           "createdAt": "2026-12-21T19:42:42.892Z",
           "updatedAt": "2026-12-31T03:37:15.934Z",
           "layer_id": "789a86e6-91ac-4e50-9fab-a9279df25d5d",
@@ -47046,6 +47067,7 @@
               }
             ]
           },
+          "parent_layer_instance_id": null,
           "createdAt": "2026-12-21T19:42:42.892Z",
           "updatedAt": "2026-12-31T03:37:15.971Z",
           "layer_id": "535e2570-6f32-4b3e-a3fe-139bed607d10",
@@ -47600,6 +47622,7 @@
               }
             ]
           },
+          "parent_layer_instance_id": null,
           "createdAt": "2026-12-21T19:42:42.892Z",
           "updatedAt": "2026-12-29T04:20:46.828Z",
           "layer_id": "9c49c873-4c22-4b01-b846-3abe5a62ee59",
@@ -51365,6 +51388,7 @@
               }
             ]
           },
+          "parent_layer_instance_id": null,
           "createdAt": "2026-12-21T19:42:42.892Z",
           "updatedAt": "2026-12-29T04:20:46.828Z",
           "layer_id": "413f4d99-2286-4e58-a9e2-320aa03927c6",
@@ -51809,6 +51833,7 @@
               }
             ]
           },
+          "parent_layer_instance_id": null,
           "createdAt": "2026-12-21T19:42:42.892Z",
           "updatedAt": "2026-12-31T03:37:15.999Z",
           "layer_id": "f57df2c7-4884-4155-834c-95862ae4ccad",
@@ -53661,6 +53686,7 @@
               }
             ]
           },
+          "parent_layer_instance_id": null,
           "createdAt": "2026-12-21T19:42:42.892Z",
           "updatedAt": "2026-12-29T04:20:46.828Z",
           "layer_id": "661db6b5-48dd-46d7-93e8-6c72cde8d171",
@@ -55764,6 +55790,7 @@
               }
             ]
           },
+          "parent_layer_instance_id": null,
           "createdAt": "2026-12-21T19:42:42.892Z",
           "updatedAt": "2026-12-31T03:37:15.708Z",
           "layer_id": "7daa644c-e6d5-47d2-900d-b09cf33710a3",
@@ -56901,6 +56928,7 @@
               }
             ]
           },
+          "parent_layer_instance_id": null,
           "createdAt": "2026-12-21T19:42:42.892Z",
           "updatedAt": "2026-12-31T03:37:15.876Z",
           "layer_id": "0a9238a3-1f64-42b9-a5b7-000727156c58",
