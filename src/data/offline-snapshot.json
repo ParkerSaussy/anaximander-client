@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-31T07:28:04.615Z",
+  "exportedAt": "2026-12-31T07:30:05.344Z",
   "responses": {
     "/": "Anaximander server is running",
     "/health": {
       "status": "ok",
       "data_source": "snapshot",
-      "snapshot_exported_at": "2026-12-31T07:28:04.615Z"
+      "snapshot_exported_at": "2026-12-31T07:30:05.344Z"
     },
     "/api/test": {
       "status": "ok",
       "data_source": "snapshot",
-      "snapshot_exported_at": "2026-12-31T07:28:04.615Z",
+      "snapshot_exported_at": "2026-12-31T07:30:05.344Z",
       "message": "Hello from Anaximander server"
     },
     "/api/contexts": {
@@ -25444,9 +25444,9 @@
               }
             ]
           },
-          "parent_layer_instance_id": null,
+          "parent_layer_instance_id": "2d2f14db-d17d-48c9-bd92-10969f881016",
           "createdAt": "2026-12-21T19:42:42.892Z",
-          "updatedAt": "2026-12-31T07:27:59.627Z",
+          "updatedAt": "2026-12-31T07:30:03.155Z",
           "layer_id": "413f4d99-2286-4e58-a9e2-320aa03927c6",
           "view_id": "d70239db-8491-4487-b690-cf4bb9c4ae55",
           "layer": {
@@ -59124,9 +59124,9 @@
               }
             ]
           },
-          "parent_layer_instance_id": null,
+          "parent_layer_instance_id": "cca35f9e-9700-4486-8b1f-5d10d783d2bd",
           "createdAt": "2026-12-31T06:10:04.662Z",
-          "updatedAt": "2026-12-31T06:33:30.830Z",
+          "updatedAt": "2026-12-31T07:30:03.216Z",
           "layer_id": "b102aafa-9f5a-4b5f-a8b1-dbb0a4970104",
           "view_id": "d70239db-8491-4487-b690-cf4bb9c4ae55",
           "layer": {
@@ -59686,9 +59686,9 @@
               }
             ]
           },
-          "parent_layer_instance_id": null,
+          "parent_layer_instance_id": "cca35f9e-9700-4486-8b1f-5d10d783d2bd",
           "createdAt": "2026-12-31T06:10:04.694Z",
-          "updatedAt": "2026-12-31T06:33:30.868Z",
+          "updatedAt": "2026-12-31T07:30:03.246Z",
           "layer_id": "b102aafa-9f5a-4b5f-a8b1-dbb0a4970104",
           "view_id": "d70239db-8491-4487-b690-cf4bb9c4ae55",
           "layer": {
@@ -62020,9 +62020,9 @@
               }
             ]
           },
-          "parent_layer_instance_id": null,
+          "parent_layer_instance_id": "2d2f14db-d17d-48c9-bd92-10969f881016",
           "createdAt": "2026-12-31T06:10:04.418Z",
-          "updatedAt": "2026-12-31T07:27:59.653Z",
+          "updatedAt": "2026-12-31T07:30:03.187Z",
           "layer_id": "413f4d99-2286-4e58-a9e2-320aa03927c6",
           "view_id": "d70239db-8491-4487-b690-cf4bb9c4ae55",
           "layer": {
@@ -76900,9 +76900,9 @@
               }
             ]
           },
-          "parent_layer_instance_id": null,
+          "parent_layer_instance_id": "c76bb6a0-0ca1-43e6-b792-7b09cd67dfe5",
           "createdAt": "2026-12-31T06:10:05.379Z",
-          "updatedAt": "2026-12-31T07:27:59.681Z",
+          "updatedAt": "2026-12-31T07:30:03.304Z",
           "layer_id": "413f4d99-2286-4e58-a9e2-320aa03927c6",
           "view_id": "5e8f8dc1-2bea-46d0-ba15-f1a324473586",
           "layer": {
@@ -82332,9 +82332,9 @@
               }
             ]
           },
-          "parent_layer_instance_id": null,
+          "parent_layer_instance_id": "c76bb6a0-0ca1-43e6-b792-7b09cd67dfe5",
           "createdAt": "2026-12-31T06:10:05.312Z",
-          "updatedAt": "2026-12-31T07:27:59.565Z",
+          "updatedAt": "2026-12-31T07:30:03.276Z",
           "layer_id": "413f4d99-2286-4e58-a9e2-320aa03927c6",
           "view_id": "5e8f8dc1-2bea-46d0-ba15-f1a324473586",
           "layer": {
@@ -97274,9 +97274,9 @@
               }
             ]
           },
-          "parent_layer_instance_id": null,
+          "parent_layer_instance_id": "aa42cc36-b98a-4a50-b042-dc2c2f9a9c4b",
           "createdAt": "2026-12-31T06:10:05.688Z",
-          "updatedAt": "2026-12-31T06:33:31.830Z",
+          "updatedAt": "2026-12-31T07:30:03.333Z",
           "layer_id": "b102aafa-9f5a-4b5f-a8b1-dbb0a4970104",
           "view_id": "5e8f8dc1-2bea-46d0-ba15-f1a324473586",
           "layer": {
@@ -129458,9 +129458,9 @@
               }
             ]
           },
-          "parent_layer_instance_id": null,
+          "parent_layer_instance_id": "aa42cc36-b98a-4a50-b042-dc2c2f9a9c4b",
           "createdAt": "2026-12-31T06:10:05.786Z",
-          "updatedAt": "2026-12-31T06:33:31.887Z",
+          "updatedAt": "2026-12-31T07:30:03.367Z",
           "layer_id": "b102aafa-9f5a-4b5f-a8b1-dbb0a4970104",
           "view_id": "5e8f8dc1-2bea-46d0-ba15-f1a324473586",
           "layer": {
