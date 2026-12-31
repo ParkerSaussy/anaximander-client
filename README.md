@@ -125,7 +125,9 @@ The map currently supports:
   in a black frame, and scrolling descriptions: the base layer's general
   description first, then a thin grey divider and the instance's view-specific
   description. If only one description is available, it appears without a
-  divider. Instance images override base layer images when provided.
+  divider. A fixed **Significant Sites** section lists linked node instances
+  horizontally, sorted by node type and name, with their map icons.
+  Instance images override base layer images when provided.
   A clickable Context/View > Layer breadcrumb reflects the current detail
   hierarchy only while layer details are open; it is hidden at the top-level
   Context/View details. Clicking Context/View from layer details clears the layer

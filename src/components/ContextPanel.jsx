@@ -1,5 +1,6 @@
-import { useId, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { getOrderedViews } from '../data/viewInstances'
+import { createNodeTypeIcons } from './nodeIcons'
 import './ContextPanel.css'
 
 function ScrollMore({ section }) {
@@ -43,6 +44,56 @@ function LayerImage({ layer }) {
   )
 }
 
+function SignificantSites({ sites }) {
+  const [icons, setIcons] = useState(null)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    if (!sites.length) return
+    let active = true
+    const types = [...new Map(sites.map((site) => [site.type.id, site.type])).values()]
+    createNodeTypeIcons(types)
+      .then(({ icons: loaded, missing }) => {
+        if (!active) return
+        if (missing.length) console.warn('Node types with missing or unknown icons use the default marker:', missing)
+        setIcons(loaded)
+      })
+      .catch((cause) => {
+        if (!active) return
+        console.error('Unable to load significant site icons:', cause)
+        setError('Unable to load site icons.')
+      })
+    return () => { active = false }
+  }, [sites])
+
+  return (
+    <section className="context-panel__sites" aria-label="Significant Sites">
+      <h3 className="context-panel__sites-heading">Significant Sites:</h3>
+      {sites.length ? (
+        <div className="context-panel__sites-scroll" role="region" aria-label="Significant sites list" tabIndex={0}>
+          <ul className="context-panel__sites-list">
+            {sites.map((site) => (
+              <li key={site.id} className="context-panel__site" title={site.type.name}>
+                <span>{site.name}</span>
+                <span
+                  className="context-panel__site-icon"
+                  aria-hidden="true"
+                  ref={(element) => {
+                    if (element && icons?.has(site.type.id)) {
+                      element.replaceChildren(icons.get(site.type.id).cloneNode(true))
+                    }
+                  }}
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : <p className="context-panel__empty">No significant sites.</p>}
+      {error && <p role="status" className="context-panel__sites-error">{error}</p>}
+    </section>
+  )
+}
+
 function ContextPanel({ context, selectedViewId, selectedLayer, onClearLayer, onSelectView, hidden }) {
   const [expanded, setExpanded] = useState(true)
   const [overflowing, setOverflowing] = useState(false)
@@ -67,6 +118,7 @@ function ContextPanel({ context, selectedViewId, selectedLayer, onClearLayer, on
     const layerDescription = content.querySelector('.context-panel__layer-description')
     const layerText = layerDescription?.querySelector('.context-panel__layer-text')
     const layerImage = content.querySelector('.context-panel__layer-image')
+    const sitesSection = content.querySelector('.context-panel__sites')
     const scrollAreas = [contextDescription, viewDescription, layerDescription].filter(Boolean)
 
     const updateScrollIndicators = () => {
@@ -104,14 +156,15 @@ function ContextPanel({ context, selectedViewId, selectedLayer, onClearLayer, on
         (timeline?.getBoundingClientRect().height ?? 0) + margins(view) + viewHeight +
         sectionDividers.reduce((height, divider) => height + divider.getBoundingClientRect().height + margins(divider), 0) +
         (layerImage?.getBoundingClientRect().height ?? 0) + margins(layerImage) +
-        (layerText?.getBoundingClientRect().height ?? 0)
+        (layerText?.getBoundingClientRect().height ?? 0) +
+        (sitesSection?.getBoundingClientRect().height ?? 0) + margins(sitesSection)
       const availableHeight = panel.parentElement.clientHeight - parseFloat(panelStyle.top) - 16
       setOverflowing(naturalHeight > availableHeight)
       updateScrollIndicators()
     }
 
     const observer = new ResizeObserver(updateOverflow)
-    const observedElements = [panel.parentElement, header, timeline, viewHeading, contextText, viewText, layerImage, layerText, ...sectionDividers, ...scrollAreas]
+    const observedElements = [panel.parentElement, header, timeline, viewHeading, contextText, viewText, layerImage, layerText, sitesSection, ...sectionDividers, ...scrollAreas]
     observedElements.filter(Boolean).forEach((element) => observer.observe(element))
     scrollAreas.forEach((element) => element.addEventListener('scroll', updateScrollIndicators))
     updateOverflow()
@@ -199,6 +252,8 @@ function ContextPanel({ context, selectedViewId, selectedLayer, onClearLayer, on
                     <ScrollMore section="layer description" />
                   </div>
                 )}
+                <hr className="context-panel__section-divider" aria-hidden="true" />
+                <SignificantSites key={`sites:${selectedLayer.id}`} sites={selectedLayer.sites ?? []} />
               </>
             ) : (
               <>

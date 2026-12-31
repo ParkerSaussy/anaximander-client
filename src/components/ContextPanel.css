@@ -446,6 +446,51 @@
   scrollbar-color: var(--text) transparent;
 }
 
+.context-panel__sites {
+  flex: none;
+  min-width: 0;
+}
+
+.context-panel__sites-heading {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+}
+
+.context-panel__sites-scroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--text) transparent;
+}
+
+.context-panel__sites-list {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  margin: 0;
+  padding: 0 0 4px;
+  list-style: none;
+}
+
+.context-panel__site {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.context-panel__site-icon,
+.context-panel__site-icon svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+.context-panel__sites-error {
+  margin: 4px 0 0;
+  color: var(--text);
+}
+
 .context-panel__description-divider {
   margin: 16px 0;
   border: 0;

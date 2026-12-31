@@ -46,6 +46,10 @@ test('shows the selected view name and description below the timeline', async (t
   const layer = {
     id: 'layer', name: 'Selected clan', image_url: 'https://example.com/clan.svg',
     layerDescriptionLong: 'General layer history', description_long: 'Instance history\n\nMore history',
+    sites: [
+      { id: 'capital', name: 'Kyōto', type: { id: 'capital', name: 'Capital', slug: 'capital', icon_name: 'star' } },
+      { id: 'castle', name: 'Castle', type: { id: 'castle', name: 'Castle', slug: 'castle', icon_name: 'castle' } },
+    ],
   }
   const details = renderToStaticMarkup(createElement(ContextPanel, {
     context, selectedViewId: 'one', selectedLayer: layer, onClearLayer() {},
@@ -58,7 +62,10 @@ test('shows the selected view name and description below the timeline', async (t
   assert.doesNotMatch(details, /Back to context|context-panel__back/)
   assert.match(details, /aria-label="Scroll to bottom of layer description">More<svg[^>]*aria-hidden="true"/)
   assert.doesNotMatch(details, /View timeline|Context description|First description|Selected view/)
-  assert.doesNotMatch(details, /context-panel__section-divider/)
+  assert.match(details, /<hr class="context-panel__section-divider" aria-hidden="true"\/><section class="context-panel__sites" aria-label="Significant Sites"><h3[^>]*>Significant Sites:<\/h3>/)
+  assert.match(details, /aria-label="Significant sites list" tabindex="0"/)
+  assert.match(details, /<span>Kyōto<\/span><span class="context-panel__site-icon" aria-hidden="true"><\/span>/)
+  assert.ok(details.indexOf('Kyōto') < details.indexOf('<span>Castle</span>'))
   assert.ok(details.indexOf('context-panel__layer-image') < details.indexOf('aria-label="Layer description"'))
 
   const missingImage = renderToStaticMarkup(createElement(ContextPanel, {
@@ -66,6 +73,12 @@ test('shows the selected view name and description below the timeline', async (t
   }))
   assert.match(missingImage, /No image available\./)
   assert.doesNotMatch(missingImage, /aria-label="Layer description"/)
+  assert.match(missingImage, /Significant Sites:/)
+
+  const noSites = renderToStaticMarkup(createElement(ContextPanel, {
+    context, selectedLayer: { ...layer, sites: [] },
+  }))
+  assert.match(noSites, /No significant sites\./)
 
   for (const descriptions of [
     { layerDescriptionLong: 'General only', description_long: null },

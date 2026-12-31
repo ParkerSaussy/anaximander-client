@@ -62,6 +62,7 @@ test('direct nodes remain visible without layers and when their shared layer is 
       id, name: id, node: { lat: 1, long: 1, size: 2 },
     })),
   })
+
   assert.deepEqual(data.unavailable, ['missing'])
   assert.deepEqual(visibleViewNodes(data, new Set()).features.map((feature) => feature.properties.node_instance_id), ['direct', 'shared'])
   assert.deepEqual(visibleViewNodes(data, new Set(['layer'])).features.map((feature) => feature.properties.node_instance_id), ['direct', 'shared', 'layer-only'])
@@ -71,6 +72,31 @@ test('direct nodes remain visible without layers and when their shared layer is 
   })
   assert.equal(visibleViewNodes(noLayers, new Set()).features.length, 1)
   assert.throws(() => buildViewData({ layer_instances: [], node_instances: [], direct_node_instance_ids: [null] }), /Invalid direct/)
+})
+
+test('layer sites include every returned linked instance, sorted by type and then name', () => {
+  const data = buildViewData({
+    layer_instances: [
+      { id: 'a', name: 'A', node_instance_ids: ['castle-z', 'capital', 'bad-coordinates', 'castle-a', 'unknown', 'castle-a', 'absent'] },
+      { id: 'b', name: 'B', node_instance_ids: ['capital'] },
+    ],
+    direct_node_instance_ids: ['direct'],
+    node_instances: [
+      { id: 'castle-z', name: 'Z Castle', node: { lat: 1, long: 1, size: 2, node_type: { id: 'castle', name: 'Castle', slug: 'castle', icon_name: 'castle' } } },
+      { id: 'castle-a', name: 'A Castle', node: { lat: 1, long: 1, size: 2, node_type: { id: 'castle', name: 'Castle', slug: 'castle', icon_name: 'castle' } } },
+      { id: 'capital', name: 'Capital', node: { lat: 1, long: 1, size: 2, node_type: { id: 'capital', name: 'Capital', slug: 'capital', icon_name: 'star' } } },
+      { id: 'bad-coordinates', name: 'Unmappable', node: { node_type: { id: 'castle', name: 'Castle', slug: 'castle', icon_name: 'castle' } } },
+      { id: 'unknown', name: 'Unknown', node: null },
+      { id: 'direct', name: 'Direct', node: { lat: 1, long: 1, size: 2 } },
+    ],
+  })
+  assert.deepEqual(data.entities[0].sites.map((site) => site.name), ['Capital', 'A Castle', 'Unmappable', 'Z Castle', 'Unknown'])
+  assert.deepEqual(data.entities[1].sites.map((site) => site.name), ['Capital'])
+  assert.equal(data.entities[0].sites[0].type.icon_name, 'star')
+  assert.equal(data.entities[0].sites.at(-1).type.name, 'Uncategorized')
+  assert.ok(data.unavailable.includes('Unmappable'))
+  assert.ok(data.unavailable.includes('absent'))
+  assert.ok(!data.entities[0].sites.some((site) => site.id === 'direct'))
 })
 
 test('renders only linked nodes and keeps shared nodes visible until all their layers are hidden', () => {

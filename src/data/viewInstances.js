@@ -109,6 +109,7 @@ export function buildViewData({ layer_instances: layers, node_instances: nodes, 
   const features = []
   const unavailable = []
   const seen = new Set()
+  const sitesById = new Map()
   for (const instance of nodes) {
     if (!instance || typeof instance.id !== 'string' || !instance.id) {
       throw new Error('Invalid node instance in view response')
@@ -116,6 +117,17 @@ export function buildViewData({ layer_instances: layers, node_instances: nodes, 
     if (!nodeIds.has(instance.id) || seen.has(instance.id)) continue
     seen.add(instance.id)
     const node = instance.node
+    const nodeType = node?.node_type
+    sitesById.set(instance.id, {
+      id: instance.id,
+      name: typeof instance.name === 'string' && instance.name.trim() ? instance.name : instance.id,
+      type: {
+        id: nodeType?.id ?? node?.node_type_id ?? nodeType?.slug ?? '__uncategorized__',
+        name: nodeType?.name || 'Uncategorized',
+        slug: nodeType?.slug ?? null,
+        icon_name: nodeType?.icon_name ?? null,
+      },
+    })
     if (!node || !Number.isFinite(node.lat) || Math.abs(node.lat) > 90 ||
         !Number.isFinite(node.long) || Math.abs(node.long) > 180 ||
         !Number.isInteger(node.size) || node.size < 1 || node.size > 5) {
@@ -148,6 +160,17 @@ export function buildViewData({ layer_instances: layers, node_instances: nodes, 
   }
   for (const id of nodeIds) {
     if (!seen.has(id)) unavailable.push(id)
+  }
+  for (const entity of entities) {
+    entity.sites = [...new Set(entity.nodeIds)]
+      .map((id) => sitesById.get(id))
+      .filter(Boolean)
+      .sort((a, b) => {
+        const unknownA = a.type.name === 'Uncategorized'
+        const unknownB = b.type.name === 'Uncategorized'
+        return Number(unknownA) - Number(unknownB) ||
+          a.type.name.localeCompare(b.type.name) || a.name.localeCompare(b.name) || a.id.localeCompare(b.id)
+      })
   }
   return { entities, features, unavailable, directNodeIds, withoutGeometry: entities.filter((entity) => entity.geojson === null).map((entity) => entity.name) }
 }
