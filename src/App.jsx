@@ -1,4 +1,4 @@
-import { useCallback, useState, useSyncExternalStore } from 'react'
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import MapView from './components/MapView'
 import DrawPanel from './components/DrawPanel'
 import ContextSelector from './components/ContextSelector'
@@ -14,10 +14,21 @@ import './App.css'
 const currentYear = new Date().getFullYear()
 
 function App() {
+  const appRef = useRef(null)
   const [selection, setSelection] = useState({ context: null, viewId: null, layer: null })
   const { context, viewId, layer } = selection
   const loading = useSyncExternalStore(subscribeToLoading, isLoading)
   const apiStatus = useSyncExternalStore(apiClient.subscribe, apiClient.getStatus)
+
+  useEffect(() => {
+    const app = appRef.current
+    function preventPageZoom(event) {
+      // Chrome reports trackpad pinch gestures as Ctrl-wheel events.
+      if (event.ctrlKey && event.cancelable) event.preventDefault()
+    }
+    app.addEventListener('wheel', preventPageZoom, { passive: false })
+    return () => app.removeEventListener('wheel', preventPageZoom)
+  }, [])
 
   function selectContext(selected) {
     setSelection({ context: { ...selected }, viewId: prepareContext(selected).view?.id ?? null, layer: null })
@@ -32,7 +43,7 @@ function App() {
   }, [])
 
   return (
-    <div className="app">
+    <div ref={appRef} className="app">
       <header className="site-header">
         <a href="/" className="site-logo">
           <img src="/favicon.svg" className="site-logo__icon" alt="" />

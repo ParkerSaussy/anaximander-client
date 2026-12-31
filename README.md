@@ -104,6 +104,9 @@ The map currently supports:
 - An **in-app "Draw a new map" mode** for sketching new historical
   boundaries directly on the live basemap and exporting their geometry — see
   "Drawing a new boundary in-app" below.
+- In Chrome, trackpad pinch and Ctrl-scroll gestures within the app do not
+  zoom the entire page. Normal scrolling, map zoom gestures, keyboard zoom
+  shortcuts, and browser-menu zoom remain available.
 - A **context selector** populated from the server. It starts with no
   selection and displays loading or error status in the selector's place;
   selecting a context smoothly pans and zooms the map to its
