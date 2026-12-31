@@ -53,18 +53,18 @@ test('recenter stays disabled without a context camera and returns to the latest
   assert.equal(container.removed, true)
 })
 
-test('closes node details before recentering, but not when no camera is available', () => {
+test('programmatic recenter closes node details before moving, but not without a camera', () => {
   const calls = []
   const control = new RecenterControl(() => calls.push('close details'))
   control._map = { easeTo: () => calls.push('recenter') }
-  control._onClick()
+  control.recenter()
   assert.deepEqual(calls, [])
 
   control.setCamera({ center: [130, 37.5], zoom: 4.4 })
-  control._onClick()
+  control.recenter()
   assert.deepEqual(calls, ['close details', 'recenter'])
 
   control.setCamera(null)
-  control._onClick()
+  control.recenter()
   assert.deepEqual(calls, ['close details', 'recenter'])
 })

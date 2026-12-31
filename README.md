@@ -126,7 +126,8 @@ The map currently supports:
   room than the context description.
   Clicking it smoothly scrolls that description to the bottom (instantly with
   reduced motion enabled). Selecting a timeline
-  entry loads that view without moving the map; views without an index appear last.
+  entry loads that view and recenters the map to the context's overview camera;
+  views without an index appear last.
   Selecting a layer replaces the panel content with its name, image centered
   in a black frame, and scrolling descriptions: the base layer's general
   description first, then a thin grey divider and the instance's view-specific
@@ -170,7 +171,8 @@ directly, to participate in offline routing. Wrap them with `withLoading` from
 The context selector fetches `API.contextsUrl` on startup. When a context is
 selected, the map smoothly transitions to its `center_lng`, `center_lat`, and optional `zoom`
 and fetches `API.viewInstances` for its unique view with index 1. Timeline
-buttons fetch the same endpoint for the selected view. The server
+buttons fetch the same endpoint for the selected view and restore the context's
+overview center and zoom. The server
 must return linked base nodes, their node types, and layers in that response.
 Nodes with a missing or unknown icon use a map pin and are reported. Missing views,
 invalid centers, and loading failures are reported on the map. Nodes without

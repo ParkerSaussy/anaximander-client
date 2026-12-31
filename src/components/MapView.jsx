@@ -476,8 +476,12 @@ function MapView({
     if (!map) return
     const camera = setup?.camera ? { ...setup.camera, zoom: setup.camera.zoom ?? map.getZoom() } : null
     recenterControlRef.current?.setCamera(camera)
-    if (camera) map.easeTo({ ...camera, duration: 900 })
   }, [map, setup])
+
+  useEffect(() => {
+    if (!map) return
+    recenterControlRef.current?.recenter()
+  }, [map, setup, viewId])
 
   useEffect(() => {
     historicalHoverRef.current?.setSelected(selectedLayerId)

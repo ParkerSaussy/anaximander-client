@@ -37,6 +37,10 @@ export class RecenterControl {
   }
 
   _onClick() {
+    this.recenter()
+  }
+
+  recenter() {
     if (!this._camera) return
     this._onBeforeRecenter?.()
     this._map.easeTo({ ...this._camera, duration: 900 })
