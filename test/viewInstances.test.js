@@ -99,6 +99,21 @@ test('layer sites include every returned linked instance, sorted by type and the
   assert.ok(!data.entities[0].sites.some((site) => site.id === 'direct'))
 })
 
+test('labels distant domains but not the islands beside them', () => {
+  const square = (x, y, side) => [[[x, y], [x + side, y], [x + side, y + side], [x, y + side], [x, y]]]
+  const geojson = {
+    type: 'Feature',
+    properties: { source: 'Survey' },
+    geometry: { type: 'MultiPolygon', coordinates: [square(1.1, 0, 0.1), square(0, 0, 1), square(5, 0, 0.5)] },
+  }
+  const { source, layers } = viewLayerStyle({ id: 'a', name: 'A', geojson, style: {} })
+
+  assert.deepEqual(source.data.features.map((feature) => Boolean(feature.properties.unlabelled)), [true, false, false])
+  assert.deepEqual(source.data.features.map((feature) => feature.geometry.coordinates), geojson.geometry.coordinates)
+  assert.equal(source.attribution, 'Survey')
+  assert.deepEqual(layers[2].filter, ['!', ['has', 'unlabelled']])
+})
+
 test('renders only linked nodes and keeps shared nodes visible until all their layers are hidden', () => {
   const geometry = { type: 'FeatureCollection', features: [] }
   const data = buildViewData({
