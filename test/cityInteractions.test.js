@@ -154,7 +154,7 @@ test('site selection focuses the nearest world copy and opens details after the 
   const feature = { id: 1, geometry: { coordinates: [135, 35] }, properties: { name: 'Site' } }
   const panel = { getBoundingClientRect: () => ({ left: 0, top: 0, right: 400, bottom: 700 }) }
   interactions.focusSite(feature, panel)
-  assert.deepEqual(moves[0], { center: [495, 35], zoom: 10.5, offset: [200, 0], duration: 900 })
+  assert.deepEqual(moves[0], { center: [495, 35], zoom: 10, offset: [200, 0], duration: 900 })
   assert.equal(popup.open, false)
   const open = once.moveend
   delete once.moveend

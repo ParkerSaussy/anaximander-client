@@ -298,7 +298,7 @@ export function enableCityInteractions(map, popup, hoverPopup, initiallyEnabled 
       try {
         map.easeTo({
           center: coordinates,
-          zoom: Math.max(map.getZoom(), Math.min(10.5, map.getMaxZoom())),
+          zoom: Math.max(map.getZoom(), Math.min(10, map.getMaxZoom())),
           offset: [(padding.left - padding.right) / 2, (padding.top - padding.bottom) / 2],
           duration: 900,
         })
