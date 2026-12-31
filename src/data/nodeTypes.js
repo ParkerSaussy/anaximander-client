@@ -30,7 +30,7 @@ export function getNodeTypes(signal) {
   })
 }
 
-export function nodeTypeFilter(types, selected) {
+function nodeTypeIds(types, selected) {
   const known = types.map((type) => type.id)
   const selectedIds = types.filter((type) => selected.has(type.id)).map((type) => type.id)
   const settlements = types.filter(isSettlementType)
@@ -38,6 +38,16 @@ export function nodeTypeFilter(types, selected) {
     known.push(BUNDLED_SETTLEMENT_TYPE)
     if (settlements.some((type) => selected.has(type.id))) selectedIds.push(BUNDLED_SETTLEMENT_TYPE)
   }
+  return { known, selectedIds }
+}
+
+export function isNodeTypeVisible(typeId, types, selected) {
+  const { known, selectedIds } = nodeTypeIds(types, selected)
+  return selectedIds.includes(typeId) || (selected.has(UNCATEGORIZED_NODE_TYPE) && !known.includes(typeId))
+}
+
+export function nodeTypeFilter(types, selected) {
+  const { known, selectedIds } = nodeTypeIds(types, selected)
   const id = ['coalesce', ['get', 'node_type_id'], '']
   const included = ['in', id, ['literal', selectedIds]]
   return selected.has(UNCATEGORIZED_NODE_TYPE)

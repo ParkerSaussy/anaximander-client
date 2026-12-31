@@ -19,6 +19,7 @@ export function enableCityInteractions(map, popup, hoverPopup, initiallyEnabled 
   let restoreZoom = false
   let lastTouch = null
   let hoverFrame = null
+  let hoverOrigin = null
   const canvas = map.getCanvas()
   const view = canvas.ownerDocument.defaultView
 
@@ -57,6 +58,7 @@ export function enableCityInteractions(map, popup, hoverPopup, initiallyEnabled 
 
   function clearPointer() {
     clearHoveredCity()
+    hoverOrigin = null
     hoverPopup.remove()
     if (showingPointer) {
       canvas.style.cursor = ''
@@ -64,11 +66,8 @@ export function enableCityInteractions(map, popup, hoverPopup, initiallyEnabled 
     }
   }
 
-  function onMove(event) {
-    if (!enabled) return
-    canvas.style.cursor = 'pointer'
-    showingPointer = true
-    const feature = closestFeature(event)
+  function showHover(feature, lng, origin) {
+    hoverOrigin = origin
     if (feature.id === hoveredCityId) return
     clearHoveredCity()
     hoveredCityId = feature.id
@@ -83,8 +82,19 @@ export function enableCityInteractions(map, popup, hoverPopup, initiallyEnabled 
       }
       hoverFrame = view.requestAnimationFrame(animateHover)
     }
-    const coordinates = coordinatesForLongitude(feature, event.lngLat.lng)
+    const coordinates = coordinatesForLongitude(feature, lng)
     hoverPopup.setLngLat(coordinates).setText(feature.properties.name).addTo(map)
+  }
+
+  function onMove(event) {
+    if (!enabled) return
+    canvas.style.cursor = 'pointer'
+    showingPointer = true
+    showHover(closestFeature(event), event.lngLat.lng, 'map')
+  }
+
+  function onMapLeave() {
+    if (hoverOrigin === 'map') clearPointer()
   }
 
   function activateCity(feature, lng) {
@@ -247,7 +257,7 @@ export function enableCityInteractions(map, popup, hoverPopup, initiallyEnabled 
   }
 
   map.on('mousemove', CITY_INTERACTION_LAYER_ID, onMove)
-  map.on('mouseleave', CITY_INTERACTION_LAYER_ID, clearPointer)
+  map.on('mouseleave', CITY_INTERACTION_LAYER_ID, onMapLeave)
   map.on('click', CITY_INTERACTION_LAYER_ID, onClick)
   map.on('dblclick', CITY_INTERACTION_LAYER_ID, onDoubleClick)
   map.on('touchstart', CITY_INTERACTION_LAYER_ID, onTouchStart)
@@ -258,6 +268,18 @@ export function enableCityInteractions(map, popup, hoverPopup, initiallyEnabled 
   map.on('movestart', clearPointer)
 
   return {
+    setSiteHover(feature, lng) {
+      if (!feature) {
+        if (hoverOrigin === 'site') clearPointer()
+        return
+      }
+      if (!enabled) return
+      if (showingPointer) {
+        canvas.style.cursor = ''
+        showingPointer = false
+      }
+      showHover(feature, lng, 'site')
+    },
     closeDetails() {
       popup.remove()
       selectedCityId = null
@@ -275,7 +297,7 @@ export function enableCityInteractions(map, popup, hoverPopup, initiallyEnabled 
       onTouchCancel()
       popup.remove()
       map.off('mousemove', CITY_INTERACTION_LAYER_ID, onMove)
-      map.off('mouseleave', CITY_INTERACTION_LAYER_ID, clearPointer)
+      map.off('mouseleave', CITY_INTERACTION_LAYER_ID, onMapLeave)
       map.off('click', CITY_INTERACTION_LAYER_ID, onClick)
       map.off('dblclick', CITY_INTERACTION_LAYER_ID, onDoubleClick)
       map.off('touchstart', CITY_INTERACTION_LAYER_ID, onTouchStart)

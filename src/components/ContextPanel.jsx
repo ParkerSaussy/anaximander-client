@@ -44,9 +44,11 @@ function LayerImage({ layer }) {
   )
 }
 
-function SignificantSites({ sites }) {
+function SignificantSites({ sites, onSiteHover }) {
   const [icons, setIcons] = useState(null)
   const [error, setError] = useState('')
+
+  useEffect(() => () => onSiteHover?.(null), [onSiteHover])
 
   useEffect(() => {
     if (!sites.length) return
@@ -73,7 +75,20 @@ function SignificantSites({ sites }) {
         <div className="context-panel__sites-scroll" role="region" aria-label="Significant sites list" tabIndex={0}>
           <ul className="context-panel__sites-list">
             {sites.map((site) => (
-              <li key={site.id} className="context-panel__site" title={site.type.name}>
+              <li
+                key={site.id}
+                className="context-panel__site"
+                title={site.type.name}
+                tabIndex={0}
+                onMouseEnter={() => onSiteHover?.(site.id)}
+                onMouseLeave={(event) => {
+                  if (!event.currentTarget.matches(':focus')) onSiteHover?.(null)
+                }}
+                onFocus={() => onSiteHover?.(site.id)}
+                onBlur={(event) => {
+                  if (!event.currentTarget.matches(':hover')) onSiteHover?.(null)
+                }}
+              >
                 <span className="context-panel__site-name" title={site.name}>{site.name}</span>
                 <span
                   className="context-panel__site-icon"
@@ -94,7 +109,7 @@ function SignificantSites({ sites }) {
   )
 }
 
-function ContextPanel({ context, selectedViewId, selectedLayer, onClearLayer, onSelectView, hidden }) {
+function ContextPanel({ context, selectedViewId, selectedLayer, onClearLayer, onSelectView, onSiteHover, hidden }) {
   const [expanded, setExpanded] = useState(true)
   const [overflowing, setOverflowing] = useState(false)
   const panelRef = useRef(null)
@@ -253,7 +268,7 @@ function ContextPanel({ context, selectedViewId, selectedLayer, onClearLayer, on
                   </div>
                 )}
                 <hr className="context-panel__section-divider" aria-hidden="true" />
-                <SignificantSites key={`sites:${selectedLayer.id}`} sites={selectedLayer.sites ?? []} />
+                <SignificantSites key={`sites:${selectedLayer.id}`} sites={selectedLayer.sites ?? []} onSiteHover={onSiteHover} />
               </>
             ) : (
               <>

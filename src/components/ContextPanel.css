@@ -480,7 +480,14 @@
   align-items: center;
   gap: 4px;
   max-width: 20cqi;
+  padding: 4px;
+  border-radius: 4px;
   white-space: nowrap;
+}
+
+.context-panel__site:is(:hover, :focus-visible) {
+  background: #0a1f44;
+  color: #fff;
 }
 
 .context-panel__site-name {

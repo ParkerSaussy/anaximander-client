@@ -127,7 +127,8 @@ The map currently supports:
   description. If only one description is available, it appears without a
   divider. A fixed **Significant Sites** section lists linked node instances
   horizontally, sorted by node type and name, with their map icons. Long
-  site names are truncated; hover to see the full name.
+  site names are truncated; hover to see the full name. Hovering or focusing
+  a site highlights its visible map node and shows its map tooltip.
   Instance images override base layer images when provided.
   A clickable Context/View > Layer breadcrumb reflects the current detail
   hierarchy only while layer details are open; it is hidden at the top-level

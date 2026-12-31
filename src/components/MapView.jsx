@@ -26,7 +26,7 @@ import { NODE_ICON_SIZE, NODE_BATTLE_RADIUS, NODE_CIRCLE_RADIUS, NODE_HIT_RADIUS
 import { HISTORICAL_ENTITIES } from '../data/historicalEntities'
 import cities from '../data/cities.json'
 import { buildViewData, getViewInstances, prepareContext, visibleViewNodes } from '../data/viewInstances'
-import { nodeTypeFilter } from '../data/nodeTypes'
+import { isNodeTypeVisible, nodeTypeFilter } from '../data/nodeTypes'
 import './MapView.css'
 
 // MapLibre loads its own worker script at runtime by constructing a URL
@@ -291,6 +291,8 @@ function MapView({
   const drawControlRef = useRef(null)
   const recenterControlRef = useRef(null)
   const cityInteractionsRef = useRef(null)
+  const visibleNodesRef = useRef(new Map())
+  const nodeTypeSelectionRef = useRef(null)
   const historicalHoverRef = useRef(null)
   const previousLayerCameraRef = useRef(null)
   const overlayRef = useRef(null)
@@ -321,9 +323,9 @@ function MapView({
       attributionControl: false,
     })
 
-    let nodeTypeSelection = null
     const baseNodeFilters = new Map()
     const applyNodeTypeSelection = () => {
+      const nodeTypeSelection = nodeTypeSelectionRef.current
       if (!nodeTypeSelection || !instance.getLayer(CITY_INTERACTION_LAYER_ID)) return
       cityInteractionsRef.current?.setEnabled(false)
       const filter = nodeTypeFilter(nodeTypeSelection.types, nodeTypeSelection.selected)
@@ -374,7 +376,7 @@ function MapView({
     )
     instance.addControl(
       new NodeTypeMenuControl((types, selected) => {
-        nodeTypeSelection = { types, selected }
+        nodeTypeSelectionRef.current = { types, selected }
         applyNodeTypeSelection()
       }),
       'top-right',
@@ -430,6 +432,8 @@ function MapView({
     return () => {
       cityInteractionsRef.current?.remove()
       cityInteractionsRef.current = null
+      visibleNodesRef.current.clear()
+      nodeTypeSelectionRef.current = null
       mapRef.current = null
       instance.remove()
       drawControlRef.current = null
@@ -514,6 +518,7 @@ function MapView({
       if (control) map.removeControl(control)
       control = null
       cityInteractionsRef.current?.setEnabled(false)
+      visibleNodesRef.current.clear()
       map.getSource('cities').setData(EMPTY_NODES)
       cityInteractionsRef.current?.setEnabled(!isDrawingRef.current)
       for (const id of addedLayers.reverse()) if (map.getLayer(id)) map.removeLayer(id)
@@ -544,7 +549,9 @@ function MapView({
           setViewLabelData({ context, viewId, entities: data.entities.filter((entity) => entity.geojson) })
           const updateNodes = (ids) => {
             cityInteractionsRef.current?.setEnabled(false)
-            map.getSource('cities').setData(visibleViewNodes(data, new Set(ids)))
+            const nodes = visibleViewNodes(data, new Set(ids))
+            visibleNodesRef.current = new Map(nodes.features.map((feature) => [feature.properties.node_instance_id, feature]))
+            map.getSource('cities').setData(nodes)
             cityInteractionsRef.current?.setEnabled(!isDrawingRef.current)
           }
           updateNodes(data.entities.map((entity) => entity.id))
@@ -614,6 +621,14 @@ function MapView({
 
   const closeDrawMode = useCallback(() => drawControlRef.current?.setActive(false), [])
 
+  const hoverSite = useCallback((id) => {
+    const feature = visibleNodesRef.current.get(id)
+    const selection = nodeTypeSelectionRef.current
+    const visible = feature && (!selection ||
+      isNodeTypeVisible(feature.properties.node_type_id, selection.types, selection.selected))
+    cityInteractionsRef.current?.setSiteHover(visible ? feature : null, mapRef.current?.getCenter().lng)
+  }, [])
+
   const clearLayer = useCallback(() => {
     const previous = previousLayerCameraRef.current
     if (!map || !previous || previous.contextId !== context?.id ||
@@ -671,7 +686,7 @@ function MapView({
             not while this render-prop call is being evaluated -- the
             linter can't see that distinction, hence the disable below. */}
         {/* eslint-disable-next-line react/refs */}
-        {typeof children === 'function' ? children(map, { isDrawMode, closeDrawMode, clearLayer }) : children}
+        {typeof children === 'function' ? children(map, { isDrawMode, closeDrawMode, clearLayer, hoverSite }) : children}
       </div>
     </div>
   )

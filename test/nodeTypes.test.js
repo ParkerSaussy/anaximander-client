@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { API } from '../src/data/api.js'
 import { apiClient } from '../src/data/apiClient.js'
-import { BUNDLED_SETTLEMENT_TYPE, getNodeTypes, nodeTypeFilter, UNCATEGORIZED_NODE_TYPE } from '../src/data/nodeTypes.js'
+import { BUNDLED_SETTLEMENT_TYPE, getNodeTypes, isNodeTypeVisible, nodeTypeFilter, UNCATEGORIZED_NODE_TYPE } from '../src/data/nodeTypes.js'
 
 const types = [
   { id: 'town', name: 'Settlement', slug: 'town-city-settlement', icon_name: 'building-2' },
@@ -50,4 +50,16 @@ test('filters known, bundled, and uncategorized nodes independently', () => {
   assert.deepEqual(results(['fort', UNCATEGORIZED_NODE_TYPE]), [false, true, false, true, true])
   assert.deepEqual(results([]), [false, false, false, false, false])
   assert.equal(evaluate(nodeTypeFilter([], new Set([UNCATEGORIZED_NODE_TYPE])), { node_type_id: BUNDLED_SETTLEMENT_TYPE }), true)
+})
+
+test('site hover visibility matches the map node-type filter', () => {
+  for (const available of [types, []]) {
+    for (const chosen of [[], ['town'], ['fort', UNCATEGORIZED_NODE_TYPE], ['town', 'fort', UNCATEGORIZED_NODE_TYPE]]) {
+      const selected = new Set(chosen)
+      const filter = nodeTypeFilter(available, selected)
+      for (const id of ['town', 'fort', BUNDLED_SETTLEMENT_TYPE, null, 'unknown']) {
+        assert.equal(isNodeTypeVisible(id, available, selected), evaluate(filter, { node_type_id: id }))
+      }
+    }
+  }
 })

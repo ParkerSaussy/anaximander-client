@@ -86,6 +86,41 @@ test('node highlight fades in and cancels when hover changes or interactions sto
   assert.deepEqual(states.at(-1), [0, { hover: false, hoverProgress: 0 }])
 })
 
+test('site hover highlights the matching node and clears without disturbing map hover', () => {
+  const handlers = {}
+  const states = []
+  const canvas = { style: {}, ownerDocument: document }
+  const map = {
+    getCanvas: () => canvas,
+    setFeatureState: (feature, state) => states.push([feature.id, state]),
+    doubleClickZoom: { enable() {} },
+    on: (event, layer, handler) => { handlers[handler ? `${event}:${layer}` : event] = handler ?? layer },
+    off() {},
+  }
+  const hoverPopup = createHoverPopup()
+  const interactions = enableCityInteractions(map, { remove() {} }, hoverPopup)
+  const feature = { id: 4, geometry: { coordinates: [135, 35] }, properties: { name: 'Site' } }
+  interactions.setSiteHover(feature, 495)
+  assert.deepEqual(states.at(-1), [4, { hover: true, hoverProgress: 1 }])
+  assert.equal(hoverPopup.text, 'Site')
+  assert.deepEqual(hoverPopup.coordinates, [495, 35])
+  assert.equal(hoverPopup.open, true)
+  assert.notEqual(canvas.style.cursor, 'pointer')
+  handlers['mouseleave:city-hit-targets']()
+  assert.equal(hoverPopup.open, true)
+  interactions.setSiteHover(null)
+  assert.deepEqual(states.at(-1), [4, { hover: false, hoverProgress: 0 }])
+  assert.equal(hoverPopup.open, false)
+
+  handlers['mousemove:city-hit-targets']({ features: [feature], lngLat: { lng: 135 } })
+  interactions.setSiteHover(null)
+  assert.equal(hoverPopup.open, true)
+  interactions.setEnabled(false)
+  interactions.setSiteHover(feature, 135)
+  assert.equal(hoverPopup.open, false)
+  interactions.remove()
+})
+
 test('city interactions show a pointer and a closable popup, and stop when disabled', () => {
   const handlers = {}
   const states = []
