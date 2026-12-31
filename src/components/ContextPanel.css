@@ -45,15 +45,17 @@
 }
 
 .context-panel__heading {
+  position: relative;
   margin: 0;
   font-size: 14.5px;
 }
 
 .context-panel__toggle {
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  justify-content: flex-end;
   width: 100%;
   padding: 12px 14px;
   border: 0;
@@ -65,14 +67,42 @@
   cursor: pointer;
 }
 
-.context-panel__toggle span {
+.context-panel__title span {
   overflow-wrap: anywhere;
 }
 
+/* Sits over the toggle so the detail link can follow the name; other clicks pass through. */
 .context-panel__title {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 2px;
+  padding: 12px 44px 12px 14px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.context-panel__detail-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-block: -4px;
+  margin-left: 4px;
+  vertical-align: middle;
+  color: inherit;
+  border-radius: 3px;
+  pointer-events: auto;
+}
+
+.context-panel__detail-link:hover {
+  background: #7f7f7f33;
+}
+
+.context-panel__detail-link svg {
+  width: 14px;
+  height: 14px;
 }
 
 .context-panel__toggle svg {

@@ -78,7 +78,9 @@ The map currently supports:
   widening the white highlight on non-capital nodes,
   and clicking one opens its details with a larger title opposite the close
   button. An external-link icon beside the title opens an available `detail_url`
-  in a new tab (instance first, then base node; HTTP/HTTPS only).
+  in a new tab (instance first, then base node; HTTP/HTTPS only). The context
+  panel shows the same icon beside the context, selected view, and selected layer
+  names (layer instance first, then base layer).
   If the popup would extend beyond the visible map, the map smoothly
   pans to bring it into view with about 16px of padding, also avoiding the
   ContextPanel's current footprint. Oversized popups scroll

@@ -55,6 +55,24 @@ test('shows the selected view name and description below the timeline', async (t
     context, selectedViewId: 'one', selectedLayer: layer, onClearLayer() {},
   }))
   assert.match(details, /aria-label="Layer details"/)
+  assert.doesNotMatch(`${first}${details}`, /context-panel__detail-link/)
+
+  const linkedContext = {
+    ...context,
+    detail_url: 'https://example.com/context',
+    views: [{ ...context.views[0], detail_url: 'https://example.com/view' }],
+  }
+  const linked = renderToStaticMarkup(createElement(ContextPanel, { context: linkedContext, selectedViewId: 'one' }))
+  assert.match(linked, /<span>Context<a[^>]*href="https:\/\/example.com\/context"[^>]*target="_blank"/)
+  assert.match(linked, /<h3[^>]*>First view<a[^>]*href="https:\/\/example.com\/view"/)
+  const linkedLayer = renderToStaticMarkup(createElement(ContextPanel, {
+    context, selectedLayer: { ...layer, detail_url: 'https://example.com/layer' }, onClearLayer() {},
+  }))
+  assert.match(linkedLayer, /<span>Selected clan<a[^>]*href="https:\/\/example.com\/layer"/)
+  const unsafe = renderToStaticMarkup(createElement(ContextPanel, {
+    context: { ...context, detail_url: 'javascript:alert(1)' },
+  }))
+  assert.doesNotMatch(unsafe, /context-panel__detail-link/)
   assert.match(details, /<span>Selected clan<\/span>/)
   assert.match(details, /class="context-panel__layer-image"><img[^>]*src="https:\/\/example.com\/clan.svg"[^>]*alt="Selected clan"/)
   assert.match(details, /aria-label="Layer description" tabindex="0"><div class="context-panel__layer-text"><p class="context-panel__description">General layer history<\/p><hr class="context-panel__description-divider"\/><p class="context-panel__description">Instance history\n\nMore history<\/p>/)

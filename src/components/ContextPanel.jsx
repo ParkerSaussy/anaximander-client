@@ -3,6 +3,24 @@ import { getOrderedViews } from '../data/viewInstances'
 import { createNodeTypeIcons } from './nodeIcons'
 import './ContextPanel.css'
 
+function DetailLink({ name, url }) {
+  if (!url || !URL.canParse(url) || !['https:', 'http:'].includes(new URL(url).protocol)) return null
+  return (
+    <a
+      className="context-panel__detail-link"
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Open details for ${name} in a new tab`}
+      title="Open in a new tab"
+    >
+      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+        <path d="M9 2h5v5M14 2 7 9M6 3H3v10h10v-3" fill="none" stroke="currentColor" strokeWidth="1.5" />
+      </svg>
+    </a>
+  )
+}
+
 function ScrollMore({ section }) {
   return (
     <button
@@ -203,19 +221,26 @@ function ContextPanel({ context, selectedViewId, selectedLayer, onClearLayer, on
           <button
             type="button"
             className="context-panel__toggle"
+            aria-label="Toggle details"
             aria-expanded={expanded}
             aria-controls={contentId}
             onClick={() => setExpanded(!expanded)}
           >
-            <span className="context-panel__title">
-              <span>{selectedLayer ? selectedLayer.name : context.name}</span>
-              {!selectedLayer && context.time_range && <span className="context-panel__time-range">{context.time_range}</span>}
-              {!selectedLayer && !expanded && selectedView && <span className="context-panel__time-range">Selected: {selectedView.name}</span>}
-            </span>
             <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
               <path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" />
             </svg>
           </button>
+          <span className="context-panel__title">
+            <span>
+              {selectedLayer ? selectedLayer.name : context.name}
+              <DetailLink
+                name={selectedLayer ? selectedLayer.name : context.name}
+                url={selectedLayer ? selectedLayer.detail_url : context.detail_url}
+              />
+            </span>
+            {!selectedLayer && context.time_range && <span className="context-panel__time-range">{context.time_range}</span>}
+            {!selectedLayer && !expanded && selectedView && <span className="context-panel__time-range">Selected: {selectedView.name}</span>}
+          </span>
         </h2>
         {selectedLayer && (
           <nav className="context-panel__breadcrumbs" aria-label="Detail breadcrumb">
@@ -311,7 +336,10 @@ function ContextPanel({ context, selectedViewId, selectedLayer, onClearLayer, on
                   <>
                     <hr className="context-panel__section-divider" aria-hidden="true" />
                     <section key={selectedView.id} className="context-panel__selected-view" aria-label="Selected view">
-                      <h3 className="context-panel__view-heading">{selectedView.name}</h3>
+                      <h3 className="context-panel__view-heading">
+                        {selectedView.name}
+                        <DetailLink name={selectedView.name} url={selectedView.detail_url} />
+                      </h3>
                       {selectedView.description_long && (
                         <div className="context-panel__view-description" role="region" aria-label="View description" tabIndex={0}>
                           <p className="context-panel__description">{selectedView.description_long}</p>

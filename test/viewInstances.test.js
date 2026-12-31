@@ -183,6 +183,18 @@ test('layer label icons prefer the instance and fall back to the base layer', ()
   assert.deepEqual(entities.map(({ label_icon_url }) => label_icon_url), ['/instance.svg', '/base.svg', null])
 })
 
+test('layer detail URLs prefer the instance and fall back to the base layer', () => {
+  const { entities } = buildViewData({
+    layer_instances: [
+      { id: 'override', name: 'Override', node_instance_ids: [], detail_url: 'https://example.com/instance', layer: { detail_url: 'https://example.com/base' } },
+      { id: 'base', name: 'Base', node_instance_ids: [], detail_url: null, layer: { detail_url: 'https://example.com/base' } },
+      { id: 'missing', name: 'Missing', node_instance_ids: [] },
+    ],
+    node_instances: [],
+  })
+  assert.deepEqual(entities.map(({ detail_url }) => detail_url), ['https://example.com/instance', 'https://example.com/base', null])
+})
+
 test('preserves node and instance descriptions separately, including absent descriptions', () => {
   const descriptions = [
     ['General history', 'View-specific history'],
