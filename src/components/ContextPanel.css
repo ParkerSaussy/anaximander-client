@@ -542,6 +542,10 @@
   color: #fff;
 }
 
+.context-panel__site-button:is(:hover, :focus-visible) .context-panel__site-icon img {
+  filter: brightness(0) invert(1);
+}
+
 .context-panel__site-name {
   max-width: 100%;
   overflow: hidden;
