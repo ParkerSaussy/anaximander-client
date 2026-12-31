@@ -74,7 +74,7 @@ The map currently supports:
   On narrow screens, the context panel may need to be collapsed to leave enough
   room. The node menu filters
   types independently, including uncategorized nodes; bundled cities count as
-  settlements. All types start selected. Hovering a node shows its name and brightens its outline,
+  settlements. All types except battles start selected. Hovering a node shows its name and brightens its outline,
   widening the white highlight on non-capital nodes,
   and clicking one opens its details with a larger title opposite the close
   button. An external-link icon beside the title opens an available `detail_url`

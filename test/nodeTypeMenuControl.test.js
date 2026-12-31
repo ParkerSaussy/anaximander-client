@@ -101,6 +101,43 @@ test('menu selects individual types, uncategorized, and all types', async (t) =>
   assert.equal(listeners.size, 0)
 })
 
+test('battle types start unchecked while all other types remain selected', async (t) => {
+  fakeDocument(t)
+  const battle = { id: 'battle-id', name: 'Battle', slug: 'battle', icon_name: 'swords' }
+  const catalog = [...types, battle]
+  const changes = []
+  const control = new NodeTypeMenuControl((_catalog, selected) => changes.push([...selected]), {
+    loadTypes: async () => catalog, loadIcons,
+  })
+  const container = control.onAdd()
+  await flush()
+  const panel = container.children[2]
+  const [, allRow, townRow, fortRow, battleRow, untypedRow] = panel.children
+  const all = allRow.children[0]
+  const battleCheckbox = battleRow.children[0]
+  assert.deepEqual(changes[0], ['town', 'fort', UNCATEGORIZED_NODE_TYPE])
+  assert.equal(townRow.children[0].checked, true)
+  assert.equal(fortRow.children[0].checked, true)
+  assert.equal(untypedRow.children[0].checked, true)
+  assert.equal(battleCheckbox.checked, false)
+  assert.equal(all.checked, false)
+  assert.equal(all.indeterminate, true)
+
+  battleCheckbox.checked = true
+  battleCheckbox.emit('change')
+  assert.ok(changes.at(-1).includes('battle-id'))
+  assert.equal(all.checked, true)
+  assert.equal(all.indeterminate, false)
+  all.checked = false
+  all.emit('change')
+  assert.equal(battleCheckbox.checked, false)
+  all.checked = true
+  all.emit('change')
+  assert.equal(battleCheckbox.checked, true)
+  assert.ok(changes.at(-1).includes('battle-id'))
+  control.onRemove()
+})
+
 test('reports loading failures and retries without filtering existing nodes', async (t) => {
   fakeDocument(t)
   t.mock.method(console, 'error', () => {})

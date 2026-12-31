@@ -62,7 +62,7 @@ export class NodeTypeMenuControl {
       this._button.setAttribute('aria-label', 'Toggle Node Types')
       this._types = types
       this._items = [...types, uncategorized]
-      this._selected = new Set(this._items.map((item) => item.id))
+      this._selected = new Set(this._items.filter((item) => item.slug !== 'battle').map((item) => item.id))
       this._renderItems(icons)
       this._onChange(this._types, new Set(this._selected))
     } catch (error) {
@@ -90,7 +90,6 @@ export class NodeTypeMenuControl {
     allRow.className = 'empire-menu-panel__item'
     this._all = document.createElement('input')
     this._all.type = 'checkbox'
-    this._all.checked = true
     this._all.addEventListener('change', () => {
       this._selected = new Set(this._all.checked ? this._items.map((item) => item.id) : [])
       for (const [id, checkbox] of this._checkboxes) checkbox.checked = this._selected.has(id)
@@ -108,7 +107,7 @@ export class NodeTypeMenuControl {
       row.className = 'empire-menu-panel__item node-menu-panel__item'
       const checkbox = document.createElement('input')
       checkbox.type = 'checkbox'
-      checkbox.checked = true
+      checkbox.checked = this._selected.has(item.id)
       checkbox.addEventListener('change', () => {
         if (checkbox.checked) this._selected.add(item.id)
         else this._selected.delete(item.id)
@@ -123,6 +122,7 @@ export class NodeTypeMenuControl {
       row.append(checkbox, icon, text)
       this._panel.appendChild(row)
     }
+    this._syncAll()
   }
 
   _syncAll() {
