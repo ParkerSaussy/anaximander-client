@@ -291,6 +291,7 @@ function MapView({
   const drawControlRef = useRef(null)
   const recenterControlRef = useRef(null)
   const cityInteractionsRef = useRef(null)
+  const allNodesRef = useRef(new Map())
   const visibleNodesRef = useRef(new Map())
   const nodeTypeSelectionRef = useRef(null)
   const historicalHoverRef = useRef(null)
@@ -432,6 +433,7 @@ function MapView({
     return () => {
       cityInteractionsRef.current?.remove()
       cityInteractionsRef.current = null
+      allNodesRef.current.clear()
       visibleNodesRef.current.clear()
       nodeTypeSelectionRef.current = null
       mapRef.current = null
@@ -518,6 +520,7 @@ function MapView({
       if (control) map.removeControl(control)
       control = null
       cityInteractionsRef.current?.setEnabled(false)
+      allNodesRef.current.clear()
       visibleNodesRef.current.clear()
       map.getSource('cities').setData(EMPTY_NODES)
       cityInteractionsRef.current?.setEnabled(!isDrawingRef.current)
@@ -536,6 +539,7 @@ function MapView({
           const data = buildViewData(response)
           const withoutIcons = await registerNodeIcons(map, data.features, controller.signal)
           if (controller.signal.aborted) return
+          allNodesRef.current = new Map(data.features.map((feature) => [feature.properties.node_instance_id, feature]))
           for (const entity of data.entities) {
             if (!entity.geojson) continue
             const style = viewLayerStyle(entity)
@@ -629,6 +633,22 @@ function MapView({
     cityInteractionsRef.current?.setSiteHover(visible ? feature : null, mapRef.current?.getCenter().lng)
   }, [])
 
+  const selectSite = useCallback((site) => {
+    const feature = allNodesRef.current.get(site.id)
+    if (!map || !cityInteractionsRef.current || !feature) {
+      const message = `Unable to focus ${site.name}: valid map data is unavailable.`
+      console.error(message)
+      setViewStatus({ context, viewId, message })
+      return
+    }
+    try {
+      cityInteractionsRef.current.focusSite(feature, overlayRef.current?.querySelector('.context-panel'))
+    } catch (error) {
+      console.error(`Unable to focus ${site.name}:`, error)
+      setViewStatus({ context, viewId, message: `Unable to focus ${site.name}: ${error.message}` })
+    }
+  }, [map, context, viewId])
+
   const clearLayer = useCallback(() => {
     const previous = previousLayerCameraRef.current
     if (!map || !previous || previous.contextId !== context?.id ||
@@ -686,7 +706,7 @@ function MapView({
             not while this render-prop call is being evaluated -- the
             linter can't see that distinction, hence the disable below. */}
         {/* eslint-disable-next-line react/refs */}
-        {typeof children === 'function' ? children(map, { isDrawMode, closeDrawMode, clearLayer, hoverSite }) : children}
+        {typeof children === 'function' ? children(map, { isDrawMode, closeDrawMode, clearLayer, hoverSite, selectSite }) : children}
       </div>
     </div>
   )

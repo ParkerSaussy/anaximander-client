@@ -1,4 +1,5 @@
 import { createMapPointerCursor } from './mapPointerCursor.js'
+import { layerFocusPadding } from './layerFocus.js'
 
 export const CITY_INTERACTION_LAYER_ID = 'city-hit-targets'
 const HOVER_FADE_DURATION = 150
@@ -22,6 +23,7 @@ export function enableCityInteractions(map, popup, hoverPopup, initiallyEnabled 
   let lastTouch = null
   let hoverFrame = null
   let hoverOrigin = null
+  let pendingSite = null
   const canvas = map.getCanvas()
   const pointer = createMapPointerCursor(map)
   const view = canvas.ownerDocument.defaultView
@@ -100,8 +102,14 @@ export function enableCityInteractions(map, popup, hoverPopup, initiallyEnabled 
     if (hoverOrigin === 'map') clearPointer()
   }
 
-  function activateCity(feature, lng) {
-    if (popup.isOpen() && selectedCityId === feature.id) {
+  function cancelSiteFocus() {
+    if (pendingSite) map.off('moveend', pendingSite)
+    pendingSite = null
+  }
+
+  function activateCity(feature, lng, toggle = true) {
+    cancelSiteFocus()
+    if (toggle && popup.isOpen() && selectedCityId === feature.id) {
       popup.remove()
       return
     }
@@ -269,8 +277,36 @@ export function enableCityInteractions(map, popup, hoverPopup, initiallyEnabled 
   map.on('touchend', onTouchEnd)
   map.on('touchcancel', onTouchCancel)
   map.on('movestart', clearPointer)
+  map.on('dragstart', cancelSiteFocus)
 
   return {
+    focusSite(feature, panel) {
+      if (!enabled) return
+      const mapRect = map.getContainer().getBoundingClientRect()
+      const panelRect = panel && !panel.hidden ? panel.getBoundingClientRect() : null
+      const padding = layerFocusPadding(mapRect, panelRect)
+      const coordinates = coordinatesForLongitude(feature, map.getCenter().lng)
+      cancelSiteFocus()
+      map.stop()
+      popup.remove()
+      selectedCityId = null
+      pendingSite = () => {
+        pendingSite = null
+        activateCity(feature, coordinates[0], false)
+      }
+      map.once('moveend', pendingSite)
+      try {
+        map.easeTo({
+          center: coordinates,
+          zoom: Math.max(map.getZoom(), Math.min(12, map.getMaxZoom())),
+          offset: [(padding.left - padding.right) / 2, (padding.top - padding.bottom) / 2],
+          duration: 900,
+        })
+      } catch (error) {
+        cancelSiteFocus()
+        throw error
+      }
+    },
     setSiteHover(feature, lng) {
       if (!feature) {
         if (hoverOrigin === 'site') clearPointer()
@@ -284,18 +320,21 @@ export function enableCityInteractions(map, popup, hoverPopup, initiallyEnabled 
       showHover(feature, lng, 'site')
     },
     closeDetails() {
+      cancelSiteFocus()
       popup.remove()
       selectedCityId = null
     },
     setEnabled(value) {
       enabled = value
       if (!enabled) {
+        cancelSiteFocus()
         onTouchCancel()
         clearPointer()
         popup.remove()
       }
     },
     remove() {
+      cancelSiteFocus()
       clearPointer()
       onTouchCancel()
       popup.remove()
@@ -309,6 +348,7 @@ export function enableCityInteractions(map, popup, hoverPopup, initiallyEnabled 
       map.off('touchend', onTouchEnd)
       map.off('touchcancel', onTouchCancel)
       map.off('movestart', clearPointer)
+      map.off('dragstart', cancelSiteFocus)
     },
   }
 }

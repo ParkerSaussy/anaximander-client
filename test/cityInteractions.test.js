@@ -121,6 +121,69 @@ test('site hover highlights the matching node and clears without disturbing map 
   interactions.remove()
 })
 
+test('site selection focuses the nearest world copy and opens details after the camera settles', () => {
+  const handlers = {}
+  const once = {}
+  const moves = []
+  let zoom = 8
+  const map = {
+    getCanvas: () => ({ style: {}, ownerDocument: document }),
+    getContainer: () => ({ getBoundingClientRect: () => ({ left: 0, top: 0, width: 1000, height: 700 }) }),
+    getCenter: () => ({ lng: 495 }),
+    getZoom: () => zoom,
+    getMaxZoom: () => 18,
+    stop() { if (once.moveend) { const callback = once.moveend; delete once.moveend; callback() } },
+    easeTo(options) { moves.push(options) },
+    on: (event, layer, handler) => { handlers[handler ? `${event}:${layer}` : event] = handler ?? layer },
+    once: (event, handler) => { once[event] = handler },
+    off: (event, handler) => {
+      if (once[event] === handler) delete once[event]
+      if (handlers[event] === handler) delete handlers[event]
+    },
+    doubleClickZoom: { enable() {} },
+  }
+  const popup = {
+    open: false,
+    isOpen() { return this.open },
+    setLngLat(coordinates) { this.coordinates = coordinates; return this },
+    setDOMContent(content) { this.content = content; return this },
+    addTo() { this.open = true; return this },
+    remove() { this.open = false; return this },
+  }
+  const interactions = enableCityInteractions(map, popup, createHoverPopup())
+  const feature = { id: 1, geometry: { coordinates: [135, 35] }, properties: { name: 'Site' } }
+  const panel = { getBoundingClientRect: () => ({ left: 0, top: 0, right: 400, bottom: 700 }) }
+  interactions.focusSite(feature, panel)
+  assert.deepEqual(moves[0], { center: [495, 35], zoom: 12, offset: [200, 0], duration: 900 })
+  assert.equal(popup.open, false)
+  const open = once.moveend
+  delete once.moveend
+  open()
+  assert.equal(popup.open, true)
+  assert.equal(popup.content.children[0].textContent, 'Site')
+  assert.deepEqual(popup.coordinates, [495, 35])
+
+  zoom = 14
+  interactions.focusSite(feature, panel)
+  assert.equal(moves[1].zoom, 14)
+  assert.equal(popup.open, false)
+  interactions.focusSite(feature, panel)
+  assert.equal(popup.open, false)
+  assert.ok(once.moveend)
+  interactions.closeDetails()
+  assert.equal(once.moveend, undefined)
+  interactions.focusSite(feature, panel)
+  handlers.dragstart()
+  assert.equal(once.moveend, undefined)
+  interactions.focusSite(feature, panel)
+  interactions.setEnabled(false)
+  assert.equal(once.moveend, undefined)
+  interactions.setEnabled(true)
+  interactions.focusSite(feature, panel)
+  interactions.remove()
+  assert.equal(once.moveend, undefined)
+})
+
 test('city interactions show a pointer and a closable popup, and stop when disabled', () => {
   const handlers = {}
   const states = []

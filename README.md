@@ -129,7 +129,9 @@ The map currently supports:
   divider. A fixed **Significant Sites** section lists linked node instances
   horizontally, sorted by node type and name, with their map icons. Long
   site names are truncated; hover to see the full name. Hovering or focusing
-  a site highlights its visible map node and shows its map tooltip.
+  a site highlights its visible map node and shows its map tooltip. Selecting
+  a site smoothly focuses its location and opens its node details, even if
+  the node is hidden by a map filter. Sites without valid map data report an error.
   Instance images override base layer images when provided.
   A clickable Context/View > Layer breadcrumb reflects the current detail
   hierarchy only while layer details are open; it is hidden at the top-level

@@ -46,7 +46,7 @@ function App() {
         </div>
       )}
       <MapView context={context} viewId={viewId} selectedLayerId={layer?.id ?? null} onSelectLayer={selectLayer}>
-        {(map, { isDrawMode, closeDrawMode, clearLayer, hoverSite }) => (
+        {(map, { isDrawMode, closeDrawMode, clearLayer, hoverSite, selectSite }) => (
           <>
             {context && (
               <ContextPanel
@@ -57,6 +57,7 @@ function App() {
                 onClearLayer={clearLayer}
                 onSelectView={selectView}
                 onSiteHover={hoverSite}
+                onSiteSelect={selectSite}
                 hidden={isDrawMode}
               />
             )}

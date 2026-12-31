@@ -44,7 +44,7 @@ function LayerImage({ layer }) {
   )
 }
 
-function SignificantSites({ sites, onSiteHover }) {
+function SignificantSites({ sites, onSiteHover, onSiteSelect }) {
   const [icons, setIcons] = useState(null)
   const [error, setError] = useState('')
 
@@ -75,30 +75,32 @@ function SignificantSites({ sites, onSiteHover }) {
         <div className="context-panel__sites-scroll" role="region" aria-label="Significant sites list" tabIndex={0}>
           <ul className="context-panel__sites-list">
             {sites.map((site) => (
-              <li
-                key={site.id}
-                className="context-panel__site"
-                title={site.type.name}
-                tabIndex={0}
-                onMouseEnter={() => onSiteHover?.(site.id)}
-                onMouseLeave={(event) => {
-                  if (!event.currentTarget.matches(':focus')) onSiteHover?.(null)
-                }}
-                onFocus={() => onSiteHover?.(site.id)}
-                onBlur={(event) => {
-                  if (!event.currentTarget.matches(':hover')) onSiteHover?.(null)
-                }}
-              >
-                <span className="context-panel__site-name" title={site.name}>{site.name}</span>
-                <span
-                  className="context-panel__site-icon"
-                  aria-hidden="true"
-                  ref={(element) => {
-                    if (element && icons?.has(site.type.id)) {
-                      element.replaceChildren(icons.get(site.type.id).cloneNode(true))
-                    }
+              <li key={site.id} className="context-panel__site">
+                <button
+                  type="button"
+                  className="context-panel__site-button"
+                  title={site.type.name}
+                  onClick={() => onSiteSelect?.(site)}
+                  onMouseEnter={() => onSiteHover?.(site.id)}
+                  onMouseLeave={(event) => {
+                    if (!event.currentTarget.matches(':focus')) onSiteHover?.(null)
                   }}
-                />
+                  onFocus={() => onSiteHover?.(site.id)}
+                  onBlur={(event) => {
+                    if (!event.currentTarget.matches(':hover')) onSiteHover?.(null)
+                  }}
+                >
+                  <span className="context-panel__site-name" title={site.name}>{site.name}</span>
+                  <span
+                    className="context-panel__site-icon"
+                    aria-hidden="true"
+                    ref={(element) => {
+                      if (element && icons?.has(site.type.id)) {
+                        element.replaceChildren(icons.get(site.type.id).cloneNode(true))
+                      }
+                    }}
+                  />
+                </button>
               </li>
             ))}
           </ul>
@@ -109,7 +111,7 @@ function SignificantSites({ sites, onSiteHover }) {
   )
 }
 
-function ContextPanel({ context, selectedViewId, selectedLayer, onClearLayer, onSelectView, onSiteHover, hidden }) {
+function ContextPanel({ context, selectedViewId, selectedLayer, onClearLayer, onSelectView, onSiteHover, onSiteSelect, hidden }) {
   const [expanded, setExpanded] = useState(true)
   const [overflowing, setOverflowing] = useState(false)
   const panelRef = useRef(null)
@@ -268,7 +270,7 @@ function ContextPanel({ context, selectedViewId, selectedLayer, onClearLayer, on
                   </div>
                 )}
                 <hr className="context-panel__section-divider" aria-hidden="true" />
-                <SignificantSites key={`sites:${selectedLayer.id}`} sites={selectedLayer.sites ?? []} onSiteHover={onSiteHover} />
+                <SignificantSites key={`sites:${selectedLayer.id}`} sites={selectedLayer.sites ?? []} onSiteHover={onSiteHover} onSiteSelect={onSiteSelect} />
               </>
             ) : (
               <>
