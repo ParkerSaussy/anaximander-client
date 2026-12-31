@@ -28,6 +28,12 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.9),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.12),
+    4px 5px 0 rgba(0, 0, 0, 0.16),
+    8px 10px 16px rgba(0, 0, 0, 0.2);
   color: #1a1a1a;
   font-size: 13px;
   line-height: 1.4;
