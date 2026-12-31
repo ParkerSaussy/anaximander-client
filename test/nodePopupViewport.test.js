@@ -49,7 +49,7 @@ test('does not move the camera when the popup already fits', () => {
   const { map, popup, pans, element, properties } = setup({ left: 300, right: 660, top: 100, bottom: 600 })
   fitNodePopupInView(map, popup)
   assert.deepEqual(pans, [])
-  assert.equal(element.style.width, '360px')
+  assert.equal(element.style.width, '420px')
   assert.equal(properties['--city-popup-max-height'], '596px')
 })
 

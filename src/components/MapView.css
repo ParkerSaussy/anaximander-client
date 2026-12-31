@@ -19,7 +19,7 @@
 }
 
 .city-popup {
-  width: min(360px, calc(100vw - 32px));
+  width: min(420px, calc(100vw - 32px));
 }
 
 .city-popup .maplibregl-popup-content {
