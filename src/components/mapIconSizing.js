@@ -3,7 +3,7 @@ export function zoomScaledSize(base, minimum) {
     const value = factor === 1 ? base : ['*', base, factor]
     return minimum === undefined ? value : ['max', minimum, value]
   }
-  return ['interpolate', ['linear'], ['zoom'], 2, scaled(0.65), 5, scaled(1), 12, scaled(1.5)]
+  return ['interpolate', ['linear'], ['zoom'], 2, scaled(0.5), 5, scaled(1), 12, scaled(1.5)]
 }
 
 const NODE_ICON_PIXELS = ['interpolate', ['linear'], ['get', 'size'], 1, 24, 2, 28, 3, 31, 4, 34, 5, 36]
