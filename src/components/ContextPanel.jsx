@@ -131,11 +131,17 @@ function SignificantSites({ sites, onSiteHover, onSiteSelect }) {
 
 function ContextPanel({ context, selectedViewId, selectedLayer, onClearLayer, onSelectView, onSiteHover, onSiteSelect, hidden }) {
   const [expanded, setExpanded] = useState(true)
+  const [previousLayer, setPreviousLayer] = useState(selectedLayer)
   const [overflowing, setOverflowing] = useState(false)
   const panelRef = useRef(null)
   const contentId = useId()
   const views = getOrderedViews(context)
   const selectedView = views.find((view) => view.id === selectedViewId)
+
+  if (selectedLayer !== previousLayer) {
+    setPreviousLayer(selectedLayer)
+    if (selectedLayer) setExpanded(true)
+  }
 
   useLayoutEffect(() => {
     if (!expanded || hidden) return

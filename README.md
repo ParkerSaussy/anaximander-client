@@ -128,7 +128,7 @@ The map currently supports:
   reduced motion enabled). Selecting a timeline
   entry loads that view and recenters the map to the context's overview camera;
   views without an index appear last.
-  Selecting a layer replaces the panel content with its name, image centered
+  Selecting a layer automatically expands the panel and replaces its content with its name, image centered
   in a black frame, and scrolling descriptions: the base layer's general
   description first, then a thin grey divider and the instance's view-specific
   description. If only one description is available, it appears without a

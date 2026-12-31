@@ -39,7 +39,7 @@ function App() {
   }
 
   const selectLayer = useCallback((selected) => {
-    setSelection((current) => current.layer === selected ? current : { ...current, layer: selected })
+    setSelection((current) => ({ ...current, layer: selected ? { ...selected } : null }))
   }, [])
 
   return (
