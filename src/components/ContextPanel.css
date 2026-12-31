@@ -440,7 +440,6 @@
   align-items: center;
   justify-content: center;
   height: min(170px, 21vh);
-  margin-bottom: 16px;
   box-sizing: border-box;
   overflow: hidden;
   border: 1px solid rgba(0, 0, 0, 0.12);
@@ -448,6 +447,20 @@
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
   background: #000;
   color: #fff;
+}
+
+.context-panel__layer-visual {
+  flex: none;
+  margin-bottom: 16px;
+}
+
+.context-panel__image-caption {
+  margin: 6px 0 0;
+  color: var(--text);
+  font-size: 11px;
+  font-style: italic;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 .context-panel__layer-image img {

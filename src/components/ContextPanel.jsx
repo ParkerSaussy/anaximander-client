@@ -47,17 +47,20 @@ function ScrollMore({ section }) {
 function LayerImage({ layer }) {
   const [failed, setFailed] = useState(false)
   return (
-    <div className="context-panel__layer-image">
-      {layer.image_url && !failed ? (
-        <img
-          src={layer.image_url}
-          alt={layer.name}
-          onError={() => {
-            console.error(`Unable to load image for ${layer.name}:`, layer.image_url)
-            setFailed(true)
-          }}
-        />
-      ) : <p role={failed ? 'status' : undefined}>{failed ? 'Unable to load layer image.' : 'No image available.'}</p>}
+    <div className="context-panel__layer-visual">
+      <div className="context-panel__layer-image">
+        {layer.image_url && !failed ? (
+          <img
+            src={layer.image_url}
+            alt={layer.name}
+            onError={() => {
+              console.error(`Unable to load image for ${layer.name}:`, layer.image_url)
+              setFailed(true)
+            }}
+          />
+        ) : <p role={failed ? 'status' : undefined}>{failed ? 'Unable to load layer image.' : 'No image available.'}</p>}
+      </div>
+      {layer.image_caption && <p className="context-panel__image-caption">{layer.image_caption}</p>}
     </div>
   )
 }
@@ -158,7 +161,7 @@ function ContextPanel({ context, selectedViewId, selectedLayer, onClearLayer, on
     const viewText = view?.querySelector('.context-panel__description')
     const layerDescription = content.querySelector('.context-panel__layer-description')
     const layerText = layerDescription?.querySelector('.context-panel__layer-text')
-    const layerImage = content.querySelector('.context-panel__layer-image')
+    const layerImage = content.querySelector('.context-panel__layer-visual')
     const sitesSection = content.querySelector('.context-panel__sites')
     const scrollAreas = [contextDescription, viewDescription, layerDescription].filter(Boolean)
 

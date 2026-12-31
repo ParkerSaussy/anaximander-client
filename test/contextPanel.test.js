@@ -45,6 +45,7 @@ test('shows the selected view name and description below the timeline', async (t
 
   const layer = {
     id: 'layer', name: 'Selected clan', image_url: 'https://example.com/clan.svg',
+    image_caption: 'Historic depiction of the clan.',
     layerDescriptionLong: 'General layer history', description_long: 'Instance history\n\nMore history',
     sites: [
       { id: 'capital', name: 'Kyōto', type: { id: 'capital', name: 'Capital', slug: 'capital', icon_name: 'star' } },
@@ -75,6 +76,7 @@ test('shows the selected view name and description below the timeline', async (t
   assert.doesNotMatch(unsafe, /context-panel__detail-link/)
   assert.match(details, /<span>Selected clan<\/span>/)
   assert.match(details, /class="context-panel__layer-image"><img[^>]*src="https:\/\/example.com\/clan.svg"[^>]*alt="Selected clan"/)
+  assert.match(details, /<\/div><p class="context-panel__image-caption">Historic depiction of the clan\.<\/p>/)
   assert.match(details, /aria-label="Layer description" tabindex="0"><div class="context-panel__layer-text"><p class="context-panel__description">General layer history<\/p><hr class="context-panel__description-divider"\/><p class="context-panel__description">Instance history\n\nMore history<\/p>/)
   assert.match(details, /<nav class="context-panel__breadcrumbs" aria-label="Detail breadcrumb"><ol><li><button type="button">Context \/ First view<\/button><\/li><li><span[^>]*aria-hidden="true">\/<\/span><button type="button" aria-current="page">Selected clan<\/button><\/li><\/ol><\/nav>/)
   assert.doesNotMatch(details, /Back to context|context-panel__back/)
@@ -91,8 +93,14 @@ test('shows the selected view name and description below the timeline', async (t
     context, selectedLayer: { ...layer, image_url: null, layerDescriptionLong: '', description_long: '' },
   }))
   assert.match(missingImage, /No image available\./)
+  assert.match(missingImage, /class="context-panel__image-caption">Historic depiction of the clan\./)
   assert.doesNotMatch(missingImage, /aria-label="Layer description"/)
   assert.match(missingImage, /Significant Sites:/)
+
+  const withoutCaption = renderToStaticMarkup(createElement(ContextPanel, {
+    context, selectedLayer: { ...layer, image_caption: '' },
+  }))
+  assert.doesNotMatch(withoutCaption, /context-panel__image-caption/)
 
   const noSites = renderToStaticMarkup(createElement(ContextPanel, {
     context, selectedLayer: { ...layer, sites: [] },

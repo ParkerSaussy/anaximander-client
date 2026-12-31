@@ -167,22 +167,26 @@ test('rejects invalid layer data and reports missing linked nodes', () => {
   assert.deepEqual(missing.withoutGeometry, ['X'])
 })
 
-test('preserves base and instance descriptions separately and falls back to the base image when absent', () => {
-  const base = { description_long: 'Base description', image_url: 'https://example.com/base.svg' }
+test('preserves base and instance descriptions separately and falls back to base image metadata when absent', () => {
+  const base = {
+    description_long: 'Base description',
+    image_url: 'https://example.com/base.svg',
+    image_caption: 'Base caption',
+  }
   const { entities } = buildViewData({
     layer_instances: [
-      { id: 'override', name: 'Override', node_instance_ids: [], layer: base, description_long: 'Instance description', image_url: 'https://example.com/instance.svg' },
+      { id: 'override', name: 'Override', node_instance_ids: [], layer: base, description_long: 'Instance description', image_url: 'https://example.com/instance.svg', image_caption: 'Instance caption' },
       { id: 'base', name: 'Base', node_instance_ids: [], layer: base, description_long: null, image_url: null },
-      { id: 'empty', name: 'Empty', node_instance_ids: [], layer: base, description_long: '', image_url: '' },
+      { id: 'empty', name: 'Empty', node_instance_ids: [], layer: base, description_long: '', image_url: '', image_caption: '' },
       { id: 'missing', name: 'Missing', node_instance_ids: [] },
     ],
     node_instances: [],
   })
-  assert.deepEqual(entities.map(({ layerDescriptionLong, description_long, image_url }) => ({ layerDescriptionLong, description_long, image_url })), [
-    { layerDescriptionLong: 'Base description', description_long: 'Instance description', image_url: 'https://example.com/instance.svg' },
-    { layerDescriptionLong: 'Base description', description_long: '', image_url: 'https://example.com/base.svg' },
-    { layerDescriptionLong: 'Base description', description_long: '', image_url: '' },
-    { layerDescriptionLong: '', description_long: '', image_url: null },
+  assert.deepEqual(entities.map(({ layerDescriptionLong, description_long, image_url, image_caption }) => ({ layerDescriptionLong, description_long, image_url, image_caption })), [
+    { layerDescriptionLong: 'Base description', description_long: 'Instance description', image_url: 'https://example.com/instance.svg', image_caption: 'Instance caption' },
+    { layerDescriptionLong: 'Base description', description_long: '', image_url: 'https://example.com/base.svg', image_caption: 'Base caption' },
+    { layerDescriptionLong: 'Base description', description_long: '', image_url: '', image_caption: '' },
+    { layerDescriptionLong: '', description_long: '', image_url: null, image_caption: '' },
   ])
 })
 
