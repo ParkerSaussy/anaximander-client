@@ -1,3 +1,5 @@
+import { createMapPointerCursor } from './mapPointerCursor.js'
+
 export const CITY_INTERACTION_LAYER_ID = 'city-hit-targets'
 const HOVER_FADE_DURATION = 150
 
@@ -21,6 +23,7 @@ export function enableCityInteractions(map, popup, hoverPopup, initiallyEnabled 
   let hoverFrame = null
   let hoverOrigin = null
   const canvas = map.getCanvas()
+  const pointer = createMapPointerCursor(map)
   const view = canvas.ownerDocument.defaultView
 
   function closestFeature(event) {
@@ -61,7 +64,7 @@ export function enableCityInteractions(map, popup, hoverPopup, initiallyEnabled 
     hoverOrigin = null
     hoverPopup.remove()
     if (showingPointer) {
-      canvas.style.cursor = ''
+      pointer.set(false)
       showingPointer = false
     }
   }
@@ -88,7 +91,7 @@ export function enableCityInteractions(map, popup, hoverPopup, initiallyEnabled 
 
   function onMove(event) {
     if (!enabled) return
-    canvas.style.cursor = 'pointer'
+    pointer.set(true)
     showingPointer = true
     showHover(closestFeature(event), event.lngLat.lng, 'map')
   }
@@ -275,7 +278,7 @@ export function enableCityInteractions(map, popup, hoverPopup, initiallyEnabled 
       }
       if (!enabled) return
       if (showingPointer) {
-        canvas.style.cursor = ''
+        pointer.set(false)
         showingPointer = false
       }
       showHover(feature, lng, 'site')

@@ -1,4 +1,5 @@
 import { CITY_INTERACTION_LAYER_ID } from './cityInteractions.js'
+import { createMapPointerCursor } from './mapPointerCursor.js'
 
 /**
  * Generates MapLibre style sources/layers from HISTORICAL_ENTITIES
@@ -122,6 +123,7 @@ const MUTED_LABEL_OPACITY = 0.45
  */
 export function enableHistoricalHover(map, entities, initiallyEnabled = true, onLayerClick) {
   const canvas = map.getCanvas()
+  const pointer = createMapPointerCursor(map)
   const overlays = new Map(entities.map((entity) => {
     const [fill, line, label] = historicalLayerIds(entity.id)
     return [fill, { fill, line, label, style: entity.style, entity }]
@@ -152,7 +154,6 @@ export function enableHistoricalHover(map, entities, initiallyEnabled = true, on
     if (hovered && hovered !== selected) paint(hovered, false)
     hovered = next
     if (hovered && hovered !== selected) paint(hovered, true)
-    canvas.style.cursor = hovered ? 'pointer' : ''
   }
 
   function setSelected(id) {
@@ -178,7 +179,7 @@ export function enableHistoricalHover(map, entities, initiallyEnabled = true, on
     const overNode = features.some((feature) => feature.layer.id === CITY_INTERACTION_LAYER_ID)
     const feature = overNode ? null : features[0]
     setHovered(feature ? overlays.get(feature.layer.id) : null)
-    if (overNode) canvas.style.cursor = 'pointer'
+    pointer.set(Boolean(feature))
   }
 
   function onClick(event) {
@@ -191,7 +192,10 @@ export function enableHistoricalHover(map, entities, initiallyEnabled = true, on
     if (entity) onLayerClick(entity, event)
   }
 
-  const clear = () => setHovered(null)
+  const clear = () => {
+    setHovered(null)
+    pointer.set(false)
+  }
   map.on('mousemove', onMouseMove)
   map.on('movestart', clear)
   if (onLayerClick) map.on('click', onClick)

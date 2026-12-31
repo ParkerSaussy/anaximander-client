@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { enableHistoricalHover } from '../src/components/historicalOverlayStyle.js'
-import { CITY_INTERACTION_LAYER_ID } from '../src/components/cityInteractions.js'
+import { CITY_INTERACTION_LAYER_ID, enableCityInteractions } from '../src/components/cityInteractions.js'
 import { HISTORICAL_ENTITIES } from '../src/data/historicalEntities.js'
 import { buildViewData } from '../src/data/viewInstances.js'
 
@@ -125,7 +125,7 @@ test('suppresses and restores layer hover when entering and leaving a visible no
   features = [layer, node]
   move()
   assert.deepEqual(changes[4], ['historical-one-fill', 'fill-opacity', 0.5])
-  assert.equal(canvas.style.cursor, 'pointer')
+  assert.equal(canvas.style.cursor, '')
   move()
   assert.equal(changes.length, 8)
 
@@ -140,6 +140,67 @@ test('suppresses and restores layer hover when entering and leaving a visible no
   move()
   assert.deepEqual(changes[16], ['historical-one-fill', 'fill-opacity', 0.62])
   hover.remove()
+})
+
+test('node and layer cursor ownership survives either hover transition order', () => {
+  const handlers = {}
+  const canvas = {
+    style: {},
+    ownerDocument: { defaultView: { matchMedia: () => ({ matches: true }) } },
+    addEventListener() {},
+    removeEventListener() {},
+  }
+  let features = []
+  const map = {
+    getCanvas: () => canvas,
+    getLayer: () => true,
+    queryRenderedFeatures: () => features,
+    setFeatureState() {},
+    setPaintProperty() {},
+    doubleClickZoom: { enable() {} },
+    on: (event, layer, handler) => { handlers[handler ? `${event}:${layer}` : event] = handler ?? layer },
+    off() {},
+  }
+  const popup = { remove() {} }
+  const hoverPopup = {
+    setLngLat() { return this }, setText() { return this }, addTo() { return this }, remove() {},
+  }
+  const nodeHover = enableCityInteractions(map, popup, hoverPopup)
+  const layerHover = enableHistoricalHover(map, [
+    { id: 'one', style: { fillOpacity: 0.5, lineWidth: 2, lineColor: '#111111' } },
+  ])
+  const node = { id: 1, geometry: { coordinates: [0, 0] }, properties: { name: 'Node' }, layer: { id: CITY_INTERACTION_LAYER_ID } }
+  const layer = { layer: { id: 'historical-one-fill' } }
+  const moveLayer = () => handlers.mousemove({ point: [0, 0] })
+  const moveNode = () => handlers['mousemove:city-hit-targets']({ features: [node], lngLat: { lng: 0 } })
+  const leaveNode = () => handlers['mouseleave:city-hit-targets']()
+
+  features = [node, layer]
+  moveNode()
+  moveLayer()
+  assert.equal(canvas.style.cursor, 'pointer')
+
+  features = [layer]
+  moveLayer()
+  leaveNode()
+  assert.equal(canvas.style.cursor, 'pointer')
+  moveLayer()
+  assert.equal(canvas.style.cursor, 'pointer')
+
+  features = [node, layer]
+  moveLayer()
+  moveNode()
+  assert.equal(canvas.style.cursor, 'pointer')
+  features = [layer]
+  leaveNode()
+  moveLayer()
+  assert.equal(canvas.style.cursor, 'pointer')
+
+  features = []
+  moveLayer()
+  assert.equal(canvas.style.cursor, '')
+  nodeHover.remove()
+  layerHover.remove()
 })
 
 test('focuses the topmost clicked layer unless a node or draw mode takes precedence', () => {
