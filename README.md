@@ -94,8 +94,8 @@ The map currently supports:
   `description_long` first, followed by a thin grey divider and the instance's
   `description_long`. If only one description is available, it appears without
   a divider. Settlement nodes use filled circle
-  markers in both the map and node menu;
-  other context nodes use their type's Lucide icon, scaled nonlinearly from 24
+  markers in both the map and node menu unless their type has a custom image URL;
+  other context nodes use their type's Lucide icon or URL image, scaled nonlinearly from 24
   to 36 pixels for node sizes 1 to 5 at zoom 5. Node symbols, circle markers,
   halos, battle backdrops, and label spacing scale together with zoom.
   Nodes have a minimum 24-pixel-wide
@@ -174,7 +174,13 @@ and fetches `API.viewInstances` for its unique view with index 1. Timeline
 buttons fetch the same endpoint for the selected view and restore the context's
 overview center and zoom. The server
 must return linked base nodes, their node types, and layers in that response.
-Nodes with a missing or unknown icon use a map pin and are reported. Missing views,
+A node type's `icon_name` accepts either a Lucide name (such as `castle`) or an
+absolute HTTP(S) image URL, including an S3 URL. URL icons appear on the map,
+in the node-type menu, and in Significant Sites, with their original colors
+and aspect ratio. Images must allow cross-origin browser access; transparent
+backgrounds are recommended. Failed image loads are reported rather than
+silently replaced.
+Nodes with a missing or unknown icon name use a map pin and are reported. Missing views,
 invalid centers, and loading failures are reported on the map. Nodes without
 usable base coordinates and size cannot be displayed and are reported.
 

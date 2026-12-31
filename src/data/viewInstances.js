@@ -2,6 +2,7 @@ import { API } from './api.js'
 import { apiClient } from './apiClient.js'
 import { withLoading } from './loading.js'
 import { isSettlementType } from './nodeTypes.js'
+import { isImageIcon } from './nodeIconNames.js'
 
 export function getViewInstances(contextId, viewId, signal) {
   return withLoading(async () => {
@@ -151,7 +152,7 @@ export function buildViewData({ layer_instances: layers, node_instances: nodes, 
         detail_url: instance.detail_url ?? node.detail_url ?? null,
         founded: node.founded ?? null,
         size: node.size,
-        ...(isSettlementType(node.node_type)
+        ...(isSettlementType(node.node_type) && !isImageIcon(node.node_type?.icon_name)
           ? {}
           : { icon: typeof node.node_type?.icon_name === 'string' ? node.node_type.icon_name : '' }),
         node_type_slug: node.node_type?.slug ?? null,

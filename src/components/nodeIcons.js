@@ -1,4 +1,4 @@
-import { prepareNodeIcons, resolveSymbol } from '../data/nodeIconNames.js'
+import { isImageIcon, prepareNodeIcons, resolveSymbol } from '../data/nodeIconNames.js'
 import { isSettlementType } from '../data/nodeTypes.js'
 
 const ICON_SIZE = 24
@@ -17,10 +17,18 @@ async function getSymbols() {
 }
 
 export async function createNodeTypeIcons(types) {
-  const available = await getSymbols()
+  const available = types.some((type) => !isImageIcon(type.icon_name) && !isSettlementType(type))
+    ? await getSymbols() : new Map()
   const missing = []
   const icons = new Map()
   for (const type of types) {
+    if (isImageIcon(type.icon_name)) {
+      const image = await loadImageIcon(type.icon_name)
+      image.alt = ''
+      image.setAttribute('aria-hidden', 'true')
+      icons.set(type.id, image)
+      continue
+    }
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
     svg.setAttribute('aria-hidden', 'true')
     if (isSettlementType(type)) {
@@ -48,6 +56,63 @@ export async function createNodeTypeIcons(types) {
     icons.set(type.id, svg)
   }
   return { icons, missing }
+}
+
+function loadImageIcon(url, signal) {
+  return new Promise((resolve, reject) => {
+    const image = new Image()
+    const cleanup = () => {
+      image.onload = image.onerror = null
+      signal?.removeEventListener('abort', abort)
+    }
+    const abort = () => {
+      cleanup()
+      image.src = ''
+      reject(new DOMException('Node icon loading aborted', 'AbortError'))
+    }
+    image.crossOrigin = 'anonymous'
+    image.onload = () => {
+      cleanup()
+      resolve(image)
+    }
+    image.onerror = () => {
+      cleanup()
+      reject(new Error(`Unable to load node icon "${url}"; check its URL and image CORS policy`))
+    }
+    if (signal?.aborted) {
+      abort()
+      return
+    }
+    signal?.addEventListener('abort', abort, { once: true })
+    image.src = url
+  })
+}
+
+function rasterizeImage(image, color, width, padding = 0) {
+  const size = (ICON_SIZE + padding * 2) * PIXEL_RATIO
+  const canvas = document.createElement('canvas')
+  canvas.width = canvas.height = size
+  const context = canvas.getContext('2d')
+  if (!context) throw new Error('Unable to create a canvas for node icons')
+  const scale = ICON_SIZE * PIXEL_RATIO / Math.max(image.naturalWidth, image.naturalHeight)
+  const imageWidth = image.naturalWidth * scale
+  const imageHeight = image.naturalHeight * scale
+  const x = (size - imageWidth) / 2
+  const y = (size - imageHeight) / 2
+  if (color) {
+    const radius = Number(width) * PIXEL_RATIO / 2
+    for (let step = 0; step < 16; step++) {
+      const angle = step * Math.PI / 8
+      context.drawImage(image, x + Math.cos(angle) * radius, y + Math.sin(angle) * radius, imageWidth, imageHeight)
+    }
+  }
+  context.drawImage(image, x, y, imageWidth, imageHeight)
+  if (color) {
+    context.globalCompositeOperation = 'source-in'
+    context.fillStyle = color
+    context.fillRect(0, 0, size, size)
+  }
+  return context.getImageData(0, 0, size, size)
 }
 
 async function rasterize(symbol, color, width, fill = 'none', padding = 0) {
@@ -87,7 +152,9 @@ async function rasterize(symbol, color, width, fill = 'none', padding = 0) {
 export async function registerNodeIcons(map, features, signal) {
   const iconFeatures = features.filter((feature) => Object.hasOwn(feature.properties, 'icon'))
   if (!iconFeatures.length) return []
-  const { icons, missing } = prepareNodeIcons(iconFeatures, await getSymbols())
+  const available = iconFeatures.some((feature) => !isImageIcon(feature.properties.icon))
+    ? await getSymbols() : new Map()
+  const { icons, missing } = prepareNodeIcons(iconFeatures, available)
   const capitalIcons = new Set(iconFeatures
     .filter((feature) => feature.properties.node_type_slug === 'capital')
     .map((feature) => feature.properties.icon))
@@ -95,16 +162,21 @@ export async function registerNodeIcons(map, features, signal) {
     .filter((feature) => feature.properties.node_type_slug !== 'capital')
     .map((feature) => feature.properties.icon))
   await Promise.all([...icons].map(async ([id, symbol]) => {
-    const variants = [[id, '#1a1a1a', '2'], [`${id}-halo`, '#ffffff', '4']]
+    const external = typeof symbol === 'string'
+    const variants = [[id, external ? null : '#1a1a1a', '2'], [`${id}-halo`, '#ffffff', '4']]
     if (nonCapitalIcons.has(id)) variants.push([`hover-halo-${id}`, '#ffffff', '7', 'none', 2])
     if (capitalIcons.has(id)) {
       variants.push([`capital-halo-${id}`, CAPITAL_COLOR, '4'])
       if (id === 'node-icon-star') variants.push([`capital-icon-${id}`, '#1a1a1a', '2', CAPITAL_COLOR])
     }
+    if (variants.every(([imageId]) => map.hasImage(imageId))) return
+    const image = external ? await loadImageIcon(symbol, signal) : null
     await Promise.all(variants.map(async ([imageId, color, width, fill, padding]) => {
       if (map.hasImage(imageId)) return
-      const image = await rasterize(symbol, color, width, fill, padding)
-      if (!signal.aborted && !map.hasImage(imageId)) map.addImage(imageId, image, { pixelRatio: PIXEL_RATIO })
+      const pixels = external
+        ? rasterizeImage(image, color, width, padding)
+        : await rasterize(symbol, color, width, fill, padding)
+      if (!signal.aborted && !map.hasImage(imageId)) map.addImage(imageId, pixels, { pixelRatio: PIXEL_RATIO })
     }))
   }))
   return missing

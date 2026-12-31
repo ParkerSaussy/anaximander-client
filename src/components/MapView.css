@@ -401,6 +401,7 @@
   width: 18px;
   height: 18px;
   flex: none;
+  object-fit: contain;
 }
 
 .maplibregl-ctrl .node-menu-panel__retry {

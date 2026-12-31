@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-31T19:48:58.343Z",
+  "exportedAt": "2026-12-31T20:37:53.758Z",
   "responses": {
     "/": "Anaximander server is running",
     "/health": {
       "status": "ok",
       "data_source": "snapshot",
-      "snapshot_exported_at": "2026-12-31T19:48:58.343Z"
+      "snapshot_exported_at": "2026-12-31T20:37:53.758Z"
     },
     "/api/test": {
       "status": "ok",
       "data_source": "snapshot",
-      "snapshot_exported_at": "2026-12-31T19:48:58.343Z",
+      "snapshot_exported_at": "2026-12-31T20:37:53.758Z",
       "message": "Hello from Anaximander server"
     },
     "/api/contexts": {
@@ -113,6 +113,7 @@
           "name": "Town/City/Settlement",
           "description": "A populated area such as a town, city, or settlement.",
           "icon_name": "building-2",
+          "parent_node_type_id": null,
           "createdAt": "2026-12-21T19:42:43.246Z",
           "updatedAt": "2026-12-21T19:42:43.246Z"
         },
@@ -122,6 +123,7 @@
           "name": "Fortification",
           "description": "A defensive structure built to protect a place from attack.",
           "icon_name": "castle",
+          "parent_node_type_id": null,
           "createdAt": "2026-12-21T19:42:43.246Z",
           "updatedAt": "2026-12-21T19:42:43.246Z"
         },
@@ -131,6 +133,7 @@
           "name": "Battle",
           "description": "A combat between armed forces.",
           "icon_name": "swords",
+          "parent_node_type_id": null,
           "createdAt": "2026-12-21T19:42:43.246Z",
           "updatedAt": "2026-12-21T19:42:43.246Z"
         },
@@ -140,6 +143,7 @@
           "name": "Palace",
           "description": "A palace or residence serving as the seat of a ruler or government.",
           "icon_name": "landmark",
+          "parent_node_type_id": null,
           "createdAt": "2026-12-21T19:42:43.246Z",
           "updatedAt": "2026-12-21T19:42:43.246Z"
         },
@@ -149,6 +153,7 @@
           "name": "Capital",
           "description": "The primary city or town of a country, region, or political entity, typically where the government is located.",
           "icon_name": "star",
+          "parent_node_type_id": null,
           "createdAt": "2026-12-21T19:42:43.246Z",
           "updatedAt": "2026-12-21T19:42:43.246Z"
         }
@@ -62171,6 +62176,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -62220,6 +62226,7 @@
               "name": "Palace",
               "description": "A palace or residence serving as the seat of a ruler or government.",
               "icon_name": "landmark",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -62266,6 +62273,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -62315,6 +62323,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -62361,6 +62370,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -62410,6 +62420,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -62459,6 +62470,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -62505,6 +62517,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -62554,6 +62567,7 @@
               "name": "Capital",
               "description": "The primary city or town of a country, region, or political entity, typically where the government is located.",
               "icon_name": "star",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -62600,6 +62614,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -62648,6 +62663,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -62694,6 +62710,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -62742,6 +62759,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -62788,6 +62806,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -62836,6 +62855,7 @@
               "name": "Palace",
               "description": "A palace or residence serving as the seat of a ruler or government.",
               "icon_name": "landmark",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -62884,6 +62904,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -62930,6 +62951,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -62978,6 +63000,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -63026,6 +63049,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -63072,6 +63096,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -63118,6 +63143,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -63166,6 +63192,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -63212,6 +63239,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -63260,6 +63288,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -63308,6 +63337,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -63354,6 +63384,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -63400,6 +63431,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -63449,6 +63481,7 @@
               "name": "Palace",
               "description": "A palace or residence serving as the seat of a ruler or government.",
               "icon_name": "landmark",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -63498,6 +63531,7 @@
               "name": "Palace",
               "description": "A palace or residence serving as the seat of a ruler or government.",
               "icon_name": "landmark",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -63546,6 +63580,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -63595,6 +63630,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -63643,6 +63679,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -63692,6 +63729,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -63738,6 +63776,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -63787,6 +63826,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -63835,6 +63875,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -63884,6 +63925,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -63932,6 +63974,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -63980,6 +64023,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -64029,6 +64073,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -64077,6 +64122,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -64125,6 +64171,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -64171,6 +64218,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -64220,6 +64268,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -64270,6 +64319,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -64319,6 +64369,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -64367,6 +64418,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -64415,6 +64467,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -64461,6 +64514,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -64509,6 +64563,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -64558,6 +64613,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -64607,6 +64663,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -64655,6 +64712,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -64704,6 +64762,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -64752,6 +64811,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -64801,6 +64861,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -64851,6 +64912,7 @@
               "name": "Palace",
               "description": "A palace or residence serving as the seat of a ruler or government.",
               "icon_name": "landmark",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -64899,6 +64961,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -64948,6 +65011,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -64996,6 +65060,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -65044,6 +65109,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -65093,6 +65159,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -65139,6 +65206,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -65188,6 +65256,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -65236,6 +65305,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -65284,6 +65354,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -65333,6 +65404,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -65381,6 +65453,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -65430,6 +65503,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -65476,6 +65550,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -65522,6 +65597,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -65568,6 +65644,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -65614,6 +65691,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -65660,6 +65738,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -65706,6 +65785,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -65752,6 +65832,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -65798,6 +65879,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -65846,6 +65928,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -65894,6 +65977,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -65940,6 +66024,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -65986,6 +66071,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -66032,6 +66118,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -66080,6 +66167,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -66129,6 +66217,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -66177,6 +66266,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -66225,6 +66315,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -66274,6 +66365,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -66322,6 +66414,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -66368,6 +66461,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -66416,6 +66510,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -66465,6 +66560,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -66513,6 +66609,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -66561,6 +66658,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -66609,6 +66707,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -66658,6 +66757,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -66707,6 +66807,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -66756,6 +66857,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -66804,6 +66906,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -66853,6 +66956,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -66901,6 +67005,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -66949,6 +67054,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -66999,6 +67105,7 @@
               "name": "Palace",
               "description": "A palace or residence serving as the seat of a ruler or government.",
               "icon_name": "landmark",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -67047,6 +67154,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -67095,6 +67203,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -67141,6 +67250,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -67189,6 +67299,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -67238,6 +67349,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -67286,6 +67398,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -67335,6 +67448,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -67384,6 +67498,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -67430,6 +67545,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -67476,6 +67592,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -67526,6 +67643,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -67575,6 +67693,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -67624,6 +67743,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -67673,6 +67793,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -67721,6 +67842,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -67770,6 +67892,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -67819,6 +67942,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -67867,6 +67991,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -67916,6 +68041,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -67965,6 +68091,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -68013,6 +68140,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -68061,6 +68189,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -68109,6 +68238,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -68158,6 +68288,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -68206,6 +68337,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -68256,6 +68388,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -68304,6 +68437,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -68352,6 +68486,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -68401,6 +68536,7 @@
               "name": "Palace",
               "description": "A palace or residence serving as the seat of a ruler or government.",
               "icon_name": "landmark",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -68451,6 +68587,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -68499,6 +68636,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -68547,6 +68685,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -68595,6 +68734,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -68644,6 +68784,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -68693,6 +68834,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -68742,6 +68884,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -68791,6 +68934,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -68839,6 +68983,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -68888,6 +69033,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -68937,6 +69083,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -68986,6 +69133,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -69034,6 +69182,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -69082,6 +69231,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -69130,6 +69280,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -69179,6 +69330,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -69228,6 +69380,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -69276,6 +69429,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -69324,6 +69478,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -69373,6 +69528,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -69421,6 +69577,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -69469,6 +69626,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -69517,6 +69675,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -69565,6 +69724,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -69614,6 +69774,7 @@
               "name": "Town/City/Settlement",
               "description": "A populated area such as a town, city, or settlement.",
               "icon_name": "building-2",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -69663,6 +69824,7 @@
               "name": "Fortification",
               "description": "A defensive structure built to protect a place from attack.",
               "icon_name": "castle",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -69711,6 +69873,7 @@
               "name": "Battle",
               "description": "A combat between armed forces.",
               "icon_name": "swords",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -69759,6 +69922,7 @@
               "name": "Battle",
               "description": "A combat between armed forces.",
               "icon_name": "swords",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -69808,6 +69972,7 @@
               "name": "Battle",
               "description": "A combat between armed forces.",
               "icon_name": "swords",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -69857,6 +70022,7 @@
               "name": "Battle",
               "description": "A combat between armed forces.",
               "icon_name": "swords",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -69905,6 +70071,7 @@
               "name": "Battle",
               "description": "A combat between armed forces.",
               "icon_name": "swords",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -69954,6 +70121,7 @@
               "name": "Battle",
               "description": "A combat between armed forces.",
               "icon_name": "swords",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -70003,6 +70171,7 @@
               "name": "Battle",
               "description": "A combat between armed forces.",
               "icon_name": "swords",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -70052,6 +70221,7 @@
               "name": "Battle",
               "description": "A combat between armed forces.",
               "icon_name": "swords",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -70101,6 +70271,7 @@
               "name": "Battle",
               "description": "A combat between armed forces.",
               "icon_name": "swords",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -70149,6 +70320,7 @@
               "name": "Battle",
               "description": "A combat between armed forces.",
               "icon_name": "swords",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -70198,6 +70370,7 @@
               "name": "Battle",
               "description": "A combat between armed forces.",
               "icon_name": "swords",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -70247,6 +70420,7 @@
               "name": "Battle",
               "description": "A combat between armed forces.",
               "icon_name": "swords",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -70296,6 +70470,7 @@
               "name": "Battle",
               "description": "A combat between armed forces.",
               "icon_name": "swords",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -70345,6 +70520,7 @@
               "name": "Battle",
               "description": "A combat between armed forces.",
               "icon_name": "swords",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -70393,6 +70569,7 @@
               "name": "Battle",
               "description": "A combat between armed forces.",
               "icon_name": "swords",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }
@@ -70441,6 +70618,7 @@
               "name": "Battle",
               "description": "A combat between armed forces.",
               "icon_name": "swords",
+              "parent_node_type_id": null,
               "createdAt": "2026-12-21T19:42:43.246Z",
               "updatedAt": "2026-12-21T19:42:43.246Z"
             }

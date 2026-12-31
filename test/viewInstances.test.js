@@ -54,6 +54,19 @@ test('fetches view instances for the selected context and view', async (t) => {
   await assert.rejects(getViewInstances('context', 'view'), /unexpected response/)
 })
 
+test('settlements use their custom URL icons instead of circle markers', () => {
+  const url = 'https://example.s3.amazonaws.com/icons/settlement.svg'
+  const data = buildViewData({
+    layer_instances: [],
+    direct_node_instance_ids: ['city'],
+    node_instances: [{
+      id: 'city', name: 'City',
+      node: { lat: 1, long: 1, size: 2, node_type: { slug: 'town-city-settlement', icon_name: url } },
+    }],
+  })
+  assert.equal(data.features[0].properties.icon, url)
+})
+
 test('direct nodes remain visible without layers and when their shared layer is hidden', () => {
   const data = buildViewData({
     layer_instances: [{ id: 'layer', name: 'Layer', node_instance_ids: ['shared', 'layer-only'] }],

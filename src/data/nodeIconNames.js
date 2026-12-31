@@ -1,3 +1,13 @@
+export function isImageIcon(value) {
+  if (typeof value !== 'string') return false
+  try {
+    const url = new URL(value)
+    return url.protocol === 'https:' || url.protocol === 'http:'
+  } catch {
+    return false
+  }
+}
+
 export function resolveSymbol(symbols, name) {
   const seen = new Set()
   let symbol = symbols.get(name)
@@ -17,6 +27,12 @@ export function prepareNodeIcons(features, symbols) {
   const icons = new Map()
   for (const feature of features) {
     const requested = feature.properties.icon
+    if (isImageIcon(requested)) {
+      const id = `node-icon-url-${encodeURIComponent(requested)}`
+      feature.properties.icon = id
+      icons.set(id, requested)
+      continue
+    }
     const name = symbols.has(requested) ? requested : 'map-pin'
     if (name !== requested) missing.push(feature.properties.name)
     const symbol = resolveSymbol(symbols, name)
