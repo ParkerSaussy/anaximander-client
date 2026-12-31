@@ -3,6 +3,18 @@ import assert from 'node:assert/strict'
 import { API } from '../src/data/api.js'
 import { apiClient } from '../src/data/apiClient.js'
 import { getContexts } from '../src/data/contexts.js'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { createServer } from 'vite'
+
+test('context loading status occupies the disabled selector instead of a separate row', async (t) => {
+  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' })
+  t.after(() => server.close())
+  const { default: ContextSelector } = await server.ssrLoadModule('/src/components/ContextSelector.jsx')
+  const markup = renderToStaticMarkup(createElement(ContextSelector, { value: '', onChange() {} }))
+  assert.match(markup, /<button[^>]*role="combobox"[^>]*disabled=""><span[^>]*role="status">Loading contexts\.\.\.<\/span>/)
+  assert.doesNotMatch(markup, /<small|Select a Context\.\.\./)
+})
 
 test('loads contexts from the API and forwards the abort signal', async (t) => {
   const signal = new AbortController().signal

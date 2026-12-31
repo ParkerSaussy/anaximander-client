@@ -103,7 +103,8 @@ The map currently supports:
   boundaries directly on the live basemap and exporting their geometry — see
   "Drawing a new boundary in-app" below.
 - A **context selector** populated from the server. It starts with no
-  selection; selecting a context smoothly pans and zooms the map to its
+  selection and displays loading or error status in the selector's place;
+  selecting a context smoothly pans and zooms the map to its
   configured camera and loads its initial view. Camera animations respect
   reduced-motion preferences.
   The right-side "Recenter on context" control smoothly restores that initial

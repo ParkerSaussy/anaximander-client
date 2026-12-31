@@ -10,7 +10,11 @@ function ContextSelector({ value, onChange }) {
   const listRef = useRef(null)
   const typeaheadRef = useRef({ text: '', time: 0 })
   const listId = useId()
+  const statusId = useId()
   const selectedIndex = contexts.findIndex((context) => context.id === value)
+  const unavailable = status !== 'ready' || contexts.length === 0
+  const statusText = status === 'loading' ? 'Loading contexts...' : status === 'error'
+    ? 'Unable to load contexts.' : 'No contexts available.'
 
   useEffect(() => {
     const controller = new AbortController()
@@ -121,12 +125,16 @@ function ContextSelector({ value, onChange }) {
           aria-expanded={isOpen}
           aria-controls={isOpen ? listId : undefined}
           aria-activedescendant={isOpen ? `${listId}-${activeIndex}` : undefined}
-          aria-describedby={status === 'ready' && contexts.length ? undefined : 'context-selector-status'}
+          aria-describedby={unavailable ? statusId : undefined}
           onClick={() => isOpen ? setIsOpen(false) : openList()}
           onKeyDown={handleKeyDown}
-          disabled={status !== 'ready' || contexts.length === 0}
+          disabled={unavailable}
         >
-          <span>{selectedIndex === -1 ? 'Select a Context...' : contexts[selectedIndex].name}</span>
+          {unavailable ? (
+            <span id={statusId} role={status === 'error' ? 'alert' : 'status'}>{statusText}</span>
+          ) : (
+            <span>{selectedIndex === -1 ? 'Select a Context...' : contexts[selectedIndex].name}</span>
+          )}
           <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
             <path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" />
           </svg>
@@ -156,11 +164,6 @@ function ContextSelector({ value, onChange }) {
           </ul>
         )}
       </div>
-      {status !== 'ready' || contexts.length === 0 ? (
-        <small id="context-selector-status" role={status === 'error' ? 'alert' : 'status'}>
-          {status === 'loading' ? 'Loading contexts...' : status === 'error' ? 'Unable to load contexts.' : 'No contexts available.'}
-        </small>
-      ) : null}
     </div>
   )
 }
