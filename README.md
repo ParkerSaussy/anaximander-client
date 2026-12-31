@@ -126,7 +126,8 @@ The map currently supports:
   description first, then a thin grey divider and the instance's view-specific
   description. If only one description is available, it appears without a
   divider. A fixed **Significant Sites** section lists linked node instances
-  horizontally, sorted by node type and name, with their map icons.
+  horizontally, sorted by node type and name, with their map icons. Long
+  site names are truncated; hover to see the full name.
   Instance images override base layer images when provided.
   A clickable Context/View > Layer breadcrumb reflects the current detail
   hierarchy only while layer details are open; it is hidden at the top-level

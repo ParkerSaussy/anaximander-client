@@ -74,7 +74,7 @@ function SignificantSites({ sites }) {
           <ul className="context-panel__sites-list">
             {sites.map((site) => (
               <li key={site.id} className="context-panel__site" title={site.type.name}>
-                <span>{site.name}</span>
+                <span className="context-panel__site-name" title={site.name}>{site.name}</span>
                 <span
                   className="context-panel__site-icon"
                   aria-hidden="true"

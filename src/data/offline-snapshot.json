@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-29T04:20:52.583Z",
+  "exportedAt": "2026-12-31T00:51:23.652Z",
   "responses": {
     "/": "Anaximander server is running",
     "/health": {
       "status": "ok",
       "data_source": "snapshot",
-      "snapshot_exported_at": "2026-12-29T04:20:52.583Z"
+      "snapshot_exported_at": "2026-12-31T00:51:23.652Z"
     },
     "/api/test": {
       "status": "ok",
       "data_source": "snapshot",
-      "snapshot_exported_at": "2026-12-29T04:20:52.583Z",
+      "snapshot_exported_at": "2026-12-31T00:51:23.652Z",
       "message": "Hello from Anaximander server"
     },
     "/api/contexts": {
@@ -594,9 +594,7 @@
             "dd8744f7-8787-49bd-9153-abb563844f14",
             "a9a04289-0b4c-4489-8e4f-984da156316c",
             "753825e9-24a6-41fa-80df-a282333e8726",
-            "674f28bb-8403-4016-a947-d1ca232ebcec",
-            "f3e0cb71-0470-42b6-a59d-55a40a508d03",
-            "7dca498a-5826-466b-b2e8-b4ae131e1bf5"
+            "674f28bb-8403-4016-a947-d1ca232ebcec"
           ],
           "label_icon_url": "https://anaximander-images.s3.us-west-1.amazonaws.com/layers/no-background/ashikaga.svg"
         },
@@ -7981,14 +7979,7 @@
           "node_instance_ids": [
             "322adbd4-922a-40a6-8ea4-b0ba9cae453d",
             "dbadb27b-d4e1-44c7-9ea7-40ade02a8944",
-            "30662a7b-b254-4a13-a163-d21575f0ae27",
-            "fef94b8f-7515-40e6-a7c2-7228a9ac9bcd",
-            "6b381a4d-048f-4969-ab65-a800be5528ef",
-            "e57af790-995d-4d58-b746-d491096353e9",
-            "8d3206e3-6ae6-4e45-8e4e-3f3ce95377bf",
-            "48d488d0-644c-451b-a4f8-e12237dca431",
-            "58d6e296-d3aa-4e89-b08a-3e3c75e774dd",
-            "d5581e62-b61f-4b96-bf88-298a15924209"
+            "30662a7b-b254-4a13-a163-d21575f0ae27"
           ],
           "label_icon_url": "https://anaximander-images.s3.us-west-1.amazonaws.com/layers/no-background/hatakeyama.svg"
         },
@@ -16306,8 +16297,6 @@
             "1c5b8124-cd98-492e-9c1a-10dcffae7ea9",
             "453b5d37-d111-4c1d-b665-28badbf99b6c",
             "fb9ae48b-1288-436c-8829-8470ceba4b10",
-            "36b33a2e-896c-489e-a2d5-28ca2137308c",
-            "f6aecc25-ff62-40b1-9f4a-fe3611c23bc4",
             "dd8744f7-8787-49bd-9153-abb563844f14",
             "a9a04289-0b4c-4489-8e4f-984da156316c",
             "7222d1dd-1028-4d48-8635-f266a95e8904",
@@ -24970,8 +24959,8 @@
                           34.17152
                         ],
                         [
-                          133.27092,
-                          34.16775
+                          34.16775,
+                          133.27092
                         ],
                         [
                           133.26367,
@@ -26692,9 +26681,7 @@
             "227b2cfa-6497-45c7-861a-5f77a3bf79a7",
             "163bbeae-8fb8-422b-8497-3538b17f1e87",
             "36eb5269-66d8-426c-af38-69dac4c80ada",
-            "dd279f8d-e799-4113-a86f-63880bdf3943",
-            "0603744d-5182-4696-9198-4760d550cf51",
-            "10a7b163-c444-4f2a-80fa-65f0709aed29"
+            "dd279f8d-e799-4113-a86f-63880bdf3943"
           ],
           "label_icon_url": "https://anaximander-images.s3.us-west-1.amazonaws.com/layers/no-background/kyogoku.svg"
         },
@@ -38148,9 +38135,7 @@
             "9afb0ce8-5ab7-4846-abfe-561c2a8a161c",
             "795aa260-ea84-4c0b-84d9-ffcaf167f91a",
             "40fa8443-9355-4ebc-9cbb-5f326d529c8c",
-            "3b98fb97-b488-4dc5-8f47-9e2ecf25a0ee",
-            "11d18942-0533-4e5c-9dee-29c02e853e02",
-            "f826b29f-afba-42f3-85d3-ce8cf52c52bf"
+            "3b98fb97-b488-4dc5-8f47-9e2ecf25a0ee"
           ],
           "label_icon_url": "https://anaximander-images.s3.us-west-1.amazonaws.com/layers/no-background/ouchi.svg"
         },
@@ -53692,8 +53677,7 @@
             "a667c3e9-f1bf-46de-9a93-a53772bf4777",
             "860f68cb-78c3-48c9-8774-85ef7507368d",
             "09353a4c-e1f5-4c3c-82a8-4c86a831d4f0",
-            "3b8f801b-e7ef-4cd9-ae46-8fbb90b10caa",
-            "67194db6-c234-403d-8ae6-e83df4ca45f1"
+            "3b8f801b-e7ef-4cd9-ae46-8fbb90b10caa"
           ],
           "label_icon_url": "https://anaximander-images.s3.us-west-1.amazonaws.com/layers/no-background/yamana.svg"
         },
@@ -63530,7 +63514,24 @@
           }
         }
       ],
-      "direct_node_instance_ids": []
+      "direct_node_instance_ids": [
+        "11d18942-0533-4e5c-9dee-29c02e853e02",
+        "8d3206e3-6ae6-4e45-8e4e-3f3ce95377bf",
+        "f3e0cb71-0470-42b6-a59d-55a40a508d03",
+        "7dca498a-5826-466b-b2e8-b4ae131e1bf5",
+        "f826b29f-afba-42f3-85d3-ce8cf52c52bf",
+        "fef94b8f-7515-40e6-a7c2-7228a9ac9bcd",
+        "d5581e62-b61f-4b96-bf88-298a15924209",
+        "6b381a4d-048f-4969-ab65-a800be5528ef",
+        "e57af790-995d-4d58-b746-d491096353e9",
+        "0603744d-5182-4696-9198-4760d550cf51",
+        "36b33a2e-896c-489e-a2d5-28ca2137308c",
+        "f6aecc25-ff62-40b1-9f4a-fe3611c23bc4",
+        "10a7b163-c444-4f2a-80fa-65f0709aed29",
+        "67194db6-c234-403d-8ae6-e83df4ca45f1",
+        "48d488d0-644c-451b-a4f8-e12237dca431",
+        "58d6e296-d3aa-4e89-b08a-3e3c75e774dd"
+      ]
     },
     "/api/contexts/e267b462-6b6b-4558-8a8d-fa1584889c9a/views/5e8f8dc1-2bea-46d0-ba15-f1a324473586/instances": {
       "layer_instances": [],

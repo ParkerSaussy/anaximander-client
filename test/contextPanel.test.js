@@ -64,8 +64,8 @@ test('shows the selected view name and description below the timeline', async (t
   assert.doesNotMatch(details, /View timeline|Context description|First description|Selected view/)
   assert.match(details, /<hr class="context-panel__section-divider" aria-hidden="true"\/><section class="context-panel__sites" aria-label="Significant Sites"><h3[^>]*>Significant Sites:<\/h3>/)
   assert.match(details, /aria-label="Significant sites list" tabindex="0"/)
-  assert.match(details, /<span>Kyōto<\/span><span class="context-panel__site-icon" aria-hidden="true"><\/span>/)
-  assert.ok(details.indexOf('Kyōto') < details.indexOf('<span>Castle</span>'))
+  assert.match(details, /<span class="context-panel__site-name" title="Kyōto">Kyōto<\/span><span class="context-panel__site-icon" aria-hidden="true"><\/span>/)
+  assert.ok(details.indexOf('title="Kyōto"') < details.indexOf('title="Castle">Castle</span>'))
   assert.ok(details.indexOf('context-panel__layer-image') < details.indexOf('aria-label="Layer description"'))
 
   const missingImage = renderToStaticMarkup(createElement(ContextPanel, {

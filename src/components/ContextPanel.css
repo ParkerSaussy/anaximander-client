@@ -449,6 +449,7 @@
 .context-panel__sites {
   flex: none;
   min-width: 0;
+  container-type: inline-size;
 }
 
 .context-panel__sites-heading {
@@ -476,7 +477,14 @@
   flex-direction: column;
   align-items: center;
   gap: 4px;
+  max-width: 20cqi;
   white-space: nowrap;
+}
+
+.context-panel__site-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .context-panel__site-icon,
