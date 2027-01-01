@@ -50,7 +50,7 @@ test('does not move the camera when the popup already fits', () => {
   fitNodePopupInView(map, popup)
   assert.deepEqual(pans, [])
   assert.equal(element.style.width, '420px')
-  assert.equal(parseFloat(properties['--city-popup-max-height']), 640 * 2 / 3 - 10)
+  assert.equal(parseFloat(properties['--city-popup-max-height']), 640 / 2 - 10)
 })
 
 test('constrains popup size to the visible portion of a small map and respects reduced motion', () => {
@@ -60,14 +60,14 @@ test('constrains popup size to the visible portion of a small map and respects r
   )
   fitNodePopupInView(map, popup)
   assert.equal(element.style.width, '266px')
-  assert.equal(parseFloat(properties['--city-popup-max-height']), 640 * 2 / 3 - 10)
+  assert.equal(parseFloat(properties['--city-popup-max-height']), 640 / 2 - 10)
   assert.deepEqual(pans, [[[-27, -77], { duration: 0 }]])
 })
 
 test('avoids an expanded panel beside the popup and a collapsed panel above it', () => {
   for (const [panelRect, expected, maxHeight] of [
-    [{ left: 16, top: 76, right: 400, bottom: 684 }, [-317, 0], 640 * 2 / 3 - 10],
-    [{ left: 16, top: 76, right: 496, bottom: 150 }, [0, -67], 640 * 2 / 3 - 10],
+    [{ left: 16, top: 76, right: 400, bottom: 684 }, [-317, 0], 640 / 2 - 10],
+    [{ left: 16, top: 76, right: 496, bottom: 150 }, [0, -67], 640 / 2 - 10],
   ]) {
     const { map, popup, pans, properties } = setup({ left: 100, right: 460, top: 100, bottom: 400 })
     fitNodePopupInView(map, popup, { getBoundingClientRect: () => panelRect })

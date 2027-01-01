@@ -24,7 +24,7 @@
 
 .city-popup .maplibregl-popup-content {
   box-sizing: border-box;
-  max-height: min(calc(66.6667dvh - 10px), var(--city-popup-max-height, 66.6667dvh));
+  max-height: min(calc(50dvh - 10px), var(--city-popup-max-height, 50dvh));
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 10px;
