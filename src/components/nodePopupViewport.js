@@ -49,7 +49,8 @@ export function fitNodePopupInView(map, popup, panel) {
     }
 
     element.style.width = `${Math.min(420, right - left)}px`
-    element.style.setProperty('--city-popup-max-height', `${bottom - top - POPUP_TIP_HEIGHT}px`)
+    const maxHeight = Math.min(visible.height * 2 / 3, bottom - top) - POPUP_TIP_HEIGHT
+    element.style.setProperty('--city-popup-max-height', `${maxHeight}px`)
     // Let the constrained popup finish layout before calculating the pan.
     popup.setLngLat(popup.getLngLat())
     view.requestAnimationFrame(() => {
